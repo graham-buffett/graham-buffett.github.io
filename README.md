@@ -12,7 +12,7 @@ Each stock is rated by one of two routes:
 | Shared tests | Size, earnings stability, shareholder returns, earnings growth | The same four |
 | Own tests | Financial condition, price vs earnings, price vs assets | Return on equity with little debt, owner earnings, retained-earnings test, owner-earnings yield vs the 10-year Treasury |
 
-A stock is **Invest** when every test on at least one route scores 80 or more. An emblem beside the rating shows the route it passed: Graham's book, Buffett's castle and moat, or both. Otherwise the stronger route's average decides **Watch** (60+) or **Avoid**.
+A stock's score is the average of its stronger route's tests, and that one number sets the rating: **Invest** at 80 or more. An emblem beside the rating shows the route it passed: Graham's book, Buffett's castle and moat, or both. Otherwise the stronger route's average decides **Watch** (60+) or **Avoid**.
 
 ## What it's built on
 

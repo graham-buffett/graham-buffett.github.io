@@ -1,5 +1,6 @@
 // Scoring engine: Graham-Buffett investability. 7 Graham criteria (c1–c7) and 4 Buffett criteria (b1–b4), each 0–100.
-// A11: two routes to Invest. Graham route = c1–c7 all ≥ 80; Buffett route = c1, c3, c4, c5, b1–b4 all ≥ 80.
+// A11: two routes to Invest. Graham route = average of c1–c7; Buffett route = average of c1, c3, c4, c5, b1–b4.
+// A12: the score shown is the higher route average, and it alone sets the rating: 80+ Invest, 60+ Watch, else Avoid.
 // Common scale: 80 = meets the modernised Graham bar; 100 = best in class; below 80 falls in
 // proportion to the shortfall. Bands (A6): Invest = every one of the 7 criteria ≥ 80 (Graham's all-must-pass rule);
 // otherwise Watch if the total is ≥ 60, else Avoid.
@@ -246,11 +247,11 @@ export const B_BARS = { roe: 0.15, debt_years: 3, conv: 0.8, rr: 0.10 };
 export function routeBand(s) {
   const avg = ks => ks.every(k => s[k] != null) ? mean(ks.map(k => s[k])) : null;
   const tg = avg(GRAHAM_KEYS), tb = avg(BUFFETT_KEYS);
-  const g = tg != null && allPass(GRAHAM_KEYS.map(k => s[k])), bu = tb != null && allPass(BUFFETT_KEYS.map(k => s[k]));
+  const g = tg != null && tg >= 80, bu = tb != null && tb >= 80;   // A12: a route passes when its average reaches 80
   const route = g && bu ? 'Both' : g ? 'Graham' : bu ? 'Buffett' : null;
   const lead = tg == null && tb == null ? null : (tb ?? -1) > (tg ?? -1) ? 'Buffett' : 'Graham';
-  const total = route === 'Graham' ? tg : route === 'Buffett' ? tb : (tg == null && tb == null ? null : Math.max(tg ?? -Infinity, tb ?? -Infinity));
-  const band = total == null ? 'Unpriced' : route ? 'Invest' : total >= 60 ? 'Watch' : 'Avoid';
+  const total = tg == null && tb == null ? null : Math.max(tg ?? -Infinity, tb ?? -Infinity);
+  const band = total == null ? 'Unpriced' : total >= 80 ? 'Invest' : total >= 60 ? 'Watch' : 'Avoid';
   return { band, route, total, total_graham: tg, total_buffett: tb, lead };
 }
 

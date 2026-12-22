@@ -69,8 +69,11 @@ ok(findTicker('zzzzqq', tickers).length === 0, 'unknown search returns nothing (
   ok(b.band === 'Invest' && b.route === 'Buffett' && Math.abs(b.total - b.total_buffett) < 1e-9, 'A11: all Buffett tests 80+ = Invest by Buffett’s route, scored on that route');
   const both = routeBand({ ...base, c2: 85, c6: 85, c7: 85, b1: 85, b2: 85, b3: 85, b4: 85 });
   ok(both.route === 'Both', 'A11: passing both routes is shown as both');
-  const w = routeBand({ ...base, c2: 79, c6: 85, c7: 85, b1: 85, b2: 85, b3: 85, b4: 79 });
-  ok(w.band === 'Watch' && w.route === null && w.total === Math.max(w.total_graham, w.total_buffett), 'A11: one miss on each route = Watch, on the higher route average');
+  const cat = routeBand({ ...base, c2: 40, c6: 50, c7: 60, b1: 90, b2: 85, b3: 70, b4: 65 });
+  ok(cat.band === 'Invest' && cat.route === 'Buffett' && cat.total === cat.total_buffett && cat.total >= 80, 'A12: route average 80+ = Invest, even with tests under 80');
+  const w = routeBand({ c1: 70, c3: 70, c4: 75, c5: 70, c2: 79, c6: 70, c7: 70, b1: 60, b2: 70, b3: 70, b4: 70 });
+  ok(w.band === 'Watch' && w.route === null && w.total === Math.max(w.total_graham, w.total_buffett), 'A12: higher route average 60–80 = Watch');
+  for (const x of [g, b, both, cat, w]) ok((x.total >= 80) === (x.band === 'Invest'), 'A12: the score shown alone decides Invest');
   const np = routeBand({ ...base, c2: 85, c6: null, c7: null, b1: 85, b2: 85, b3: 85, b4: null });
   ok(np.band === 'Unpriced', 'A11: no price = not rated on either route'); }
 { const jnj = scoreT('JNJ', 158.3, { ...spy0, treasury: { y10: 0.0502, date: '2026-12-21' } });

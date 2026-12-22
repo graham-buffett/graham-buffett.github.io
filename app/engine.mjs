@@ -15,7 +15,7 @@ export const CRITERIA = [
   // A11 Buffett route
   ['b1', 'Return on equity'], ['b2', 'Owner earnings'], ['b3', 'Retained earnings'], ['b4', 'Price vs owner earnings'],
 ];
-// A11: shared base, then each route's own tests. Invest = every test on one route scores 80+.
+// A11: shared base, then each route's own tests. Score = the higher route average; 80+ Invest, 60+ Watch.
 export const CRIT_GROUPS = [
   { key: 'shared', label: 'Both routes', keys: SHARED },
   { key: 'graham', label: "Graham's route", keys: ['c2', 'c6', 'c7'] },

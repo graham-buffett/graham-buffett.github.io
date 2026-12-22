@@ -568,11 +568,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <div class="card glide" style="animation-delay:.1s" aria-labelledby="pfh">
         <div class="pfh"><h2 id="pfh">Check your watchlist</h2></div>
         <div class="intro">
-          <p class="lead">Graham’s and Buffett’s published rules, applied to US company filings and today’s prices, to help you decide what deserves a closer look.</p>
+          <p class="lead">Graham’s and Buffett’s rules, applied to SEC filings and today’s prices.</p>
           <ol class="steps">
-            <li><b><span class="k">1</span>Build your list</b>Up to 10 stocks, saved in this browser. A starter list of well-known companies is there to begin with.</li>
-            <li><b><span class="k">2</span>Check it</b>Every stock is scored with today’s price and its latest SEC filings, then rated Invest, Watch or Avoid.</li>
-            <li><b><span class="k">3</span>Decide for yourself</b>Open a stock to see how each score was worked out, ask The Analyst, and note your own call.</li>
+            <li><b><span class="k">1</span>Build your list</b>Up to 10 stocks, saved in this browser.</li>
+            <li><b><span class="k">2</span>Check it</b>Each gets a score out of 100: Invest, Watch or Avoid.</li>
+            <li><b><span class="k">3</span>Decide</b>See the working, ask The Analyst, make your call.</li>
           </ol>
           <div class="routes2"><span><span class="rbx" data-route="Graham"></span>Graham: a fair company at a wonderful price</span><span><span class="rbx" data-route="Buffett"></span>Buffett: a wonderful company at a fair price</span></div>
         </div>
@@ -617,19 +617,19 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         <div><b><span class="rbx" data-route="Buffett"></span>Buffett’s route</b>The same four shared tests, plus a high return on equity with little debt, profit that turns into owner cash, kept earnings that earn their keep, and a fair price against owner earnings: 8 tests.</div></div>
       <p>Each test is scored from 0 to 100. <b>80 means the stock just meets the bar.</b> Above 80 rewards doing better than the bar; below 80 falls in proportion to the shortfall. A route’s score is the plain average of its tests (equal weights). Neither end comes easily: 100 is reserved for the very best, and a weak result shrinks gradually rather than dropping to 0. A 0 appears only when a test can't be measured at all (for example, no earnings to value), and the stock page says so.</p>
       <p>Each criterion on a stock's page carries one word for its score, the same for every criterion: <b>Excellent</b> 90 and over, <b>Strong</b> 80 to 90 (both meet the bar), <b>A little short</b> 60 to 80, <b>Weak</b> under 60. The criterion names themselves are neutral; Graham's original titles, such as "strong financial condition", are shown below for reference only. On a stock page, click any criterion card to see how its score was worked out, step by step, with that company's own numbers.</p>
-      <p>The rating keeps Graham’s all-must-pass logic: a stock is <b>Invest</b> when it passes <i>every</i> test on at least one route, so one weak area can’t be hidden by strength elsewhere. The emblem beside the rating shows whose rules it passed: Graham’s book, Buffett’s castle and moat, or both together. Otherwise the stronger route’s average decides between Watch and Avoid.</p></div>
+      <p>A stock’s score is its stronger route’s average, and that one number sets the rating: <b>Invest</b> at 80 or more, <b>Watch</b> at 60 or more, <b>Avoid</b> below 60. The emblem beside the rating shows which route reached 80: Graham’s book, Buffett’s castle and moat, or both together. An Invest stock can still have a test or two under 80; its page names them, so check those yourself.</p></div>
     <div class="bands" id="bands">
       <div class="band bi" role="button" tabindex="0" aria-expanded="false" data-b="Invest">
         <div class="btop"><span class="bico" aria-hidden="true">✓</span><span class="bcount"><span class="n" data-n="Invest">–</span><small>today</small></span></div>
-        <b>Invest</b><span class="tag">Passes every test</span>
+        <b>Invest</b><span class="tag">Scores 80+</span>
         <span class="dots" aria-hidden="true"><i class="g" style="--d:0ms"></i><i class="g" style="--d:70ms"></i><i class="g" style="--d:140ms"></i><i class="g" style="--d:210ms"></i><i class="g" style="--d:280ms"></i><i class="g" style="--d:350ms"></i><i class="g" style="--d:420ms"></i></span>
-        <span class="bdesc">Every test on Graham’s or Buffett’s route scores 80 or more. The only stocks that get money.</span><span class="bex"></span><span class="bmore">Show an example <span class="car">▸</span></span>
+        <span class="bdesc">Graham’s or Buffett’s route averages 80 or more.</span><span class="bex"></span><span class="bmore">Show an example <span class="car">▸</span></span>
       </div>
       <div class="band bw" role="button" tabindex="0" aria-expanded="false" data-b="Watch">
         <div class="btop"><span class="bico" aria-hidden="true">◐</span><span class="bcount"><span class="n" data-n="Watch">–</span><small>today</small></span></div>
         <b>Watch</b><span class="tag">Good, not there yet</span>
         <span class="dots" aria-hidden="true"><i class="g" style="--d:0ms"></i><i class="g" style="--d:70ms"></i><i class="g" style="--d:140ms"></i><i class="g" style="--d:210ms"></i><i class="g" style="--d:280ms"></i><i class="g" style="--d:350ms"></i><i class="w" style="--d:420ms"></i></span>
-        <span class="bdesc">Its stronger route averages 60+, but at least one test on each route falls short of 80.</span><span class="bex"></span><span class="bmore">Show an example <span class="car">▸</span></span>
+        <span class="bdesc">Its stronger route averages 60 to 80.</span><span class="bex"></span><span class="bmore">Show an example <span class="car">▸</span></span>
       </div>
       <div class="band ba" role="button" tabindex="0" aria-expanded="false" data-b="Avoid">
         <div class="btop"><span class="bico" aria-hidden="true">✕</span><span class="bcount"><span class="n" data-n="Avoid">–</span><small>today</small></span></div>
@@ -1028,7 +1028,7 @@ function codeReason(r) {
   const sc = r.scores, ks = leadKeys(sc), strong = ks.filter(k => sc[k] >= 80).length, who = leadName(sc);
   const byLow = ks.filter(k => sc[k] != null && sc[k] < 80).sort((a, b) => sc[a] - sc[b]);
   const concerns = byLow.filter(k => sc[k] < 60).map(k => CRIT_WORDS[k].weak), near = byLow.filter(k => sc[k] >= 60).map(k => CRIT_WORDS[k].name);
-  let t = r.route === 'Both' ? 'Meets the bar on every test of both Graham’s and Buffett’s routes.' : strong === ks.length ? `Meets the bar on every test of ${who}’s route.` : `On ${who}’s route, its stronger one, it meets the bar on ${strong} of ${ks.length} tests.`;
+  let t = strong === ks.length ? (r.route === 'Both' ? 'Meets the bar on every test of both Graham’s and Buffett’s routes.' : `Meets the bar on every test of ${who}’s route.`) : `On ${who}’s route, its stronger one, it meets the bar on ${strong} of ${ks.length} tests.`;
   if (concerns.length) t += ` Main concern${concerns.length > 1 ? 's' : ''}: ${listWords(concerns)}.`;
   if (near.length) t += ` Just under the bar on ${listWords(near)}.`;
   return t;
@@ -1156,15 +1156,15 @@ function saysHtml(r) {
   return `<div class="says">${['Graham', 'Buffett'].map(who => {
     const { keys, quote, src } = SAYS[who], avg = routeAvg(sc, keys);
     const below = keys.filter(k => sc[k] != null && sc[k] < 80).sort((a, b) => sc[a] - sc[b]);
-    const pass = avg != null && !below.length && keys.every(k => sc[k] != null);
+    const pass = avg != null && avg >= 80 && r.band !== 'Too new', all = pass && !below.length;
     const res = r.band === 'Too new' ? 'Not enough years of reports to judge yet'
       : avg == null ? `Needs a price to judge ${keys.filter(k => sc[k] == null).length > 1 ? 'these tests' : 'the price test'}`
-      : pass ? `Passes all ${keys.length} tests on ${who}’s route`
-      : `${below.length} of ${keys.length} tests short: ${listWords(below.slice(0, 2).map(k => critPhrase(k, sc[k])))}${below.length > 2 ? ' and more' : ''}`;
+      : all ? `Passes all ${keys.length} tests on ${who}’s route`
+      : `${pass ? 'Passes on average; ' : ''}${below.length} of ${keys.length} tests short: ${listWords(below.slice(0, 2).map(k => critPhrase(k, sc[k])))}${below.length > 2 ? ' and more' : ''}`;
     const rc = avg == null ? '' : pass ? 'var(--invest)' : avg >= 60 ? 'var(--watch)' : 'var(--avoid)';
     return `<div class="say${pass ? ' pass' : ''}"><span class="badge-xl">${routeBadge(who).replace('class="rb"', 'class="rb xl"')}</span>
       <div class="txt"><div class="who">${who} says</div><q title="${esc(src)}">${esc(quote)}</q><div class="res ${pass ? 'ok' : avg == null ? '' : 'lo'}">${esc(res)}</div></div>
-      <div class="ring" style="${rc ? '--rc:' + rc : ''}" role="img" aria-label="${who}’s route average ${avg == null ? 'not available' : avg.toFixed(1)}"><div>${avg == null ? '–' : avg.toFixed(1)}<small>${who.toUpperCase()}</small></div></div></div>`;
+      <div class="ring" style="${rc ? '--rc:' + rc : ''}" role="img" aria-label="${who}’s route average ${avg == null ? 'not available' : avg.toFixed(1)}"><div>${avg == null ? '–' : avg.toFixed(1)}<small>${who === 'Graham' ? 'GRAHAM' : 'BUFFETT'}</small></div></div></div>`;
   }).join('')}</div>`;
 }
 function critGroupHead(g, r) {
@@ -1178,9 +1178,8 @@ function nextBand(r) {
   if (r.total == null) return '';
   const ks = leadKeys(r.scores), who = leadName(r.scores);
   const below = ks.filter(k => r.scores[k] != null && r.scores[k] < 80).sort((a, b) => r.scores[a] - r.scores[b]).map(k => critPhrase(k, r.scores[k]));
-  if (r.band === 'Invest') return r.route === 'Both' ? 'Clears every test on both routes.' : `Clears every test on ${r.route}’s route.`;
-  if (r.band === 'Watch' && r.total >= 80) return `Closest to ${who}’s route, which needs all ${ks.length} tests at 80+; held back by ${listWords(below)}.`;
-  if (r.band === 'Watch') return `Closest to ${who}’s route: ${(80 - r.total).toFixed(1)} points short on average, and under the bar on ${below.length} of ${ks.length}: ${listWords(below)}.`;
+  if (r.band === 'Invest') return `${r.route === 'Both' ? 'Both routes average' : `${r.route}’s route averages`} 80 or more.${below.length ? ` Still under the bar on ${listWords(below)}: worth checking yourself.` : ' Every test meets the bar.'}`;
+  if (r.band === 'Watch') return `${(80 - r.total).toFixed(1)} points short of Invest on ${who}’s route${below.length ? `; under the bar on ${listWords(below)}` : ''}.`;
   return `${(60 - r.total).toFixed(1)} points short of Watch.`;
 }
 function refreshStockButtons() {
@@ -1618,7 +1617,7 @@ async function renderTop10() {
   const dates = {}; for (const s of j.stocks) if (s.ref_price_date) dates[s.ref_price_date] = (dates[s.ref_price_date] || 0) + 1;
   const refDate = Object.entries(dates).sort((a, b) => b[1] - a[1])[0]?.[0];
   if ($('refDate')) $('refDate').textContent = 'closing prices of ' + dateOf(refDate);
-  $('t10lede').innerHTML = `${nInvest} US-listed ${nInvest === 1 ? 'company passes' : 'companies pass'} every test on Graham’s or Buffett’s route at the reference prices of ${dateOf(refDate)}${nInvest >= 10 ? '; here are the ten with the highest scores' : `; the list is topped up with the ${10 - nInvest} highest-scoring Watch stocks`}.`;
+  $('t10lede').innerHTML = `${nInvest} US-listed ${nInvest === 1 ? 'company averages' : 'companies average'} 80 or more on Graham’s or Buffett’s route at the reference prices of ${dateOf(refDate)}${nInvest >= 10 ? '; here are the ten with the highest scores' : `; the list is topped up with the ${10 - nInvest} highest-scoring Watch stocks`}.`;
   $('t10body').innerHTML = top.map((s, i) => `<tr data-t="${esc(s.ticker)}" tabindex="0">
     <td class="rk">${i + 1}</td>
     <td><b>${esc(s.ticker)}</b> ${esc(cleanName(s.name))}<div class="small">${esc(state.data.insights?.sector_names?.[s.sector] || s.sector)}</div></td>
