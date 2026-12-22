@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { measures, score, sizeBar, bandOf } from './lib/score.mjs';
+import { measures, score, sizeBar, routeBand } from './lib/score.mjs';
 import { loadData } from './lib/load.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -46,23 +46,23 @@ for (const [cik, c0] of ctx.companies) {
   const L = ctx.latestQ.get(cik) || null;
   const lp = localPrices ? ctx.latest.get(cik) : null;
   const m = measures(ctx, cik, E, lp ? { ...lp, price_date: lp.date } : null, { latest: L });
-  const b = { ...bench, size_bar: sizeBar(ctx.cpi, Math.min(E, 2025)) };
+  const b = { ...bench, size_bar: sizeBar(ctx.cpi, Math.min(E, 2025)), treasury: bench.treasury_ref ?? bench.treasury };   // B4 at the reference-price date (A11)
   const s = score(ctx, m, b);
-  let c6 = s.c6, c7 = s.c7, priceDate = lp?.date ?? null, flags = s.flags;
+  let c6 = s.c6, c7 = s.c7, b4 = s.b4, priceDate = lp?.date ?? null, flags = s.flags;
   if (!localPrices) {                 // CI: carry the reference price criteria from the last local build
     const p = prev.get(cik);
-    c6 = p?.scores?.c6 ?? null; c7 = p?.scores?.c7 ?? null; priceDate = p?.ref_price_date ?? null;
+    c6 = p?.scores?.c6 ?? null; c7 = p?.scores?.c7 ?? null; b4 = p?.scores?.b4 ?? null; priceDate = p?.ref_price_date ?? null;
     flags = flags.filter(f => f !== 'no price').concat(c6 == null ? ['no price'] : []);
   }
-  const parts = [s.c1, s.c2, s.c3, s.c4, s.c5, c6, c7];
-  const total = parts.every(v => v != null) ? mean(parts) : null;
-  const band = s.band === 'Too new' ? 'Too new' : bandOf(parts, total);   // A8
+  const RB = routeBand({ ...s, c6, c7, b4 });   // A11: Graham route or Buffett route
+  const total = RB.total;
+  const band = s.band === 'Too new' ? 'Too new' : RB.band;   // A8
   const tks = (c.tickers || '').split('|').filter(Boolean);
   stocks.push({
     cik, ticker: tks[0] || '', tickers: tks, name: c.name, sector: m.sector, fy: E, asof: m.asof, years: m.years,
-    scores: { c1: r1(s.c1), c2: r1(s.c2), c3: r1(s.c3), c4: r1(s.c4), c5: r1(s.c5), c6: r1(c6), c7: r1(c7), total: r1(total) }, band,
-    na: localPrices ? s.na : s.na.filter(k => k !== 'c6' && k !== 'c7').concat((prev.get(cik)?.na || []).filter(k => k === 'c6' || k === 'c7')),
-    detail: { c2_method: s.c2_method || 'adjusted current ratio + debt test', c3_years: s.c3_years, c4: s.c4_detail, revenue: m.revenue, adj_cr: r3(m.adj_cr), buyback_driven: !!m.buyback_driven },
+    scores: { c1: r1(s.c1), c2: r1(s.c2), c3: r1(s.c3), c4: r1(s.c4), c5: r1(s.c5), c6: r1(c6), c7: r1(c7), b1: r1(s.b1), b2: r1(s.b2), b3: r1(s.b3), b4: r1(b4), total: r1(total), graham: r1(RB.total_graham), buffett: r1(RB.total_buffett) }, band, route: band === 'Invest' ? RB.route : null, lead: RB.lead,
+    na: localPrices ? s.na : s.na.filter(k => k !== 'c6' && k !== 'c7' && k !== 'b4').concat((prev.get(cik)?.na || []).filter(k => k === 'c6' || k === 'c7' || k === 'b4')),
+    detail: { c2_method: s.c2_method || 'adjusted current ratio + debt test', c3_years: s.c3_years, c4: s.c4_detail, revenue: m.revenue, adj_cr: r3(m.adj_cr), buyback_driven: !!m.buyback_driven, roe: r3(m.b1_roe), oe_conv: r3(m.b2_conv), retained_return: r3(m.b3_r) },
     ref_price_date: priceDate, flags,
   });
   for (const t of tks) tickers[t] = [cik, c.name, m.sector];

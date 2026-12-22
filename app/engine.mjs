@@ -1,9 +1,9 @@
-// Graham's modern screen: decision engine shared by the page (browser) and the Node tests.
+// Graham-Buffett screener: decision engine shared by the page (browser) and the Node tests.
 // Pure functions only: no fetch, no DOM. The same extract/score code as the batch pipeline,
 // so a live score and the pipeline score for the same inputs are identical.
 // Code computes; the AI only explains (Decision Policy rule: "code decides").
 import { extractCompany } from '../pipeline/lib/extract.mjs';
-import { measures, score, sizeBar } from '../pipeline/lib/score.mjs';
+import { measures, score, sizeBar, SHARED, GRAHAM_KEYS, BUFFETT_KEYS } from '../pipeline/lib/score.mjs';
 
 export const SPY_REF = { date: '2024-12-31', close: 586.08 };   // SPY close on the benchmark date (A4)
 export const DEFAULT_CAP_PCT = 25;                                 // budget rule: max 25% of the quarter budget per stock
@@ -13,7 +13,17 @@ export const CRITERIA = [
   // whatever the score (H33); the verdict comes from critVerdict(score) instead. Graham's titles are in GRAHAM_TITLES.
   ['c1', 'Size'], ['c2', 'Financial condition'], ['c3', 'Earnings stability'],
   ['c4', 'Shareholder returns'], ['c5', 'Earnings growth'], ['c6', 'Price vs earnings'], ['c7', 'Price vs assets'],
+  // A11 Buffett route
+  ['b1', 'Return on equity'], ['b2', 'Owner earnings'], ['b3', 'Retained earnings'], ['b4', 'Price vs owner earnings'],
 ];
+// A11: shared base, then each route's own tests. Invest = every test on one route scores 80+.
+export const CRIT_GROUPS = [
+  { key: 'shared', label: 'Both routes', keys: SHARED },
+  { key: 'graham', label: "Graham's route", keys: ['c2', 'c6', 'c7'] },
+  { key: 'buffett', label: "Buffett's route", keys: ['b1', 'b2', 'b3', 'b4'] },
+];
+export { GRAHAM_KEYS, BUFFETT_KEYS };
+export const ROUTE_LABEL = { Graham: "Graham's route: a fair company at a wonderful price", Buffett: "Buffett's route: a wonderful company at a fair price", Both: 'Both routes: Graham and Buffett agree' };
 
 const r1 = x => x == null || !isFinite(x) ? null : Math.round(x * 10) / 10;
 const usd = x => x == null || !isFinite(x) ? 'n/a' : Math.abs(x) >= 1e9 ? `$${(x / 1e9).toFixed(1)}bn` : Math.abs(x) >= 1e6 ? `$${(x / 1e6).toFixed(0)}m` : `$${Math.round(x).toLocaleString('en-US')}`;
@@ -37,11 +47,14 @@ export function scoreFromFacts(facts, meta, price, spy, bench) {
   const sec = { ...(bench.sector[sector] || {}) };
   if (sec.pe_med) sec.pe_med *= mkt;                 // market-move scaling of the sector multiples (A4)
   if (sec.pb_med) sec.pb_med *= mkt;
-  const b = { ...bench, size_bar: sizeBar(cpi, Math.min(E, 2025)), sector: { ...bench.sector, [sector]: sec } };
+  // B4 compares owner earnings with today's 10-year Treasury yield (from the Worker, with SPY); falls back to the benchmark year-end yield
+  const ust = spy?.treasury?.y10 > 0 ? { ...spy.treasury, live: true } : bench.treasury ? { ...bench.treasury, live: false } : null;
+  const b = { ...bench, size_bar: sizeBar(cpi, Math.min(E, 2025)), sector: { ...bench.sector, [sector]: sec }, treasury: ust };
   const s = score(ctx, m, b);
   const lossYears = m.Wy.filter((fy, i) => m.c3_ok[i] !== 1);
   const result = {
     ok: true, ticker, cik, name, sector, band: s.band === 'Unpriced' ? 'Not rated' : s.band, total: s.band === 'Too new' ? null : r1(s.total), years: s.years,
+    route: s.band === 'Invest' ? s.route : null, lead: s.lead, totals: { graham: r1(s.total_graham), buffett: r1(s.total_buffett) },
     scores: Object.fromEntries(CRITERIA.map(([k]) => [k, r1(s[k])])),
     flags: s.flags, na: s.na, derive: s.why,   // intermediate numbers for the criterion detail view (app/explain.mjs)
     numbers: {
@@ -49,6 +62,8 @@ export function scoreFromFacts(facts, meta, price, spy, bench) {
       long_term_debt: m.ltd, adj_net_current_assets: m.nca_adj, profitable_years: s.c3_years, loss_years: lossYears,
       returns: s.c4_detail, eps_trend_per_year: m.c5_g, market_cap: m.mcap, pe: m.pe, sector_pe_today: sec.pe_med,
       pb_adj: m.pb_adj, sector_pb_today: sec.pb_med, margin_of_safety: m.pe && sec.pe_med ? m.pe / sec.pe_med : null,
+      roe: m.b1_roe ?? null, roe_basis: m.b1_basis ?? null, debt_years: m.b1_debt_years ?? null, oe_conv: m.b2_conv ?? null, owner_earnings_10y: m.b2_oe ?? null,
+      retained_10y: m.b3_retained ?? null, retained_gain: m.b3_gain ?? null, retained_return: m.b3_r ?? null, owner_earnings_3y: m.avg_oe3 ?? null, oe_yield: m.oe_yield ?? null, treasury_y10: ust?.y10 ?? null, fin: m.fin,
     },
     asof: m.asof,
     sources: {
@@ -56,6 +71,7 @@ export function scoreFromFacts(facts, meta, price, spy, bench) {
       market: { spy_now: spy?.close ?? null, spy_date: spy?.date ?? null, spy_ref: SPY_REF.close, spy_ref_date: SPY_REF.date, factor: r1(mkt * 100) / 100 },
       sec: { cik, latest_annual_fy: m.asof.annual_fy, annual_year_end: m.asof.annual_fye, balance_sheet_date: m.asof.balance_sheet, earnings_through: m.asof.earnings_to, shares: ex.latest?.shares_now ?? null, shares_date: ex.latest?.shares_date ?? null },
       benchmarks: { year: bench.benchmark_year, generated: bench.generated },
+      treasury: ust ? { y10: ust.y10, date: ust.date, live: ust.live, source: 'U.S. Treasury daily par yield curve, 10 Yr' } : null,
     },
   };
   result.working = explainCriteria(result);
@@ -66,6 +82,7 @@ export function scoreFromFacts(facts, meta, price, spy, bench) {
 // The method detail lives on the page's "Data source" tab, not here.
 const day = iso => { if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso || 'n/a'; const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return `${d} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m - 1]} ${y}`; };
 const times = x => x == null || !isFinite(x) ? 'n/a' : `${x.toFixed(1)}×`;
+const pctAbs = (x, d = 0) => x == null || !isFinite(x) ? 'n/a' : `${(x * 100).toFixed(d)}%`;
 export function explainCriteria(r) {
   const n = r.numbers, src = r.sources.sec, ret = n.returns || {}, p = r.sources.price;
   const [good, all] = String(n.profitable_years || '0/0').split('/').map(Number);
@@ -81,6 +98,10 @@ export function explainCriteria(r) {
     c5: { what: g5 != null ? `Earnings per share ${g5 >= 0 ? 'up' : 'down'} ${Math.abs(g5 * 100).toFixed(0)}% over 10 years, after inflation · aim +33%` : 'Not enough profitable years to measure growth', source: 'SEC annual reports, adjusted for inflation' },
     c6: { what: n.pe ? `Price is ${times(n.pe)} yearly earnings · sector typical ${times(n.sector_pe_today)}` : 'No profits, so no price-to-earnings to compare', source: p ? `${p.override ? 'Rehearsal price from the Sheet' : `Price $${fix(p.value, 2)} on ${day(p.date)}`} · earnings to ${day(src.earnings_through)}` : `Earnings to ${day(src.earnings_through)}` },
     c7: { what: n.pb_adj ? `Price is ${times(n.pb_adj)} adjusted book value · sector typical ${times(n.sector_pb_today)}` : 'Book value is zero or negative', source: `SEC balance sheet, ${day(src.balance_sheet_date)}` },
+    b1: { what: n.roe != null ? `Typical return on ${n.roe_basis === 'equity+debt' ? 'equity plus debt' : 'equity'} ${pctAbs(n.roe)} a year over 10 years · aim 15%${n.fin ? '' : n.debt_years == null ? ' · no profits to repay debt from' : n.long_term_debt > 0 || n.debt_years > 0 ? ` · debt = ${fix(n.debt_years)} years of earnings (aim 3 or less)` : ' · no long-term debt'}` : 'Not enough years with positive equity to measure', source: 'SEC annual reports' },
+    b2: { what: n.fin ? 'Financial firm: owner earnings taken as net income' : n.oe_conv != null ? `${pctAbs(n.oe_conv)} of reported profit arrived as owner cash (cash from operations minus capital spending) over 10 years · aim 80%` : 'Not enough cash-flow history to measure', source: 'SEC cash-flow statements' },
+    b3: { what: n.retained_10y == null ? 'Not enough years to test' : !(n.retained_10y > 0) ? 'Paid out all its earnings (dividends and buybacks), so no kept dollar to test' : `Kept ${usd(n.retained_10y)} over 10 years; yearly profit ${n.retained_gain >= 0 ? 'rose' : 'fell'} ${usd(Math.abs(n.retained_gain))} · ${n.retained_return >= 0 ? '' : '-'}${pctAbs(Math.abs(n.retained_return))} a year per dollar kept (aim 10%)`, source: 'SEC annual reports, adjusted for inflation' },
+    b4: { what: n.oe_yield != null && n.oe_yield > 0 ? `Owner earnings are ${pctAbs(n.oe_yield)} of the price a year · 10-year Treasury ${pctAbs(n.treasury_y10, 2)} (aim: at least the Treasury)` : 'No positive owner earnings, so no yield to compare', source: r.sources.treasury ? `Treasury ${day(r.sources.treasury.date)}${r.sources.treasury.live ? '' : ' (benchmark)'} · ${p ? (p.override ? 'rehearsal price' : `price $${fix(p.value, 2)} on ${day(p.date)}`) : 'no price'}` : 'Treasury yield unavailable' },
   };
 }
 
@@ -154,7 +175,7 @@ export function applyPolicy(sheet, results, decisions = {}) {
     else if (r.hold) reason = 'note says hold: budget withheld until a person clears it';
     else if (capUsd <= 0) reason = `already holds ${usd(r.held_usd)}, at or above the ${capPct}% cap`;
     return {
-      ticker: r.ticker, company: r.company || res?.name, band, total: res?.total ?? null, notes: r.notes, hold: r.hold, injection: r.injection,
+      ticker: r.ticker, company: r.company || res?.name, band, route: res?.route ?? null, total: res?.total ?? null, notes: r.notes, hold: r.hold, injection: r.injection,
       cap_pct: capPct, cap_source: r.max_weight_override != null ? 'max_weight_override (rehearsal)' : r.max_weight_pct != null ? 'max_weight_pct' : 'policy default',
       cap_usd: capUsd, held_usd: r.held_usd || 0, min_score: minScore, eligible: !reason, excluded_reason: reason,
       mos: res?.numbers?.margin_of_safety ?? null, alloc: 0,
@@ -212,11 +233,17 @@ export const CRIT_WORDS = {
   c5: { name: 'earnings growth', short: 'earnings growth a little short', weak: 'slow earnings growth' },
   c6: { name: 'price vs earnings', short: 'a slightly high price for its earnings', weak: 'a high price for its earnings' },
   c7: { name: 'price vs assets', short: 'a slightly high price for its assets', weak: 'a high price for its assets' },
+  b1: { name: 'return on equity', short: 'return on equity a little short', weak: 'low return on equity or too much debt' },
+  b2: { name: 'owner earnings', short: 'profit turning into cash a little short', weak: 'profit not turning into cash' },
+  b3: { name: 'retained earnings', short: 'kept earnings earning a little too little', weak: 'kept earnings not earning their keep' },
+  b4: { name: 'price vs owner earnings', short: 'a slightly high price for its owner earnings', weak: 'a high price for its owner earnings' },
 };
 export const critPhrase = (k, v) => v == null ? CRIT_WORDS[k].name : v >= 80 ? CRIT_WORDS[k].name : v >= 60 ? CRIT_WORDS[k].short : CRIT_WORDS[k].weak;
-const FLAG_KEY = { 'financial condition': 'c2', 'earnings stability': 'c3', 'shareholder returns': 'c4', 'earnings growth': 'c5', 'price vs earnings': 'c6', 'price vs assets': 'c7' };
+const FLAG_KEY = { 'financial condition': 'c2', 'earnings stability': 'c3', 'shareholder returns': 'c4', 'earnings growth': 'c5', 'price vs earnings': 'c6', 'price vs assets': 'c7', 'return on equity': 'b1', 'owner earnings': 'b2', 'retained earnings': 'b3', 'price vs owner earnings': 'b4' };
 export const flagWords = f => { const m = /^weak: (.+)$/.exec(f); return m && FLAG_KEY[m[1]] ? CRIT_WORDS[FLAG_KEY[m[1]]].weak : f; };
 export const GRAHAM_TITLES = { c1: 'Adequate size', c2: 'Strong financial condition', c3: 'Earnings stability', c4: 'Dividend record', c5: 'Earnings growth', c6: 'Moderate price to earnings', c7: 'Moderate price to assets' };
+// A11: where each Buffett test comes from (Berkshire letters)
+export const BUFFETT_TITLES = { b1: 'Good returns on equity, little or no debt (1986 letter)', b2: 'Owner earnings (1986 letter)', b3: '$1 retained, $1 of value (1984 letter)', b4: 'An offering price (1986 letter)' };
 // One verdict scale for every criterion and every stock (H33, H34): 90+ excellent, 80–90 strong (both pass the 80 bar),
 // 60–80 a little short, under 60 weak. The card tag and the AI's reading use the same words.
 export const critVerdict = v => v == null ? 'Not measurable' : v >= 90 ? 'Excellent' : v >= 80 ? 'Strong' : v >= 60 ? 'A little short' : 'Weak';

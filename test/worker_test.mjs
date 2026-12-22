@@ -111,4 +111,12 @@ ok(hm.kind === 'max' && hm.points.length === 2 && calls.td.at(-1).u.includes('in
   ok(a.rows.length === 2 && a.rows[0][0] === 'NEWC' && !a.rows.some(r => r[0] === 'OTCX') && b.cached && n === 1 && ua === 'test agent', 'listed: NYSE/Nasdaq/Cboe tickers from the SEC file (contact sent), OTC dropped, fetched once a day');
   globalThis.fetch = before; }
 
+// A11: Treasury 10-year yield parsed by column name (the column moves between years)
+{ const { parseTreasuryCsv } = await import('../worker/src/index.mjs');
+  const y26 = parseTreasuryCsv('Date,"1 Mo","1.5 Month","2 Mo","3 Mo","4 Mo","6 Mo","1 Yr","2 Yr","3 Yr","5 Yr","7 Yr","10 Yr","20 Yr","30 Yr"\n12/21/2026,4.1,4.1,4.1,4.1,4.1,4.1,4.1,4.1,4.1,4.5,4.8,5.02,5.3,5.2\n');
+  ok(y26?.y10 === 0.0502 && y26.date === '2026-12-21', 'A11: 2026 Treasury header (extra columns) parsed by name');
+  const y20 = parseTreasuryCsv('Date,"1 Mo","2 Mo","3 Mo","6 Mo","1 Yr","2 Yr","3 Yr","5 Yr","7 Yr","10 Yr","20 Yr","30 Yr"\n12/31/2020,0.08,0.09,0.09,0.09,0.1,0.13,0.17,0.36,0.65,0.93,1.45,1.65\n');
+  ok(y20?.y10 === 0.0093, 'A11: 2020 Treasury header parsed by name');
+  ok(parseTreasuryCsv('nonsense') === null && parseTreasuryCsv('') === null, 'A11: bad Treasury file gives null, not a crash'); }
+
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T09:27:19.563Z",
+ "generated": "2026-12-22T10:25:53.010Z",
  "A9_threshold_rows": {
   "pooled_firm_years_non_price": 101269,
   "fy2024_firms": 5683,
@@ -227,31 +227,167 @@
    "AMCON DISTRIBUTING CO"
   ]
  },
- "P36_invest_pct": 0.8,
+ "P36_invest_pct": 3.2,
  "P37": {
-  "watch_pct": 48.3,
-  "avoid_pct": 48.6,
-  "all_nonfin_invest_pct": 0.4,
+  "watch_pct": 62.6,
+  "avoid_pct": 32.1,
+  "all_nonfin_invest_pct": 1.4,
   "all_nonfin_n": 2960
  },
- "A6_total_ge80_not_all_pass": 72,
+ "A6_total_ge80_not_all_pass": 192,
  "P39_under_old_gate_rules": {
-  "total_ge80": 83,
-  "would_be_watch_on_price_pct": 22.9,
-  "would_be_watch_on_gate_pct": 12
+  "total_ge80": 234,
+  "would_be_watch_on_price_pct": 67.9,
+  "would_be_watch_on_gate_pct": 36.3
  },
  "P40_median_c1_large": 84.6,
+ "A11_routes_fy2024": {
+  "n": 1328,
+  "invest_by_route": {
+   "Graham": 6,
+   "Buffett": 31,
+   "Both": 5
+  },
+  "bands": {
+   "Invest": 42,
+   "Watch": 831,
+   "Avoid": 426
+  },
+  "bands_pct": {
+   "Invest": 3.2,
+   "Watch": 62.6,
+   "Avoid": 32.1
+  },
+  "pass_rate_pct": {
+   "c2": 29,
+   "c6": 24.9,
+   "c7": 34.7,
+   "b1": 27.2,
+   "b2": 61.5,
+   "b3": 71.7,
+   "b4": 43.8
+  },
+  "lead": {
+   "Graham": 520,
+   "Buffett": 808
+  },
+  "medians": {
+   "roe": 0.123,
+   "oe_conv": 1.104,
+   "retained_return": 0.119,
+   "oe_yield": 0.04,
+   "treasury_y10": 0.0458
+  },
+  "scales": {
+   "roe": {
+    "med": 0.0653816186897092,
+    "q90": 0.21360330393814453,
+    "n": 42557
+   },
+   "conv": {
+    "med": 1.1580091364436176,
+    "q90": 3.2078836790475163,
+    "n": 28870
+   },
+   "rr": {
+    "med": 0.09388581511499201,
+    "q90": 0.5465309861144068,
+    "n": 21485
+   }
+  },
+  "invest": {
+   "Graham": [
+    "SKYWORKS SOLUTIONS, INC. (SWKS) 89.1",
+    "CIRRUS LOGIC, INC. (CRUS) 88.3",
+    "AMCON DISTRIBUTING CO (DIT) 89.5",
+    "COGNIZANT TECHNOLOGY SOLUTIONS CORP (CTSH) 88.9",
+    "LKQ CORP (LKQ) 84.8",
+    "EnerSys (ENS) 87.4"
+   ],
+   "Buffett": [
+    "Matson, Inc. (MATX) 89.5",
+    "PACCAR INC (PCAR) 87.3",
+    "MUELLER INDUSTRIES INC (MLI) 85.9",
+    "SMITH A O CORP (AOS) 89.6",
+    "Snap-on Inc (SNA) 85.7",
+    "WINNEBAGO INDUSTRIES INC (WGO) 87.2",
+    "JOHNSON & JOHNSON (JNJ) 88.4",
+    "DEERE & CO (DE) 89.2",
+    "ROBERT HALF INC. (RHI) 87.1",
+    "NIKE, Inc. (NKE) 86.3",
+    "EXPEDITORS INTERNATIONAL OF WASHINGTON INC (EXPD) 88.3",
+    "MCGRATH RENTCORP (MGRC) 85",
+    "CARLISLE COMPANIES INC (CSL) 85.2",
+    "LANDSTAR SYSTEM INC (LSTR) 87.6",
+    "CISCO SYSTEMS, INC. (CSCO) 87.7",
+    "RELIANCE, INC. (RS) 88.3",
+    "NVR INC (NVR) 90.3",
+    "DECKERS OUTDOOR CORP (DECK) 88.1",
+    "EAGLE MATERIALS INC (EXP) 88.2",
+    "INSIGHT ENTERPRISES INC (NSIT) 86.7",
+    "LOCKHEED MARTIN CORP (LMT) 85.7",
+    "POOL CORP (POOL) 87.8",
+    "INSPERITY, INC. (NSP) 91.1",
+    "NetApp, Inc. (NTAP) 87",
+    "PENSKE AUTOMOTIVE GROUP, INC. (PAG) 88.5",
+    "VALERO ENERGY CORP/TX (VLO) 89.7",
+    "C. H. ROBINSON WORLDWIDE, INC. (CHRW) 87.3",
+    "F5, INC. (FFIV) 86.6",
+    "COLUMBIA SPORTSWEAR CO (COLM) 85.7",
+    "UNITED PARCEL SERVICE INC (UPS) 87.2",
+    "Ulta Beauty, Inc. (ULTA) 90"
+   ],
+   "Both": [
+    "NUCOR CORP (NUE) 89.8",
+    "TEXTRON INC (TXT) 85.7",
+    "UFP INDUSTRIES INC (UFPI) 88.8",
+    "LENNAR CORP /NEW/ (LEN) 87.2",
+    "CARTERS INC (CRI) 88.2"
+   ]
+  }
+ },
  "invest_list_fy2024": [
+  "INSPERITY, INC. (NSP) 91.1",
+  "NVR INC (NVR) 90.3",
+  "Ulta Beauty, Inc. (ULTA) 90",
   "NUCOR CORP (NUE) 89.8",
+  "VALERO ENERGY CORP/TX (VLO) 89.7",
+  "SMITH A O CORP (AOS) 89.6",
+  "Matson, Inc. (MATX) 89.5",
   "AMCON DISTRIBUTING CO (DIT) 89.5",
+  "DEERE & CO (DE) 89.2",
   "SKYWORKS SOLUTIONS, INC. (SWKS) 89.1",
   "COGNIZANT TECHNOLOGY SOLUTIONS CORP (CTSH) 88.9",
   "UFP INDUSTRIES INC (UFPI) 88.8",
+  "PENSKE AUTOMOTIVE GROUP, INC. (PAG) 88.5",
+  "JOHNSON & JOHNSON (JNJ) 88.4",
+  "RELIANCE, INC. (RS) 88.3",
+  "EXPEDITORS INTERNATIONAL OF WASHINGTON INC (EXPD) 88.3",
   "CIRRUS LOGIC, INC. (CRUS) 88.3",
-  "CARTERS INC (CRI) 88",
+  "CARTERS INC (CRI) 88.2",
+  "EAGLE MATERIALS INC (EXP) 88.2",
+  "DECKERS OUTDOOR CORP (DECK) 88.1",
+  "POOL CORP (POOL) 87.8",
+  "CISCO SYSTEMS, INC. (CSCO) 87.7",
+  "LANDSTAR SYSTEM INC (LSTR) 87.6",
   "EnerSys (ENS) 87.4",
+  "PACCAR INC (PCAR) 87.3",
+  "C. H. ROBINSON WORLDWIDE, INC. (CHRW) 87.3",
+  "UNITED PARCEL SERVICE INC (UPS) 87.2",
   "LENNAR CORP /NEW/ (LEN) 87.2",
-  "TEXTRON INC (TXT) 85.3",
+  "WINNEBAGO INDUSTRIES INC (WGO) 87.2",
+  "ROBERT HALF INC. (RHI) 87.1",
+  "NetApp, Inc. (NTAP) 87",
+  "INSIGHT ENTERPRISES INC (NSIT) 86.7",
+  "F5, INC. (FFIV) 86.6",
+  "NIKE, Inc. (NKE) 86.3",
+  "MUELLER INDUSTRIES INC (MLI) 85.9",
+  "COLUMBIA SPORTSWEAR CO (COLM) 85.7",
+  "TEXTRON INC (TXT) 85.7",
+  "Snap-on Inc (SNA) 85.7",
+  "LOCKHEED MARTIN CORP (LMT) 85.7",
+  "CARLISLE COMPANIES INC (CSL) 85.2",
+  "MCGRATH RENTCORP (MGRC) 85",
   "LKQ CORP (LKQ) 84.8"
  ],
  "criterion_medians_large_priced": {
@@ -262,7 +398,7 @@
   "c5": 40,
   "c6": 42.2,
   "c7": 48.1,
-  "total": 59.7
+  "total": 67.5
  },
  "P21": {
   "n": 1518,
@@ -367,51 +503,49 @@
   "large_nonfin_priced": {
    "n": 1328,
    "invest_moves": [
-    "UFP INDUSTRIES INC (UFPI) Invest -> Watch: P/E score 98.4 -> 91.4, P/B score 80.2 -> 74.7",
     "COGNIZANT TECHNOLOGY SOLUTIONS CORP (CTSH) Invest -> Watch: P/E score 100 -> 92.9, P/B score 80.1 -> 78"
    ],
-   "band_changed": 40,
-   "band_changed_pct": 3,
+   "band_changed": 9,
+   "band_changed_pct": 0.7,
    "moves": {
-    "Watch -> Avoid": 31,
-    "Avoid -> Watch": 7,
-    "Invest -> Watch": 2
+    "Watch -> Avoid": 7,
+    "Invest -> Watch": 1,
+    "Avoid -> Watch": 1
    },
    "c6_or_c7_level_changed": 221,
    "bands_fy2024_medians": {
-    "Invest": 11,
-    "Watch": 642,
-    "Avoid": 646
+    "Invest": 42,
+    "Watch": 831,
+    "Avoid": 426
    },
    "bands_fy2023_medians": {
-    "Invest": 9,
-    "Watch": 620,
-    "Avoid": 670
+    "Invest": 41,
+    "Watch": 826,
+    "Avoid": 432
    }
   },
   "all_nonfin_priced": {
    "n": 2960,
    "invest_moves": [
-    "UFP INDUSTRIES INC (UFPI) Invest -> Watch: P/E score 98.4 -> 91.4, P/B score 80.2 -> 74.7",
     "COGNIZANT TECHNOLOGY SOLUTIONS CORP (CTSH) Invest -> Watch: P/E score 100 -> 92.9, P/B score 80.1 -> 78"
    ],
-   "band_changed": 53,
-   "band_changed_pct": 1.8,
+   "band_changed": 17,
+   "band_changed_pct": 0.6,
    "moves": {
-    "Watch -> Avoid": 42,
-    "Avoid -> Watch": 9,
-    "Invest -> Watch": 2
+    "Watch -> Avoid": 15,
+    "Invest -> Watch": 1,
+    "Avoid -> Watch": 1
    },
    "c6_or_c7_level_changed": 312,
    "bands_fy2024_medians": {
-    "Invest": 11,
-    "Watch": 823,
-    "Avoid": 1948
+    "Invest": 42,
+    "Watch": 1064,
+    "Avoid": 1676
    },
    "bands_fy2023_medians": {
-    "Invest": 9,
-    "Watch": 792,
-    "Avoid": 1981
+    "Invest": 41,
+    "Watch": 1051,
+    "Avoid": 1690
    }
   }
  },
@@ -465,6 +599,168 @@
    "mean_loss_year_share_pct": 58.3,
    "still_filing_pct": 78.4,
    "failure_exit_pct": 4.2
+  }
+ },
+ "A11_backtest_fy2014": {
+  "note": "FY2014 firms on non-price criteria, followed to FY2024. Graham route = criteria 1–5; Buffett route = 1, 3, 4, 5 + B1–B3; either = Invest by one route or both.",
+  "graham_route": {
+   "Invest": {
+    "n": 175,
+    "median_real_eps_cagr_pct": 4.8,
+    "eps_computable": 125,
+    "mean_loss_year_share_pct": 10.6,
+    "still_filing_pct": 80,
+    "failure_exit_pct": 1.1
+   },
+   "Watch": {
+    "n": 1134,
+    "median_real_eps_cagr_pct": 4.7,
+    "eps_computable": 566,
+    "mean_loss_year_share_pct": 18.7,
+    "still_filing_pct": 65.5,
+    "failure_exit_pct": 2.9
+   },
+   "Avoid": {
+    "n": 4345,
+    "median_real_eps_cagr_pct": 8.1,
+    "eps_computable": 245,
+    "mean_loss_year_share_pct": 70,
+    "still_filing_pct": 34.6,
+    "failure_exit_pct": 37.4
+   }
+  },
+  "buffett_route": {
+   "Invest": {
+    "n": 109,
+    "median_real_eps_cagr_pct": 5.7,
+    "eps_computable": 82,
+    "mean_loss_year_share_pct": 6,
+    "still_filing_pct": 81.7,
+    "failure_exit_pct": 0.9
+   },
+   "Watch": {
+    "n": 1036,
+    "median_real_eps_cagr_pct": 4.7,
+    "eps_computable": 534,
+    "mean_loss_year_share_pct": 16.3,
+    "still_filing_pct": 65.5,
+    "failure_exit_pct": 3.2
+   },
+   "Avoid": {
+    "n": 4509,
+    "median_real_eps_cagr_pct": 6.7,
+    "eps_computable": 320,
+    "mean_loss_year_share_pct": 68.5,
+    "still_filing_pct": 35.9,
+    "failure_exit_pct": 36
+   }
+  },
+  "either_route": {
+   "Invest": {
+    "n": 222,
+    "median_real_eps_cagr_pct": 4.9,
+    "eps_computable": 160,
+    "mean_loss_year_share_pct": 9.5,
+    "still_filing_pct": 80.2,
+    "failure_exit_pct": 0.9
+   },
+   "Watch": {
+    "n": 1206,
+    "median_real_eps_cagr_pct": 4.8,
+    "eps_computable": 576,
+    "mean_loss_year_share_pct": 19.3,
+    "still_filing_pct": 63.9,
+    "failure_exit_pct": 3.6
+   },
+   "Avoid": {
+    "n": 4226,
+    "median_real_eps_cagr_pct": 8.7,
+    "eps_computable": 200,
+    "mean_loss_year_share_pct": 71.5,
+    "still_filing_pct": 34,
+    "failure_exit_pct": 38.1
+   }
+  }
+ },
+ "A11_backtest_fy2020_all": {
+  "note": "FY2020 firms with a price, all criteria, followed to FY2024 (4 years).",
+  "graham_route": {
+   "Invest": {
+    "n": 9,
+    "median_real_eps_cagr_pct": -1.1,
+    "eps_computable": 8,
+    "mean_loss_year_share_pct": 8.3,
+    "still_filing_pct": 100,
+    "failure_exit_pct": 0
+   },
+   "Watch": {
+    "n": 625,
+    "median_real_eps_cagr_pct": 4.4,
+    "eps_computable": 472,
+    "mean_loss_year_share_pct": 10.7,
+    "still_filing_pct": 91.5,
+    "failure_exit_pct": 0.5
+   },
+   "Avoid": {
+    "n": 1761,
+    "median_real_eps_cagr_pct": 11.4,
+    "eps_computable": 322,
+    "mean_loss_year_share_pct": 58.3,
+    "still_filing_pct": 78.4,
+    "failure_exit_pct": 4.2
+   }
+  },
+  "buffett_route": {
+   "Invest": {
+    "n": 67,
+    "median_real_eps_cagr_pct": 4.5,
+    "eps_computable": 64,
+    "mean_loss_year_share_pct": 2.6,
+    "still_filing_pct": 98.5,
+    "failure_exit_pct": 0
+   },
+   "Watch": {
+    "n": 759,
+    "median_real_eps_cagr_pct": 6,
+    "eps_computable": 544,
+    "mean_loss_year_share_pct": 12,
+    "still_filing_pct": 90.6,
+    "failure_exit_pct": 0.7
+   },
+   "Avoid": {
+    "n": 1569,
+    "median_real_eps_cagr_pct": 13.2,
+    "eps_computable": 194,
+    "mean_loss_year_share_pct": 63.7,
+    "still_filing_pct": 76.9,
+    "failure_exit_pct": 4.6
+   }
+  },
+  "either_route": {
+   "Invest": {
+    "n": 75,
+    "median_real_eps_cagr_pct": 4.5,
+    "eps_computable": 71,
+    "mean_loss_year_share_pct": 3,
+    "still_filing_pct": 98.7,
+    "failure_exit_pct": 0
+   },
+   "Watch": {
+    "n": 846,
+    "median_real_eps_cagr_pct": 6,
+    "eps_computable": 588,
+    "mean_loss_year_share_pct": 13.2,
+    "still_filing_pct": 90.4,
+    "failure_exit_pct": 0.6
+   },
+   "Avoid": {
+    "n": 1103,
+    "median_real_eps_cagr_pct": 16.8,
+    "eps_computable": 123,
+    "mean_loss_year_share_pct": 64.2,
+    "still_filing_pct": 74.3,
+    "failure_exit_pct": 5.2
+   }
   }
  }
 }

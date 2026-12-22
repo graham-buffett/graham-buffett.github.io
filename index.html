@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Graham's modern screen</title>
-<meta name="description" content="A Graham-style stock screen: live SEC filings and prices, scored on seven modernised Graham criteria.">
+<title>Graham-Buffett screener</title>
+<meta name="description" content="A value-investing stock screen: live SEC filings and prices, rated by Benjamin Graham's route (a fair company at a wonderful price) or Warren Buffett's route (a wonderful company at a fair price).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22105%2070%20190%20190%22%20width%3D%2264%22%20height%3D%2264%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22skin%22%20cx%3D%2245%25%22%20cy%3D%2240%25%22%20r%3D%2265%25%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23E9CFB4%22%2F%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23D6B394%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23B98F6E%22%2F%3E%20%3C%2FradialGradient%3E%20%3ClinearGradient%20id%3D%22hair%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234A3424%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2322170F%22%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22coat%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233A2C21%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231E1610%22%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22shade%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235A3B26%22%20stop-opacity%3D%22.28%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Cpath%20d%3D%22M20%2C500%20C26%2C420%2070%2C388%20140%2C372%20L200%2C360%20L260%2C372%20C330%2C388%20374%2C420%20380%2C500Z%22%20fill%3D%22url(%23coat)%22%2F%3E%20%3Cpath%20d%3D%22M150%2C372%20L188%2C470%20L170%2C500%20L118%2C500%20C122%2C440%20132%2C400%20150%2C372Z%22%20fill%3D%22%232A1F17%22%2F%3E%20%3Cpath%20d%3D%22M250%2C372%20L212%2C470%20L230%2C500%20L282%2C500%20C278%2C440%20268%2C400%20250%2C372Z%22%20fill%3D%22%232A1F17%22%2F%3E%20%3Cpath%20d%3D%22M150%2C372%20L188%2C470%20M250%2C372%20L212%2C470%22%20stroke%3D%22%234E3D2F%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%20%3Cpath%20d%3D%22M170%2C388%20L200%2C500%20L230%2C388%20L218%2C383%20L200%2C430%20L182%2C383Z%22%20fill%3D%22%2346362A%22%2F%3E%20%3Cpath%20d%3D%22M168%2C352%20L200%2C404%20L232%2C352%20L222%2C346%20L200%2C372%20L178%2C346Z%22%20fill%3D%22%23F4EEE4%22%2F%3E%20%3Cpath%20d%3D%22M168%2C352%20L186%2C392%20L176%2C398%20L160%2C362Z%20M232%2C352%20L214%2C392%20L224%2C398%20L240%2C362Z%22%20fill%3D%22%23E6DED1%22%2F%3E%20%3Cpath%20d%3D%22M193%2C378%20L207%2C378%20L211%2C392%20L200%2C396%20L189%2C392Z%22%20fill%3D%22%236E2C2C%22%2F%3E%20%3Cpath%20d%3D%22M190%2C394%20L210%2C394%20L216%2C470%20L200%2C488%20L184%2C470Z%22%20fill%3D%22%237C3434%22%2F%3E%20%3Cpath%20d%3D%22M196%2C410%20L204%2C410%20M194%2C440%20L206%2C440%22%20stroke%3D%22%235E2626%22%20stroke-width%3D%222%22%2F%3E%20%3Cpath%20d%3D%22M172%2C318%20C172%2C334%20171%2C345%20168%2C352%20L200%2C372%20L232%2C352%20C229%2C345%20228%2C334%20228%2C318Z%22%20fill%3D%22%23C9A281%22%2F%3E%20%3Cpath%20d%3D%22M178%2C338%20C190%2C348%20212%2C348%20222%2C338%22%20stroke%3D%22%23A7805F%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20opacity%3D%22.6%22%2F%3E%20%3Cg%20transform%3D%22translate(-16%2C10)%20scale(1.08)%22%3E%20%3Cpath%20d%3D%22M128%2C206%20C116%2C200%20110%2C222%20116%2C240%20C120%2C254%20130%2C258%20136%2C252Z%22%20fill%3D%22%23D3AE8E%22%2F%3E%20%3Cpath%20d%3D%22M272%2C206%20C284%2C200%20290%2C222%20284%2C240%20C280%2C254%20270%2C258%20264%2C252Z%22%20fill%3D%22%23C79F7E%22%2F%3E%20%3Cpath%20d%3D%22M132%2C170%20C130%2C118%20162%2C92%20200%2C92%20C238%2C92%20270%2C118%20268%2C170%20C268%2C232%20258%2C282%20228%2C310%20C214%2C322%20186%2C322%20172%2C310%20C142%2C282%20132%2C232%20132%2C170Z%22%20fill%3D%22url(%23skin)%22%2F%3E%20%3Cpath%20d%3D%22M200%2C92%20C238%2C92%20270%2C118%20268%2C170%20C268%2C232%20258%2C282%20228%2C310%20C214%2C322%20200%2C322%20200%2C322Z%22%20fill%3D%22url(%23shade)%22%2F%3E%20%3Cpath%20d%3D%22M128%2C182%20C118%2C118%20150%2C70%20204%2C68%20C254%2C66%20284%2C104%20274%2C180%20C268%2C150%20262%2C134%20250%2C124%20C228%2C112%20198%2C112%20172%2C116%20C160%2C120%20150%2C130%20144%2C146%20C138%2C158%20134%2C170%20128%2C182Z%22%20fill%3D%22url(%23hair)%22%2F%3E%20%3Cpath%20d%3D%22M168%2C84%20C196%2C78%20230%2C80%20256%2C98%22%20stroke%3D%22%236A4D37%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20opacity%3D%22.7%22%2F%3E%20%3Cpath%20d%3D%22M160%2C96%20C190%2C90%20226%2C92%20252%2C110%22%20stroke%3D%22%236A4D37%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20opacity%3D%22.5%22%2F%3E%20%3Cpath%20d%3D%22M166%2C82%20C160%2C96%20152%2C110%20146%2C128%22%20stroke%3D%22%231A120B%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20opacity%3D%22.6%22%2F%3E%20%3Cpath%20d%3D%22M152%2C170%20C162%2C162%20178%2C160%20190%2C166%22%20stroke%3D%22%233A2819%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%20%3Cpath%20d%3D%22M210%2C166%20C222%2C160%20238%2C162%20248%2C170%22%20stroke%3D%22%233A2819%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%20%3Cpath%20d%3D%22M158%2C188%20C166%2C181%20180%2C181%20188%2C188%20C180%2C193%20166%2C193%20158%2C188Z%22%20fill%3D%22%23F6EFE6%22%2F%3E%20%3Cpath%20d%3D%22M212%2C188%20C220%2C181%20234%2C181%20242%2C188%20C234%2C193%20220%2C193%20212%2C188Z%22%20fill%3D%22%23F6EFE6%22%2F%3E%20%3Ccircle%20cx%3D%22173%22%20cy%3D%22187.5%22%20r%3D%224.6%22%20fill%3D%22%233B2A1C%22%2F%3E%3Ccircle%20cx%3D%22227%22%20cy%3D%22187.5%22%20r%3D%224.6%22%20fill%3D%22%233B2A1C%22%2F%3E%20%3Cpath%20d%3D%22M158%2C188%20C166%2C181%20180%2C181%20188%2C188%20M212%2C188%20C220%2C181%20234%2C181%20242%2C188%22%20stroke%3D%22%234A3424%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%2F%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%232E2116%22%20stroke-width%3D%222.4%22%3E%20%3Ccircle%20cx%3D%22173%22%20cy%3D%22188%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22227%22%20cy%3D%22188%22%20r%3D%2218%22%2F%3E%20%3Cpath%20d%3D%22M191%2C186%20C195%2C182%20205%2C182%20209%2C186%22%2F%3E%20%3Cpath%20d%3D%22M155%2C184%20L134%2C180%20M245%2C184%20L266%2C180%22%2F%3E%20%3C%2Fg%3E%20%3Cpath%20d%3D%22M202%2C196%20C204%2C214%20208%2C230%20212%2C240%20C206%2C246%20196%2C246%20190%2C242%22%20stroke%3D%22%239C7456%22%20stroke-width%3D%222.2%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M180%2C268%20C192%2C274%20208%2C274%20220%2C268%22%20stroke%3D%22%238A5A44%22%20stroke-width%3D%222.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M186%2C278%20C196%2C282%20206%2C282%20214%2C278%22%20stroke%3D%22%23B98F6E%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20opacity%3D%22.7%22%2F%3E%20%3Cpath%20d%3D%22M146%2C236%20C152%2C270%20166%2C296%20184%2C312%22%20stroke%3D%22%23B68C6B%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20opacity%3D%22.35%22%2F%3E%20%3Cpath%20d%3D%22M254%2C236%20C248%2C270%20234%2C296%20216%2C312%22%20stroke%3D%22%239E7656%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20opacity%3D%22.4%22%2F%3E%20%3C%2Fg%3E%20%3Cpath%20d%3D%22M276%2C430%20L304%2C424%20L300%2C436%20L280%2C440Z%22%20fill%3D%22%23E8DFD0%22%2F%3E%20%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
@@ -188,6 +188,17 @@ tbody tr.gap{cursor:default}
 .ticks span{position:absolute;transform:translateX(-50%)} .ticks span:first-child{transform:none}
 .vline{margin-top:12px;font-size:15px}
 .crit{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;padding:16px 22px 6px}
+.crit .cg{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:8px 0 -2px;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.crit .cg:first-child{margin-top:0}.crit .cg .rb{width:22px;height:22px}.crit .cg small{font:400 12px var(--sans);letter-spacing:0;text-transform:none}
+.crit .cg .gt{margin-left:auto;font:600 12px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+.rb{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}.rb svg{width:22px;height:22px;display:block}
+.rb.big svg{width:34px;height:34px}.rb .hs{font-size:15px;line-height:1}.rb.big .hs{font-size:22px}
+.rb.both .g{transform:rotate(-8deg)}.rb.both .b{transform:rotate(8deg)}
+.pill+.rb{margin-left:6px}
+.rline{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font:500 13px var(--sans);color:var(--ink)}
+.crx h3 .rb{margin-right:4px}.routes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.routes>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.routes b{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+@media (max-width:640px){.routes{grid-template-columns:1fr}}
 .c{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
 .c .l{font-size:14.5px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .c .vd{font:700 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap;color:var(--muted);border:1px solid var(--line)}
@@ -510,7 +521,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <button role="tab" id="tab-top10" data-tab="top10" aria-selected="false">Top 10</button>
     <button role="tab" id="tab-sources" data-tab="sources" aria-selected="false">Data source</button>
   </nav>
-  <h1 id="title">Graham's modern screen</h1>
+  <h1 id="title">Graham-Buffett screener</h1>
   <div class="tag">Value, patiently.</div>
   <div class="searchwrap" id="searchwrap">
     <form class="search" id="searchForm" role="search" autocomplete="off">
@@ -567,6 +578,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <tr><td>Finnhub</td><td>Today's share price, and the S&amp;P 500 (SPY) to scale sector valuations to today's market.</td><td>Once a day for the watchlist; live for searches</td></tr>
       <tr><td>Twelve Data</td><td>Price history for the stock charts: every 5 minutes (1D, 1W), daily (1M–5Y), weekly (MAX).</td><td>Daily; 1D and 1W every 10 minutes</td></tr>
       <tr><td>SimFin</td><td>Historical year-end share prices, used to build sector P/E and P/B medians and the stored reference scores (Top 10).</td><td>Loaded on the analyst's machine; raw prices are never published (licence)</td></tr>
+      <tr><td>US Department of the Treasury</td><td>10-year Treasury par yield, the safe alternative in Buffett's price test (B4).</td><td>Each trading day</td></tr>
       <tr><td>US Bureau of Labor Statistics</td><td>Consumer prices (CPI-U), to inflate Graham's size bar and to measure growth after inflation.</td><td>Each release</td></tr>
       <tr><td>Google Sheet</td><td>The analyst's watchlist, holdings, caps and quarterly budget.</td><td>Read every time Today's action runs</td></tr>
       <tr><td>Anthropic Claude (Haiku 5.5)</td><td>Plain-English explanations and the chat. It can search the web for news and cites its sources. It never sets a score or rating.</td><td>On request</td></tr>
@@ -576,27 +588,30 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
   <div class="card glide" style="animation-delay:.08s">
     <h2>How a stock is rated</h2>
-    <div class="prose"><p>Each of the seven criteria below is scored from 0 to 100. <b>80 means the stock just meets our modernised version of Graham's bar.</b> Above 80 rewards doing better than the bar; below 80 falls in proportion to the shortfall. The overall score is the plain average of the seven (equal weights). Neither end comes easily: 100 is reserved for the very best, and a weak result shrinks gradually rather than dropping to 0. A 0 appears only when a test can't be measured at all (for example, no earnings to value), and the stock page says so.</p>
+    <div class="prose"><p>Two great investors, two ways to a good investment. <b>Benjamin Graham</b> bought a fair company at a wonderful price. <b>Warren Buffett</b>, his student, came to prefer a wonderful company at a fair price. The screen runs both.</p>
+      <div class="routes"><div><b><span class="rbx" data-route="Graham"></span>Graham’s route</b>Size, earnings stability, shareholder returns and earnings growth, plus Graham’s strong financial condition and a low price against earnings and against assets: 7 tests.</div>
+        <div><b><span class="rbx" data-route="Buffett"></span>Buffett’s route</b>The same four shared tests, plus a high return on equity with little debt, profit that turns into owner cash, kept earnings that earn their keep, and a fair price against owner earnings: 8 tests.</div></div>
+      <p>Each test is scored from 0 to 100. <b>80 means the stock just meets the bar.</b> Above 80 rewards doing better than the bar; below 80 falls in proportion to the shortfall. A route’s score is the plain average of its tests (equal weights). Neither end comes easily: 100 is reserved for the very best, and a weak result shrinks gradually rather than dropping to 0. A 0 appears only when a test can't be measured at all (for example, no earnings to value), and the stock page says so.</p>
       <p>Each criterion on a stock's page carries one word for its score, the same for every criterion: <b>Excellent</b> 90 and over, <b>Strong</b> 80 to 90 (both meet the bar), <b>A little short</b> 60 to 80, <b>Weak</b> under 60. The criterion names themselves are neutral; Graham's original titles, such as "strong financial condition", are shown below for reference only. On a stock page, click any criterion card to see how its score was worked out, step by step, with that company's own numbers.</p>
-      <p>The rating follows Graham's own logic: a defensive stock must pass <i>every</i> test, so one weak area can't be hidden by strength elsewhere.</p></div>
+      <p>The rating keeps Graham’s all-must-pass logic: a stock is <b>Invest</b> when it passes <i>every</i> test on at least one route, so one weak area can’t be hidden by strength elsewhere. The emblem beside the rating shows whose rules it passed: Graham’s book, Buffett’s castle and moat, or both together. Otherwise the stronger route’s average decides between Watch and Avoid.</p></div>
     <div class="bands" id="bands">
       <div class="band bi" role="button" tabindex="0" aria-expanded="false" data-b="Invest">
         <div class="btop"><span class="bico" aria-hidden="true">✓</span><span class="bcount"><span class="n" data-n="Invest">–</span><small>today</small></span></div>
         <b>Invest</b><span class="tag">Passes every test</span>
         <span class="dots" aria-hidden="true"><i class="g" style="--d:0ms"></i><i class="g" style="--d:70ms"></i><i class="g" style="--d:140ms"></i><i class="g" style="--d:210ms"></i><i class="g" style="--d:280ms"></i><i class="g" style="--d:350ms"></i><i class="g" style="--d:420ms"></i></span>
-        <span class="bdesc">All 7 criteria score 80 or more. The only stocks that get money.</span><span class="bex"></span><span class="bmore">Show an example <span class="car">▸</span></span>
+        <span class="bdesc">Every test on Graham’s or Buffett’s route scores 80 or more. The only stocks that get money.</span><span class="bex"></span><span class="bmore">Show an example <span class="car">▸</span></span>
       </div>
       <div class="band bw" role="button" tabindex="0" aria-expanded="false" data-b="Watch">
         <div class="btop"><span class="bico" aria-hidden="true">◐</span><span class="bcount"><span class="n" data-n="Watch">–</span><small>today</small></span></div>
         <b>Watch</b><span class="tag">Good, not there yet</span>
         <span class="dots" aria-hidden="true"><i class="g" style="--d:0ms"></i><i class="g" style="--d:70ms"></i><i class="g" style="--d:140ms"></i><i class="g" style="--d:210ms"></i><i class="g" style="--d:280ms"></i><i class="g" style="--d:350ms"></i><i class="w" style="--d:420ms"></i></span>
-        <span class="bdesc">Averages 60+, but at least one criterion falls short of 80.</span><span class="bex"></span><span class="bmore">Show an example <span class="car">▸</span></span>
+        <span class="bdesc">Its stronger route averages 60+, but at least one test on each route falls short of 80.</span><span class="bex"></span><span class="bmore">Show an example <span class="car">▸</span></span>
       </div>
       <div class="band ba" role="button" tabindex="0" aria-expanded="false" data-b="Avoid">
         <div class="btop"><span class="bico" aria-hidden="true">✕</span><span class="bcount"><span class="n" data-n="Avoid">–</span><small>today</small></span></div>
         <b>Avoid</b><span class="tag">Too many weak spots</span>
         <span class="dots" aria-hidden="true"><i class="g" style="--d:0ms"></i><i class="a" style="--d:70ms"></i><i class="w" style="--d:140ms"></i><i class="a" style="--d:210ms"></i><i class="a" style="--d:280ms"></i><i class="w" style="--d:350ms"></i><i class="a" style="--d:420ms"></i></span>
-        <span class="bdesc">Averages below 60 across the seven criteria.</span><span class="bex"></span><span class="bmore">Show an example <span class="car">▸</span></span>
+        <span class="bdesc">Both routes average below 60.</span><span class="bex"></span><span class="bmore">Show an example <span class="car">▸</span></span>
       </div>
       <div class="band bt" role="button" tabindex="0" aria-expanded="false" data-b="Too new">
         <div class="btop"><span class="bico" aria-hidden="true" style="font-size:14px">&lt;5</span><span class="bcount"><span class="n" data-n="Too new">–</span><small>today</small></span></div>
@@ -615,8 +630,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </div>
 
   <div class="card glide" style="animation-delay:.16s">
-    <h2>The seven criteria</h2>
-    <div class="lede">Graham set these rules in <i>The Intelligent Investor</i> (1973) for the defensive investor. Each one is kept in spirit, with changes where today's companies or accounts would otherwise mislead.</div>
+    <h2>Graham’s seven criteria</h2>
+    <div class="lede">Graham set these rules in <i>The Intelligent Investor</i> (1973) for the defensive investor. Each one is kept in spirit, with changes where today's companies or accounts would otherwise mislead. Criteria 1, 3, 4 and 5 count on both routes; 2, 6 and 7 are Graham’s route only.</div>
 
     <div class="crx"><h3>1 · Size <small>Graham: adequate size</small></h3><div class="cols">
       <div><b>Graham</b>Annual sales of at least $100 million (industrial companies).</div>
@@ -654,12 +669,38 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <div><b>Score</b>Three-quarters of the sector median = 80, rising evenly to 100 only at zero; equal to the median = 50; above it, 50 ÷ the multiple, never 0. Not measurable (0) if book value is zero or negative.</div></div></div>
   </div>
 
+  <div class="card glide" style="animation-delay:.2s">
+    <h2>Buffett’s four tests</h2>
+    <div class="lede">From Warren Buffett’s letters to Berkshire Hathaway shareholders: the acquisition criteria (1984 and 1986), “owner earnings” (1986) and the retained-earnings test (1984). Buffett’s route uses these four with the four shared tests (1, 3, 4, 5). The typical and top-10% levels come from all US company-years since 2010.</div>
+
+    <div class="crx"><h3>B1 · Return on equity <small>Buffett: “good returns on equity while employing little or no debt”</small></h3><div class="cols">
+      <div><b>Buffett</b>Businesses earning good returns on equity while employing little or no debt.</div>
+      <div><b>Ours</b>The typical (median) yearly return on average equity over the last 10 years, on adjusted earnings, so one odd year does not decide it. If equity is negative, return on equity plus debt is used and flagged. Debt: long-term debt ÷ 3-year average profit, the years of profit it would take to repay.</div>
+      <div><b>Score</b>Average of two parts. <i>Return:</i> 80 at 15%, 100 at the top 10%, 50 at the typical company. <i>Debt:</i> 100 with none, 80 at 3 years of profit, falling in proportion beyond. Banks and insurers: return only.</div></div></div>
+
+    <div class="crx"><h3>B2 · Owner earnings <small>Buffett: “owner earnings” (1986)</small></h3><div class="cols">
+      <div><b>Buffett</b>Reported earnings plus depreciation and other non-cash charges, less the capital spending the business needs to keep its competitive position.</div>
+      <div><b>Ours</b>Cash from operations minus capital spending, both from the SEC cash-flow statement, as a share of adjusted profit over 10 years. All capital spending is subtracted, not only upkeep, so it errs on the strict side. Banks and insurers: owner earnings taken as profit.</div>
+      <div><b>Score</b>80 when at least 80% of profit arrives as owner cash; up to 100 at 125% or the top 10%. Below the bar, in proportion. 0 if owner earnings are negative in total.</div></div></div>
+
+    <div class="crx"><h3>B3 · Retained earnings <small>Buffett: $1 retained, $1 of value (1984)</small></h3><div class="cols">
+      <div><b>Buffett</b>Keep earnings only if, “for every dollar retained by the corporation, at least one dollar of market value will be created for owners”.</div>
+      <div><b>Ours</b>Share prices before 2020 aren’t in the data, so the test uses what drives value: the rise in yearly profit (last 3 vs first 3 years of 10) for every dollar kept after dividends and buybacks, all in today’s money. A company that handed back everything passes, because no kept dollar was wasted.</div>
+      <div><b>Score</b>80 when each kept dollar adds 10 cents of yearly profit (10%, about the long-run return on US shares); up to 100 at the top 10%. Below the bar, in proportion.</div></div></div>
+
+    <div class="crx"><h3>B4 · Price vs owner earnings <small>Buffett: “an offering price”, a fair one</small></h3><div class="cols">
+      <div><b>Buffett</b>A wonderful company at a fair price, compared with what the money would earn elsewhere.</div>
+      <div><b>Ours</b>3-year average owner earnings ÷ market value: the yearly return a buyer of the whole company would get. Compared with today’s 10-year US Treasury yield (the Treasury’s daily par yield file), the safe alternative.</div>
+      <div><b>Score</b>80 when the owner-earnings yield equals the Treasury yield, 100 at twice it; below it, in proportion. 0 without positive owner earnings.</div></div></div>
+  </div>
+
   <div class="card glide" style="animation-delay:.24s">
     <h2>Limits</h2>
     <div class="prose"><ul>
       <li>Company figures update only when the company files with the SEC (every quarter).</li>
-      <li>Stored scores, used in Top 10 and when live searches run out, value criteria 6–7 at a reference price (<span id="refDate">the last price load</span>). Live scores use today's price.</li>
+      <li>Stored scores, used in Top 10 and when live searches run out, value the price tests (6, 7 and B4) at a reference price (<span id="refDate">the last price load</span>). Live scores use today's price.</li>
       <li>Fifteen years of history is the most the SEC's machine-readable data allows; Graham asked for 20 years of dividends.</li>
+      <li>Buffett also asks for things no filing can measure: a simple business he understands, and able, honest management. Those judgements stay with you.</li>
       <li>A screen, not advice. AI explanations can be wrong; the scores and ratings come from code, and a person makes the decision.</li>
     </ul></div>
   </div>
@@ -667,6 +708,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 <footer>
   <span>AI can make mistakes; you make the final decision.</span>
+  <span>An independent project inspired by the published writings of Benjamin Graham and Warren Buffett. Not affiliated with or endorsed by Warren Buffett or Berkshire Hathaway.</span>
   <span>The watchlist Sheet values (holdings, budget, notes, analyst) are fictional, for demonstration. Company data and prices are real.</span>
   <a href="#data-source" id="srcLink">Data source</a><a href="#" id="logLink">Decision log</a><a href="#" id="keyLink">Own API key</a>
 </footer>
@@ -686,10 +728,19 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </form></dialog>
 
 <script type="module">
-import { scoreFromFacts, readSheet, applyPolicy, findTicker, myList, WATCHLIST_MAX, CRITERIA, fmt, SPY_REF, CRIT_WORDS, critPhrase, flagWords, critVerdict } from './app/engine.mjs';
+import { scoreFromFacts, readSheet, applyPolicy, findTicker, myList, WATCHLIST_MAX, CRITERIA, CRIT_GROUPS, GRAHAM_KEYS, BUFFETT_KEYS, ROUTE_LABEL, fmt, SPY_REF, CRIT_WORDS, critPhrase, flagWords, critVerdict } from './app/engine.mjs';
 // Weakest criterion, shown beside a score so a high-average Watch stock explains itself
 const critLevel = v => v == null ? '' : v >= 80 ? 'lv-g' : v >= 60 ? 'lv-y' : 'lv-r';
-const weakest = sc => { if (!sc) return null; const w = CRITERIA.filter(([k]) => sc[k] != null).sort((a, b) => sc[a[0]] - sc[b[0]])[0]; return w ? { k: w[0], label: w[1].toLowerCase(), v: sc[w[0]] } : null; };
+// A11: judge a stock on its stronger route (the one with the higher average), so its weakest test is the one that matters
+const routeAvg = (sc, ks) => ks.every(k => sc[k] != null) ? ks.reduce((s, k) => s + sc[k], 0) / ks.length : null;
+const leadKeys = sc => { if (!sc) return GRAHAM_KEYS; const g = routeAvg(sc, GRAHAM_KEYS), b = routeAvg(sc, BUFFETT_KEYS); const gp = GRAHAM_KEYS.every(k => sc[k] >= 80), bp = BUFFETT_KEYS.every(k => sc[k] >= 80);
+  return gp && !bp ? GRAHAM_KEYS : bp && !gp ? BUFFETT_KEYS : (b ?? -1) > (g ?? -1) ? BUFFETT_KEYS : GRAHAM_KEYS; };
+const leadName = sc => leadKeys(sc) === BUFFETT_KEYS ? 'Buffett' : 'Graham';
+const weakest = sc => { if (!sc) return null; const ks = leadKeys(sc); const w = CRITERIA.filter(([k]) => ks.includes(k) && sc[k] != null).sort((a, b) => sc[a[0]] - sc[b[0]])[0]; return w ? { k: w[0], label: w[1].toLowerCase(), v: sc[w[0]] } : null; };
+// Route emblems (A11): drawn symbols, not portraits. Graham = The Intelligent Investor (open book); Buffett = a castle and its moat.
+const BOOK_SVG = '<svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.2c3.2-1.3 6.6-1 10 1.2v13.8c-3.4-2.2-6.8-2.5-10-1.2z" fill="#F3E6CF" stroke="#6B4F35" stroke-width="1.3" stroke-linejoin="round"/><path d="M22 5.2c-3.2-1.3-6.6-1-10 1.2v13.8c3.4-2.2 6.8-2.5 10-1.2z" fill="#F3E6CF" stroke="#6B4F35" stroke-width="1.3" stroke-linejoin="round"/><text x="7.1" y="15.2" font-size="7.5" font-family="Georgia,serif" font-weight="700" text-anchor="middle" fill="#6B4F35">G</text><path d="M14.5 10h5M14.5 12.5h5M14.5 15h4" stroke="#B89A72" stroke-width=".9" stroke-linecap="round"/></svg>';
+const CASTLE_SVG = '<svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V7.5h2.2v2h2V7.5h2.2v2h2V7.5h2.2v2h2V7.5H19V18z" fill="#EAD3A2" stroke="#8A5A1E" stroke-width="1.2" stroke-linejoin="round"/><path d="M10.4 18v-2.6a1.6 1.6 0 0 1 3.2 0V18z" fill="#8A5A1E"/><text x="12" y="14.1" font-size="5.6" font-family="Georgia,serif" font-weight="700" text-anchor="middle" fill="#8A5A1E">B</text><path d="M1.5 20.8c1.7-1.3 3.4-1.3 5.1 0s3.4 1.3 5.1 0 3.4-1.3 5.1 0 3.4 1.3 5.1 0" fill="none" stroke="#3E7CA6" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const routeBadge = (route, big = false) => !route ? '' : `<span class="rb${big ? ' big' : ''}${route === 'Both' ? ' both' : ''}" role="img" aria-label="${esc(ROUTE_LABEL[route])}" title="${esc(ROUTE_LABEL[route])}">${route === 'Graham' ? BOOK_SVG : route === 'Buffett' ? CASTLE_SVG : BOOK_SVG + '<span class="hs" aria-hidden="true">🤝</span>' + CASTLE_SVG}</span>`;
 const listWords = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 const cap1 = t => t.charAt(0).toUpperCase() + t.slice(1);
 const weakHtml = sc => { const w = weakest(sc); if (!w) return ''; const v = Math.round(w.v);
@@ -711,7 +762,7 @@ const timeOf = iso => iso ? new Date(iso).toLocaleTimeString([], { hour: '2-digi
 const dateOf = iso => iso ? new Date(iso).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 const money = x => x == null ? '–' : '$' + Math.round(x).toLocaleString('en-US');
 const bandClass = b => b === 'Not rated' || b === 'Too new' ? 'Not' : b;
-const pill = band => `<span class="pill ${bandClass(band)}">${{ Invest: '●', Watch: '◐', Avoid: '○', 'Too new': '◌' }[band] || '–'} ${band}</span>`;
+const pill = (band, route) => `<span class="pill ${bandClass(band)}">${{ Invest: '●', Watch: '◐', Avoid: '○', 'Too new': '◌' }[band] || '–'} ${band}</span>${band === 'Invest' ? routeBadge(route) : ''}`;
 const titleCase = s => String(s || '').toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase());
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const AVATAR = $('avatar').innerHTML;
@@ -946,7 +997,7 @@ function renderResults() {
     ${lines.map((l, i) => `${i === 0 || lines[i - 1].band !== l.band ? `${i ? '<tr class="gap" aria-hidden="true"><td colspan="5"></td></tr>' : ''}<tr class="grp" style="--gc:var(--${{ Invest: 'invest', Watch: 'watch', Avoid: 'avoid' }[l.band] || 'none'})"><td colspan="5"><span class="dot"></span>${esc(l.band)}<span class="n">${(n => `${n} stock${n === 1 ? '' : 's'}`)(lines.filter(x => x.band === l.band).length)}</span></td></tr>` : ''}<tr data-t="${esc(l.ticker)}" tabindex="0">
       <td><b>${esc(l.ticker)}</b> ${esc(titleCase(l.company))}</td>
       <td>${l.total == null ? '–' : `<span class="bar"><i style="width:${Math.max(0, Math.min(100, l.total))}%"></i></span>${l.total.toFixed(1)}${weakHtml(state.results[l.ticker]?.scores)}`}</td>
-      <td>${pill(l.band)}</td>
+      <td>${pill(l.band, l.route)}</td>
       <td>${l.alloc ? money(l.alloc) : '–'}${state.decisions[l.ticker] ? `<div class="small">You: ${esc(state.decisions[l.ticker].decision)}${state.decisions[l.ticker].amount ? ' ' + money(state.decisions[l.ticker].amount) : ''}</div>` : ''}</td>
       <td>${l.notes ? `<span class="note" title="${l.injection ? 'Looks like an instruction; treated as plain text' : 'Sheet note'}">⚑ ${esc(l.notes)}</span>` : ''}${l.band === 'Invest' && l.excluded_reason ? `<div class="small">${esc(l.excluded_reason)}</div>` : ''}</td></tr>`).join('')}
     </tbody></table></div>
@@ -980,17 +1031,17 @@ async function openRow(ticker) {
   if (state.selected === ticker) renderStock(state.results[ticker], 'watchlist');
 }
 function codeReason(r, line) {
-  const sc = r.scores, strong = CRITERIA.filter(([k]) => sc[k] >= 80).length;
-  const byLow = CRITERIA.map(([k]) => k).filter(k => sc[k] != null && sc[k] < 80).sort((a, b) => sc[a] - sc[b]);
+  const sc = r.scores, ks = leadKeys(sc), strong = ks.filter(k => sc[k] >= 80).length, who = leadName(sc);
+  const byLow = ks.filter(k => sc[k] != null && sc[k] < 80).sort((a, b) => sc[a] - sc[b]);
   const concerns = byLow.filter(k => sc[k] < 60).map(k => CRIT_WORDS[k].weak), near = byLow.filter(k => sc[k] >= 60).map(k => CRIT_WORDS[k].name);
-  let t = strong === 7 ? 'Meets the bar on all seven criteria.' : `Meets the bar on ${strong} of 7 criteria.`;
+  let t = r.route === 'Both' ? 'Meets the bar on every test of both Graham’s and Buffett’s routes.' : strong === ks.length ? `Meets the bar on every test of ${who}’s route.` : `On ${who}’s route, its stronger one, it meets the bar on ${strong} of ${ks.length} tests.`;
   if (concerns.length) t += ` Main concern${concerns.length > 1 ? 's' : ''}: ${listWords(concerns)}.`;
   if (near.length) t += ` Just under the bar on ${listWords(near)}.`;
   if (line?.alloc) t += ` Suggested ${money(line.alloc)}.`;
   else if (line?.excluded_reason && r.band === 'Invest') t += ` No budget: ${line.excluded_reason}.`;
   return t;
 }
-const VERDICT_LINE = { Invest: 'Sound business at a sensible price.', Watch: 'Worth following; the full case is not there yet.', Avoid: 'Fails too many of the tests today.', 'Not rated': 'No price, so no rating.', 'Too new': 'Too young for Graham’s tests.' };
+const VERDICT_LINE = { Invest: 'A sound business at a sensible price.', Watch: 'Worth following; the full case is not there yet.', Avoid: 'Fails too many of the tests today.', 'Not rated': 'No price, so no rating.', 'Too new': 'Too young for Graham’s and Buffett’s tests.' };
 // ---------------------------------------------------------------- criterion detail panel
 const cdState = { r: null, k: null, t: null };
 function detailHtml(r, k) {
@@ -998,7 +1049,7 @@ function detailHtml(r, k) {
   const prev = CRITERIA[i - 1], next = CRITERIA[i + 1], lv = critLevel(d.score), pos = Math.max(0, Math.min(100, d.score ?? 0));
   const navBtn = (c, dir) => c ? `<button data-go="${c[0]}" data-dir="${dir}"${r.derive?.[c[0]] ? '' : ' disabled'}>${dir === 'l' ? '‹ <small>Previous:</small> ' : '<small>Next:</small> '}${esc(c[1])}${dir === 'r' ? ' ›' : ''}</button>` : '<span></span>';
   const yrs = d.years ? `<h4>Year by year</h4><div class="cd-yrs k-${k}">${d.years.map(x => `<div class="${x.bad ? 'bad' : x.m ? 'ok' : ''}"><b>${esc(x.y)}</b>${x.m ? `<i>${esc(x.m)}</i>` : ''}<span>${esc(x.v)}</span></div>`).join('')}</div>${d.footnote ? `<div class="cd-foot">${esc(d.footnote)}</div>` : ''}` : (d.footnote ? `<div class="cd-foot">${esc(d.footnote)}</div>` : '');
-  return `<div class="cd-h"><div><div class="cd-k">${i + 1} of 7 · ${esc(r.ticker)} · Graham: ${esc(d.graham)}</div><h3 id="cdTitle">${esc(d.name)}</h3></div><button class="cd-x" id="cdX" aria-label="Close">✕</button></div>
+  return `<div class="cd-h"><div><div class="cd-k">${i + 1} of ${CRITERIA.length} · ${esc(r.ticker)} · ${d.buffett ? 'Buffett: ' + esc(d.buffett) : 'Graham: ' + esc(d.graham)}</div><h3 id="cdTitle">${esc(d.name)}</h3></div><button class="cd-x" id="cdX" aria-label="Close">✕</button></div>
     <p class="cd-what">${esc(d.what)}</p>
     <div class="cd-score ${lv}"><div class="cd-sc"><span class="big">${d.score ?? '–'}</span><span class="cd-badge">${esc(d.verdict)}</span></div>
       <div class="cd-bar" aria-hidden="true"><b class="cd-seg r"></b><b class="cd-seg y"></b><b class="cd-seg g"></b><i style="left:${pos}%"></i><span style="left:0;transform:none">0</span><span class="th" style="left:60%">60</span><span class="th" style="left:80%">80 pass</span><span style="left:100%;transform:translateX(-100%)">100</span></div></div>
@@ -1067,16 +1118,16 @@ function renderStock(r, kind, quiet) {
         <button class="wbtn${listed ? ' rm' : ''}" id="wlToggle">${listed ? '× Remove from watchlist' : '+ Add to watchlist'}</button></div></div>
     <div class="verdict">
       <div class="score"><span id="scoreNum"${{ Invest: ' style="color:var(--invest)"', Watch: ' style="color:var(--watch)"', Avoid: ' style="color:var(--avoid)"' }[r.band] || ''}>${r.total ?? '–'}</span><small>out of 100</small>${r.total != null ? weakHtml(r.scores) : ''}</div>
-      <div><div class="vw ${bandClass(r.band)}">${esc(r.band)}</div>
+      <div><div class="vw ${bandClass(r.band)}">${esc(r.band)}</div>${r.band === 'Invest' && r.route ? `<div class="rline">${routeBadge(r.route, true)}<span>${esc(ROUTE_LABEL[r.route])}</span></div>` : ''}
         <div class="track" aria-hidden="true"${r.total == null ? ' hidden' : ''}><i id="marker" style="left:0%;border-color:var(--${{ Invest: 'invest', Watch: 'watch', Avoid: 'avoid' }[r.band] || 'none'})"></i></div>
-        <div class="ticks"${r.total == null ? ' hidden' : ''}><span style="left:0">Avoid</span><span style="left:60%">Watch 60</span><span style="left:80%">Invest: all 7 at 80+</span></div>
+        <div class="ticks"${r.total == null ? ' hidden' : ''}><span style="left:0">Avoid</span><span style="left:60%">Watch 60</span><span style="left:80%">Invest 80+</span></div>
         <div class="vline">${esc(VERDICT_LINE[r.band] || '')} <b>${esc(nextBand(r))}</b></div></div></div>
     <div class="pchart"><div class="pfh"><span id="sDiff" class="small"></span><div class="ranges" id="sRanges" role="group" aria-label="Price chart range"></div></div>
       <div class="chartbox"><svg class="chart s" id="sChart" viewBox="0 0 800 200" preserveAspectRatio="none" role="img" aria-label="${esc(r.ticker)} closing prices"></svg><div class="msg" id="sMsg">Loading prices…</div><div class="tip" id="sTip"></div></div>
       <div class="srcs" id="sSrc" style="padding-top:4px;padding-bottom:0"></div></div>
     <div id="sBiz" class="biz"></div>
     <div id="sFacts"></div>
-    <div class="crit">${CRITERIA.map(([k, label]) => `<div class="c ${critLevel(r.scores[k])}"${r.derive?.[k] ? ` data-k="${k}" tabindex="0" role="button" aria-label="${esc(label)} ${r.scores[k] ?? ''}: show how this score was worked out"` : ''}><div class="l"><span>${label}</span><span class="vd${r.scores[k] >= 90 ? ' vx' : ''}">${critVerdict(r.scores[k])}</span></div><div class="s">${r.scores[k] ?? '–'}${r.na?.includes(k) ? ' <span class="small">not measurable</span>' : ''}</div><div class="w">${esc(r.working[k].what)}</div><div class="f">${esc(r.working[k].source)}</div>${r.derive?.[k] ? '<div class="more">How it was worked out ›</div>' : ''}</div>`).join('')}</div>
+    <div class="crit">${CRIT_GROUPS.map(g => critGroupHead(g, r) + CRITERIA.filter(([k]) => g.keys.includes(k)).map(([k, label]) => `<div class="c ${critLevel(r.scores[k])}"${r.derive?.[k] ? ` data-k="${k}" tabindex="0" role="button" aria-label="${esc(label)} ${r.scores[k] ?? ''}: show how this score was worked out"` : ''}><div class="l"><span>${label}</span><span class="vd${r.scores[k] >= 90 ? ' vx' : ''}">${critVerdict(r.scores[k])}</span></div><div class="s">${r.scores[k] ?? '–'}${r.na?.includes(k) ? ' <span class="small">not measurable</span>' : ''}</div><div class="w">${esc(r.working[k].what)}</div><div class="f">${esc(r.working[k].source)}</div>${r.derive?.[k] ? '<div class="more">How it was worked out ›</div>' : ''}</div>`).join('')).join('')}</div>
     ${r.flags.length ? `<div class="flags">⚑ ${r.flags.map(f => esc(flagWords(f))).join(' · ')}</div>` : ''}
     <div class="analyst"><div class="av">${AVATAR}</div><div><div class="who">The Analyst</div><span id="aiText">${esc(reason || codeReason(r, line))}</span>${!reason && kind === 'search' && r.aiReason === undefined ? '<div class="small">Writing a fuller explanation…</div>' : ''}</div></div>
     ${listed && !['nightly', 'stored'].includes(kind) ? `<div class="decide" role="group" aria-label="Your decision">
@@ -1102,13 +1153,20 @@ function renderStock(r, kind, quiet) {
     else { countUp($('scoreNum'), r.total, { dec: 1 }); requestAnimationFrame(() => requestAnimationFrame(() => { if ($('marker')) $('marker').style.left = Math.max(0, Math.min(100, r.total)) + '%'; })); }
   }
 }
+function critGroupHead(g, r) {
+  const sc = r.scores || {}, ks = g.key === 'graham' ? GRAHAM_KEYS : g.key === 'buffett' ? BUFFETT_KEYS : null, avg = ks ? routeAvg(sc, ks) : null;
+  const icon = g.key === 'graham' ? routeBadge('Graham') : g.key === 'buffett' ? routeBadge('Buffett') : '';
+  const sub = g.key === 'shared' ? 'count on both routes' : g.key === 'graham' ? 'a fair company at a wonderful price' : 'a wonderful company at a fair price';
+  return `<div class="cg">${icon}${esc(g.label)} <small>· ${sub}</small>${avg != null ? `<span class="gt">route average ${avg.toFixed(1)}${ks.every(k => sc[k] >= 80) ? ' · all 80+' : ''}</span>` : ''}</div>`;
+}
 function nextBand(r) {
   if (r.band === 'Too new') return `Has ${r.years ?? 'fewer than 5'} of the 5 years of annual reports needed; the scores below are what can be measured so far.`;
   if (r.total == null) return '';
-  const below = CRITERIA.map(([k]) => k).filter(k => r.scores[k] != null && r.scores[k] < 80).sort((a, b) => r.scores[a] - r.scores[b]).map(k => critPhrase(k, r.scores[k]));
-  if (r.band === 'Invest') return 'Clears the bar on all seven criteria.';
-  if (r.band === 'Watch' && r.total >= 80) return `Invest needs all seven at 80+; held back by ${listWords(below)}.`;
-  if (r.band === 'Watch') return `${(80 - r.total).toFixed(1)} points short on average, and under the bar on ${below.length} of 7: ${listWords(below)}.`;
+  const ks = leadKeys(r.scores), who = leadName(r.scores);
+  const below = ks.filter(k => r.scores[k] != null && r.scores[k] < 80).sort((a, b) => r.scores[a] - r.scores[b]).map(k => critPhrase(k, r.scores[k]));
+  if (r.band === 'Invest') return r.route === 'Both' ? 'Clears every test on both routes.' : `Clears every test on ${r.route}’s route.`;
+  if (r.band === 'Watch' && r.total >= 80) return `Closest to ${who}’s route, which needs all ${ks.length} tests at 80+; held back by ${listWords(below)}.`;
+  if (r.band === 'Watch') return `Closest to ${who}’s route: ${(80 - r.total).toFixed(1)} points short on average, and under the bar on ${below.length} of ${ks.length}: ${listWords(below)}.`;
   return `${(60 - r.total).toFixed(1)} points short of Watch.`;
 }
 function refreshStockButtons() {
@@ -1227,10 +1285,10 @@ async function showNightly(ticker, msg, kind = 'nightly') {
   } catch (e) { /* fall back to the stored lines */ }
   const s = await nightlyScore(ticker);
   if (!s) { showStockShell(`<button class="back" id="backBtn">← Overview</button><div class="loading">${esc(msg || 'Live searches are used up for today.')} No stored score for ${esc(ticker)}.</div>`); $('backBtn').onclick = showOverview; return; }
-  const r = { ok: true, na: s.na || [], ticker, name: s.name, sector: s.sector, band: s.band === 'Unpriced' ? 'Not rated' : s.band, total: s.band === 'Too new' ? null : s.scores.total, years: s.years, scores: s.scores, flags: s.flags, ref_price_date: s.ref_price_date,
-    working: Object.fromEntries(CRITERIA.map(([k]) => [k, facts && k !== 'c6' && k !== 'c7' ? facts[k] : { what: k === 'c6' || k === 'c7' ? 'Valued at last night’s reference price' : 'From last night’s scores', source: `SEC filings to ${s.asof?.earnings_to || 'n/a'}` }])),
+  const r = { ok: true, na: s.na || [], ticker, name: s.name, sector: s.sector, route: s.route || null, lead: s.lead || null, band: s.band === 'Unpriced' ? 'Not rated' : s.band, total: s.band === 'Too new' ? null : s.scores.total, years: s.years, scores: s.scores, flags: s.flags, ref_price_date: s.ref_price_date,
+    working: Object.fromEntries(CRITERIA.map(([k]) => [k, facts && !['c6', 'c7', 'b4'].includes(k) ? facts[k] : { what: ['c6', 'c7', 'b4'].includes(k) ? 'Valued at last night’s reference price' : 'From last night’s scores', source: `SEC filings to ${s.asof?.earnings_to || 'n/a'}` }])),
     sources: { price: null, sec: { earnings_through: s.asof?.earnings_to, balance_sheet_date: s.asof?.balance_sheet } } };
-  if (fres) r.derive = Object.fromEntries(['c1', 'c2', 'c3', 'c4', 'c5'].filter(k => fres.derive?.[k] && fres.scores[k] === s.scores[k]).map(k => [k, fres.derive[k]]));
+  if (fres) r.derive = Object.fromEntries(['c1', 'c2', 'c3', 'c4', 'c5', 'b1', 'b2', 'b3'].filter(k => fres.derive?.[k] && fres.scores[k] === s.scores[k]).map(k => [k, fres.derive[k]]));
   r.aiReason = null;
   renderStock(r, kind);
 }
@@ -1245,7 +1303,7 @@ const countryName = c => { try { return c ? new Intl.DisplayNames(['en'], { type
 const bigUsd = x => x == null ? null : x >= 1e12 ? `$${(x / 1e12).toFixed(2)} trillion` : x >= 1e9 ? `$${(x / 1e9).toFixed(1)} billion` : `$${Math.round(x / 1e6)} million`;
 function unratedReason(sym, name, type, p) {
   const who = name || sym, monthsListed = p?.ipo ? (Date.now() - Date.parse(p.ipo)) / 2.63e9 : null;
-  if (/ETP|ETF|FUND|TRUST UNIT/i.test(type || '')) return ['A fund, not a company', `${who} is a fund that holds many companies. Graham's seven tests read one company's own accounts, so funds are not rated.`];
+  if (/ETP|ETF|FUND|TRUST UNIT/i.test(type || '')) return ['A fund, not a company', `${who} is a fund that holds many companies. Graham's and Buffett's tests read one company's own accounts, so funds are not rated.`];
   if (/WARRANT|RIGHT|UNIT/i.test(type || '')) return ['Not an ordinary share', `${sym} is a ${type.toLowerCase()}, not an ordinary share, so it is not rated.`];
   if (/ADR/i.test(type || '') || (p?.country && p.country !== 'US')) return ['Reports from abroad', `${who} is based outside the US${p?.country ? ` (${countryName(p.country)})` : ''} and reports to the SEC on foreign-company forms (such as the 20-F), not the US annual report (10-K) the screen reads.`];
   if (p?.exchange && !RATED_EXCHANGE.test(p.exchange)) return ['Not on a major exchange', `${sym} trades ${/OTC/i.test(p.exchange) ? 'over the counter' : 'on ' + shortExchange(p.exchange)}. The screen rates companies on NYSE, Nasdaq, Cboe and the Texas Stock Exchange only.`];
@@ -1256,7 +1314,7 @@ function unratedReason(sym, name, type, p) {
 // found by its stock ticker on Wikidata (NYSE or Nasdaq listing), or by a guarded name search.
 // Cached in this browser for 30 days. Falls back to the industry when no safe match exists.
 const BIZ_COMPANY = /company|corporation|manufacturer|bank|firm|retailer|holding|provider|business|conglomerate|maker|producer|insurer|operator|developer|supplier|chain|group|trust|utility|airline|brand|investment|financial|services/i;
-const wikiJson = url => fetch(url, { headers: { 'Api-User-Agent': 'GrahamsModernScreen/1.0 (class project)' } }).then(r => r.ok ? r.json() : null).catch(() => null);
+const wikiJson = url => fetch(url, { headers: { 'Api-User-Agent': 'GrahamBuffettScreener/1.0 (student project)' } }).then(r => r.ok ? r.json() : null).catch(() => null);
 function firstSentence(text) {
   const t = String(text || '').replace(/\s+/g, ' ').trim();
   const m = t.match(/^(.{40,}?[a-z0-9)\]]\.)(\s|$)/);
@@ -1593,15 +1651,15 @@ async function renderTop10() {
   const dates = {}; for (const s of j.stocks) if (s.ref_price_date) dates[s.ref_price_date] = (dates[s.ref_price_date] || 0) + 1;
   const refDate = Object.entries(dates).sort((a, b) => b[1] - a[1])[0]?.[0];
   if ($('refDate')) $('refDate').textContent = 'closing prices of ' + dateOf(refDate);
-  $('t10lede').innerHTML = `${nInvest} US-listed ${nInvest === 1 ? 'company passes' : 'companies pass'} all seven criteria at the reference prices of ${dateOf(refDate)}${nInvest >= 10 ? '; here are the ten with the highest scores' : `; the list is topped up with the ${10 - nInvest} highest-scoring Watch stocks`}.`;
+  $('t10lede').innerHTML = `${nInvest} US-listed ${nInvest === 1 ? 'company passes' : 'companies pass'} every test on Graham’s or Buffett’s route at the reference prices of ${dateOf(refDate)}${nInvest >= 10 ? '; here are the ten with the highest scores' : `; the list is topped up with the ${10 - nInvest} highest-scoring Watch stocks`}.`;
   $('t10body').innerHTML = top.map((s, i) => `<tr data-t="${esc(s.ticker)}" tabindex="0">
     <td class="rk">${i + 1}</td>
     <td><b>${esc(s.ticker)}</b> ${esc(cleanName(s.name))}<div class="small">${esc(state.data.insights?.sector_names?.[s.sector] || s.sector)}</div></td>
     <td><span class="bar"><i style="width:${Math.max(0, Math.min(100, s.scores.total))}%"></i></span>${s.scores.total.toFixed(1)}${weakHtml(s.scores)}</td>
-    <td>${pill(s.band)}</td>
-    <td class="crt">${(() => { const nb = CRITERIA.filter(([k]) => s.scores[k] < 80).length; return `<button class="crtb${nb ? ' lo' : ''}" aria-expanded="false">${nb ? nb + ' below 80' : 'All 7 at 80+'} <span class="car">▸</span></button>`; })()}<div class="crtd" hidden><span class=\"mini lab\"><span title=\"Size\">Size</span><span title=\"Financial condition\">Fin</span><span title=\"Earnings stability\">Stab</span><span title=\"Shareholder returns\">Ret</span><span title=\"Earnings growth\">Grow</span><span title=\"Price vs earnings\">P/E</span><span title=\"Price vs assets\">P/B</span></span><span class="mini">${CRITERIA.map(([k, l]) => `<span class="${s.scores[k] < 80 ? 'lo' : ''}" title="${l}: ${s.scores[k]}">${Math.round(s.scores[k])}</span>`).join('')}</span></div></td>
+    <td>${pill(s.band, s.route)}</td>
+    <td class="crt">${(() => { const ks = leadKeys(s.scores), nb = ks.filter(k => s.scores[k] < 80).length, who = leadName(s.scores); return `<button class="crtb${nb ? ' lo' : ''}" aria-expanded="false">${nb ? `${nb} below 80 (${who})` : s.route === 'Both' ? 'Both routes at 80+' : `${who}: all at 80+`} <span class="car">▸</span></button>`; })()}<div class="crtd" hidden><span class=\"mini lab\"><span title=\"Size\">Size</span><span title=\"Financial condition\">Fin</span><span title=\"Earnings stability\">Stab</span><span title=\"Shareholder returns\">Ret</span><span title=\"Earnings growth\">Grow</span><span title=\"Price vs earnings\">P/E</span><span title=\"Price vs assets\">P/B</span><span title=\"Return on equity\">ROE</span><span title=\"Owner earnings\">Cash</span><span title=\"Retained earnings\">Kept</span><span title=\"Price vs owner earnings\">Yld</span></span><span class="mini">${CRITERIA.map(([k, l]) => `<span class="${s.scores[k] < 80 ? 'lo' : ''}" title="${l}: ${s.scores[k]}">${Math.round(s.scores[k])}</span>`).join('')}</span></div></td>
     <td>${onList(s.ticker) ? '<span class="onlist">On your list</span>' : `<button class="add sm" data-add="${esc(s.ticker)}" title="Add ${esc(s.ticker)} to your watchlist">+ Watchlist</button>`}</td></tr>`).join('');
-  $('t10foot').textContent = `Stored scores from the nightly refresh (${dateOf(j.generated)}). Criteria 6–7 use reference closing prices of ${dateOf(refDate)}; opening a stock scores it live at today's price, so its price criteria (6–7), score and rating can differ from this list.`;
+  $('t10foot').textContent = `Stored scores from the nightly refresh (${dateOf(j.generated)}). The price tests (Graham’s 6–7, Buffett’s B4) use reference closing prices of ${dateOf(refDate)} and the 10-year Treasury yield on that day; opening a stock scores it live at today's price and yield, so its price tests, score and rating can differ from this list.`;
   $('t10body').querySelectorAll('tr[data-t]').forEach(tr => { const go = () => openStored(tr.dataset.t); tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter') go(); }; });
   $('t10body').querySelectorAll('.crtb').forEach(b => b.onclick = e => { e.stopPropagation(); const d = b.nextElementSibling, open = d.hidden; d.hidden = !open; b.setAttribute('aria-expanded', open); b.querySelector('.car').textContent = open ? '▾' : '▸'; });
   $('t10body').querySelectorAll('[data-add]').forEach(b => b.onclick = e => { e.stopPropagation(); addStock(b.dataset.add); renderTop10(); });
@@ -1611,6 +1669,7 @@ function openStored(t) {
   if (onList(t)) openRow(t); else { state.selected = t; renderWatchlistShell(); showNightly(t, null, 'stored'); }
 }
 
+document.querySelectorAll('.rbx[data-route]').forEach(el => { el.outerHTML = routeBadge(el.dataset.route); });
 // ---------------------------------------------------------------- start
 $('actionBtn').onclick = todaysAction;
 drawChart('YTD');

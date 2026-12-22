@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T14:08:34.480Z",
+ "generated": "2026-12-22T10:36:23.573Z",
  "dataset": "SEC EDGAR XBRL company facts (companyfacts.zip): 123.9 million reported facts, cleaned to 116,230 company-year rows for 13,753 companies, FY2009–2026; large firms = revenue above $100m in 1971 dollars (FY2024 bar $775m).",
  "sector_names": {
   "NoDur": "Consumer non-durables",
@@ -59,8 +59,8 @@
    "id": "I5",
    "title": "The modern screen is selective",
    "question": "How many large firms does the screen rate Invest?",
-   "answer": "FY2024: Invest 0.8%, Watch 48.3%, Avoid 48.6% of large non-financial firms with prices (n=1328). Typical (median) total score 59.7.",
-   "so_what": "An Invest rating is rare (about 11 of 1,328 large firms), so it carries information.",
+   "answer": "FY2024: Invest 3.2%, Watch 62.6%, Avoid 32.1% of large non-financial firms with prices (n=1328). Typical (median) total score 67.5.",
+   "so_what": "An Invest rating is rare (about 42 of 1,328 large firms), so it carries information.",
    "kind": "threshold from the data",
    "source": "data/results/scoring_results.json (P36–P37)"
   },
@@ -72,6 +72,15 @@
    "so_what": "Use the screen to avoid losers and failures, not to pick the fastest growers.",
    "kind": "checked against later outcomes",
    "source": "data/results/scoring_results.json (P38)"
+  },
+  {
+   "id": "I11",
+   "title": "Buffett’s route: safer still, and a little more growth",
+   "question": "How do Graham’s and Buffett’s routes compare?",
+   "answer": "Rated on FY2014 data (no prices) and followed to FY2024: Buffett-route Invest firms had 6% loss years and 0.9% failure exits, against 10.6% and 1.1% for Graham-route firms, with median real EPS growth of 5.7% vs 4.8% a year. In FY2024, 36 large firms pass Buffett’s route and 11 pass Graham’s; 5 pass both.",
+   "so_what": "Buffett’s quality tests find businesses at least as safe as Graham’s bargains, and more of them.",
+   "kind": "checked against later outcomes",
+   "source": "data/results/scoring_results.json (A11)"
   },
   {
    "id": "I7",
@@ -328,17 +337,21 @@
   }
  },
  "top_invest_fy2024": [
+  "INSPERITY, INC. (NSP) 91.1",
+  "NVR INC (NVR) 90.3",
+  "Ulta Beauty, Inc. (ULTA) 90",
   "NUCOR CORP (NUE) 89.8",
+  "VALERO ENERGY CORP/TX (VLO) 89.7",
+  "SMITH A O CORP (AOS) 89.6",
+  "Matson, Inc. (MATX) 89.5",
   "AMCON DISTRIBUTING CO (DIT) 89.5",
+  "DEERE & CO (DE) 89.2",
   "SKYWORKS SOLUTIONS, INC. (SWKS) 89.1",
   "COGNIZANT TECHNOLOGY SOLUTIONS CORP (CTSH) 88.9",
   "UFP INDUSTRIES INC (UFPI) 88.8",
-  "CIRRUS LOGIC, INC. (CRUS) 88.3",
-  "CARTERS INC (CRI) 88",
-  "EnerSys (ENS) 87.4",
-  "LENNAR CORP /NEW/ (LEN) 87.2",
-  "TEXTRON INC (TXT) 85.3",
-  "LKQ CORP (LKQ) 84.8"
+  "PENSKE AUTOMOTIVE GROUP, INC. (PAG) 88.5",
+  "JOHNSON & JOHNSON (JNJ) 88.4",
+  "RELIANCE, INC. (RS) 88.3"
  ],
  "criterion_medians_large_firms": {
   "c1": 84.7,
@@ -348,6 +361,6 @@
   "c5": 40,
   "c6": 42.2,
   "c7": 48.1,
-  "total": 59.7
+  "total": 67.5
  }
 }

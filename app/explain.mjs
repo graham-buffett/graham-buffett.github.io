@@ -1,9 +1,9 @@
-// Criterion detail pop-up: how each of the seven scores was worked out. Every step is a plain-English
+// Criterion detail pop-up: how each of the eleven scores (7 Graham, 4 Buffett) was worked out. Every step is a plain-English
 // sentence first (t), with the sum that backs it underneath (m), using this stock's own numbers.
 // Pure functions (no fetch, no DOM), testable in Node.
 // It recomputes every score from the recorded inputs (r.derive, filled in by pipeline/lib/score.mjs)
 // with its own copy of the formulas; test/explain_test.mjs checks that it matches the real score.
-import { CRITERIA, GRAHAM_TITLES, critVerdict } from './engine.mjs';
+import { CRITERIA, GRAHAM_TITLES, BUFFETT_TITLES, critVerdict } from './engine.mjs';
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const sc = v => v == null || !isFinite(v) ? 'n/a' : (Math.round(v * 10) / 10).toFixed(1);
@@ -16,20 +16,20 @@ const n3 = x => x.toFixed(3);
 const yy = y => `’${String(y).slice(-2)}`;
 const count = n => n.toLocaleString('en-US');
 
-// Same curve as scoreHigher in pipeline/lib/score.mjs (higher is better).
-function higher(x, med, bar, top, raw = n3) {
+// Same curve as scoreHigher in pipeline/lib/score.mjs (higher is better). who = the comparison group in the wording.
+function higher(x, med, bar, top, raw = n3, who = 'its sector') {
   if (x >= bar) {
     if (!(top > bar)) return { v: 80, t: 'That clears the pass bar, so it scores 80.' };
-    if (x >= top) return { v: 100, t: 'That is in the top 10% of its sector, so it gets the full 100.' };
+    if (x >= top) return { v: 100, t: `That is in the top 10% of ${who}, so it gets the full 100.` };
     const v = 80 + 20 * (x - bar) / (top - bar);
-    return { v, t: 'That clears the pass bar, so it starts at 80, and earns more the closer it gets to the sector’s top 10% (worth 100).', m: `80 + 20 × (${raw(x)} − ${raw(bar)}) ÷ (${raw(top)} − ${raw(bar)}) = ${sc(v)}` };
+    return { v, t: `That clears the pass bar, so it starts at 80, and earns more the closer it gets to the top 10% of ${who} (worth 100).`, m: `80 + 20 × (${raw(x)} − ${raw(bar)}) ÷ (${raw(top)} − ${raw(bar)}) = ${sc(v)}` };
   }
   if (bar > med && x >= med) {
     const v = 50 + 30 * (x - med) / (bar - med);
-    return { v, t: 'That beats the typical company in its sector but falls short of the pass bar, so it lands between 50 and 80.', m: `50 + 30 × (${raw(x)} − ${raw(med)}) ÷ (${raw(bar)} − ${raw(med)}) = ${sc(v)}` };
+    return { v, t: `That beats the typical figure for ${who} but falls short of the pass bar, so it lands between 50 and 80.`, m: `50 + 30 × (${raw(x)} − ${raw(med)}) ÷ (${raw(bar)} − ${raw(med)}) = ${sc(v)}` };
   }
   const v = med > 0 ? clamp(50 * x / med, 0, 50) : 0;
-  return { v, t: 'That is below the typical company in its sector, so it scores under 50, in proportion to how far below.', m: `50 × ${raw(x)} ÷ ${raw(med)} = ${sc(v)}` };
+  return { v, t: `That is below the typical figure for ${who}, so it scores under 50, in proportion to how far below.`, m: `50 × ${raw(x)} ÷ ${raw(med)} = ${sc(v)}` };
 }
 
 // Same curve as scoreMultiple in pipeline/lib/score.mjs (lower is better). evenTo0 = criterion 7.
@@ -48,7 +48,7 @@ const C4_WORD = { div: 'Dividend', bb: 'Buyback', ret: 'Reinvested', 0: 'None' }
 export function criterionDetail(r, k) {
   const d = r.derive?.[k];
   const name = Object.fromEntries(CRITERIA)[k], score = r.scores?.[k];
-  const out = { k, name, graham: GRAHAM_TITLES[k], score, verdict: critVerdict(score), source: r.working?.[k]?.source || '', numbers: [], years: null, steps: [], calc: null, available: !!d };
+  const out = { k, name, graham: GRAHAM_TITLES[k] || null, buffett: BUFFETT_TITLES[k] || null, score, verdict: critVerdict(score), source: r.working?.[k]?.source || '', numbers: [], years: null, steps: [], calc: null, available: !!d };
   if (!d) { out.what = 'Step-by-step working is shown when the stock is scored live from its filings.'; return out; }
   const step = (t, m) => out.steps.push(m ? { t, m } : { t }), num = (label, value, note) => out.numbers.push({ label, value, note });
   const fy = r.sources?.sec?.latest_annual_fy;
@@ -169,6 +169,74 @@ export function criterionDetail(r, k) {
         step(`You pay $${d.pb.toFixed(2)} for every $1 it owns, against $${d.med.toFixed(2)} for its sector: ${pc(d.r, 0)} of the sector’s price.`, `${n3(d.pb)} ÷ ${n3(d.med)} = ${n3(d.r)}`);
         const m = multiple(d.r, true); out.calc = m.v; step(m.t, m.m);
       }
+    }
+  }
+
+  // ---- Buffett route (A11) ----
+  const ALL = 'all US company-years since 2010';
+  if (k === 'b1') {
+    out.what = 'Buffett looks for “businesses earning good returns on equity while employing little or no debt” (1986 letter). Two checks, each out of 100: the typical yearly return on the owners’ money over 10 years (aim 15%), and how many years of profit would repay its long-term debt (aim 3 or fewer).';
+    out.years = (d.series || []).filter(([, v]) => v != null).map(([y, v]) => ({ y: yy(y), v: pc(v, 0), m: v >= d.bar ? '✓' : '', bad: v < 0 }));
+    if (d.roe == null) { out.calc = 0; step('Fewer than 5 years had positive owners’ equity, so the return cannot be measured. Score 0.'); }
+    else {
+      const med = Math.min(d.med ?? 0.08, d.bar * 0.99), top = Math.max(d.q90 ?? 0.3, d.bar * 1.5);
+      num('Typical yearly return' + (d.basis === 'equity+debt' ? ' on equity plus debt' : ' on equity'), pc(d.roe), `median of ${d.n} years${d.basis === 'equity+debt' ? '; equity was negative, so debt is counted in' : ''}`);
+      num('Typical · pass bar · top 10%', `${pc(med)} · ${pc(d.bar, 0)} · ${pc(top)}`, ALL);
+      const p1 = higher(d.roe, med, d.bar, top, v => pc(v, 1), ALL);
+      step(`Return: it earned about ${pc(d.roe, 0)} a year on the owners’ money. ${p1.t}`, p1.m);
+      if (d.fin) { out.calc = p1.v; step('It is a financial firm, whose borrowing is its business, so only the return counts.'); }
+      else {
+        num('Long-term debt · average yearly profit (3 years)', `${big(d.ltd)} · ${big(d.ni3)}`);
+        let p2;
+        if (!(d.ltd > 0)) p2 = { v: 100, t: 'Debt: it has no long-term debt, so full marks (100).' };
+        else if (d.debt_years == null) p2 = { v: 0, t: 'Debt: it has long-term debt but no profit to repay it from, so 0.' };
+        else if (d.debt_years <= d.debt_bar) p2 = { v: 80 + 20 * (1 - d.debt_years / d.debt_bar), t: `Debt: ${d.debt_years.toFixed(1)} years of profit would repay it, within the 3-year aim, so it passes. The less debt, the higher.`, m: `80 + 20 × (1 − ${n3(d.debt_years)} ÷ 3) = ${sc(80 + 20 * (1 - d.debt_years / d.debt_bar))}` };
+        else p2 = { v: 80 * d.debt_bar / d.debt_years, t: `Debt: it would take ${d.debt_years.toFixed(1)} years of profit to repay, more than 3, so it scores under 80.`, m: `80 × 3 ÷ ${n3(d.debt_years)} = ${sc(80 * d.debt_bar / d.debt_years)}` };
+        step(p2.t, p2.m);
+        out.calc = (p1.v + p2.v) / 2;
+        step('Final score: the average of the two checks.', `(${sc(p1.v)} + ${sc(p2.v)}) ÷ 2 = ${sc(out.calc)}`);
+      }
+    }
+  }
+  if (k === 'b2') {
+    out.what = 'Buffett values a business on its “owner earnings”: profit plus non-cash charges, less the spending needed to keep the business competitive (1986 letter). Here: cash from operations minus capital spending, compared with reported profit over 10 years. 80% or more passes.';
+    if (d.fin) { out.calc = 80; step('It is a financial firm: its cash flows mix customers’ money with its own, so owner earnings are taken as its profit, which scores 80.'); }
+    else if (d.conv == null) { out.calc = 0; step('Fewer than 5 years of cash flow, or no total profit to compare with, so it cannot be measured. Score 0.'); }
+    else {
+      const med = Math.min(d.med ?? 0.6, d.bar * 0.99), top = Math.max(d.q90 ?? 1.2, d.bar * 1.25);
+      num(`Owner earnings, ${d.n} years`, big(d.oe), 'cash from operations − capital spending');
+      num(`Reported profit, same years`, big(d.ni), 'one-off items taken out');
+      num('Typical · pass bar · top 10%', `${pc(med, 0)} · ${pc(d.bar, 0)} · ${pc(top, 0)}`, ALL);
+      step(`For every $1 of reported profit, $${d.conv.toFixed(2)} arrived as owner cash.`, `${big(d.oe)} ÷ ${big(d.ni)} = ${pc(d.conv)}`);
+      if (!(d.oe > 0)) { out.calc = 0; step('Owner earnings were negative in total, so it scores 0.'); }
+      else { const p = higher(d.conv, med, d.bar, top, v => pc(v, 1), ALL); out.calc = p.v; step(p.t, p.m); }
+    }
+    if (d.capex_missing) out.footnote = 'No capital spending was tagged in its filings, so it is treated as 0 (owner earnings may be overstated).';
+  }
+  if (k === 'b3') {
+    out.what = 'Buffett: earnings should be kept only if “for every dollar retained … at least one dollar of market value will be created” (1984 letter). Here: how much yearly profit grew, per dollar the company kept after dividends and buybacks, over 10 years, in today’s money. 10% a year (the long-run return on US shares) passes.';
+    if (d.retained == null) { out.calc = 0; step('Fewer than 5 years of profits on record, too few to test. Score 0.'); }
+    else if (!(d.retained > 0)) { out.calc = 80; num(`Kept after dividends and buybacks, FY${d.from}–FY${d.to}`, big(d.retained)); step('It handed back all of its profit (or more) to its owners, so there is no kept dollar to test. Buffett’s rule is met: it scores 80.'); }
+    else {
+      const med = Math.min(d.med ?? 0.05, d.bar * 0.99), top = Math.max(d.q90 ?? 0.3, d.bar * 1.5);
+      num(`Kept after dividends and buybacks, FY${d.from}–FY${d.to}`, big(d.retained), 'in today’s money');
+      num('Change in yearly profit', big(d.gain), 'average of last 3 years − first 3 years');
+      num('Typical · pass bar · top 10%', `${pc(med)} · ${pc(d.bar, 0)} · ${pc(top)}`, ALL);
+      step(`Each kept dollar added about ${d.r >= 0 ? '' : '−'}${cents(Math.abs(d.r))} of yearly profit.`, `${big(d.gain)} ÷ ${big(d.retained)} = ${pc(d.r)}`);
+      const p = higher(d.r, med, d.bar, top, v => pc(v, 1), ALL); out.calc = p.v; step(p.t, p.m);
+    }
+  }
+  if (k === 'b4') {
+    out.what = 'Buffett pays a fair price, not a bargain one. Owner earnings (3-year average) as a share of the market value is the yearly return a buyer of the whole company would get. It should at least match the 10-year US Treasury yield, the safe alternative; twice the Treasury scores 100.';
+    num('Market value', big(d.mcap));
+    num('Owner earnings, 3-year average', big(d.oe3), d.fin ? 'financial firm: profit' : 'cash from operations − capital spending');
+    num('10-year Treasury yield', pc(d.t, 2), d.t_date ? `on ${d.t_date}` : undefined);
+    if (!(d.t > 0)) { out.calc = null; step('The Treasury yield was not available, so the price test could not be run.'); }
+    else if (d.y == null || !(d.y > 0)) { out.calc = 0; step('It had no positive owner earnings, so a buyer would earn nothing on the price. Score 0.'); }
+    else {
+      step(`A buyer of the whole company would get ${pc(d.y, 1)} a year in owner earnings, against ${pc(d.t, 2)} from Treasury bonds.`, `${big(d.oe3)} ÷ ${big(d.mcap)} = ${pc(d.y, 2)}`);
+      if (d.y >= d.t) { out.calc = 80 + 20 * clamp(d.y / d.t - 1, 0, 1); step('That beats the Treasury, so it passes and starts at 80, and reaches 100 at twice the Treasury yield.', `80 + 20 × (${pc(d.y, 2)} ÷ ${pc(d.t, 2)} − 1) = ${sc(out.calc)}`); }
+      else { out.calc = 80 * d.y / d.t; step('That is below the Treasury, so the price is too high for Buffett’s test: it scores under 80, in proportion.', `80 × ${pc(d.y, 2)} ÷ ${pc(d.t, 2)} = ${sc(out.calc)}`); }
     }
   }
 

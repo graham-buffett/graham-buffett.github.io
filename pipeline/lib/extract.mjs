@@ -31,6 +31,7 @@ export const FIELDS = {
   dividends_paid: ['flow', 'USD', 'max', ['PaymentsOfDividendsCommonStock', 'PaymentsOfDividends']],
   dps_declared:   ['flow', 'USD/shares', 'first', ['CommonStockDividendsPerShareDeclared', 'CommonStockDividendsPerShareCashPaid']],
   buybacks:       ['flow', 'USD', 'first', ['PaymentsForRepurchaseOfCommonStock']],
+  capex:          ['flow', 'USD', 'first', ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets', 'PaymentsForCapitalImprovements', 'PaymentsToAcquireOtherPropertyPlantAndEquipment']],   // Buffett owner earnings (A11)
   rnd:            ['flow', 'USD', 'first', ['ResearchAndDevelopmentExpense', 'ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost']],
   sga:            ['flow', 'USD', 'first', ['SellingGeneralAndAdministrativeExpense']],
   ga:             ['flow', 'USD', 'first', ['GeneralAndAdministrativeExpense']],

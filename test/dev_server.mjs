@@ -53,6 +53,7 @@ const stubFetch = async (url, init = {}) => {
     else content = [{ type: 'text', text: 'STUB answer: a two-sentence explanation of this stock’s rating appears here.' }];
     return new Response(JSON.stringify({ content, stop_reason: 'end_turn', usage: { input_tokens: 1, output_tokens: 1 } }), { headers: { 'content-type': 'application/json' } });
   }
+  if (u.includes('home.treasury.gov')) return new Response('Date,"1 Mo","10 Yr","30 Yr"\n12/21/2026,4.10,5.02,5.20\n12/18/2026,4.10,4.99,5.18\n');   // STUB 10-year Treasury (A11)
   throw new Error('dev server: unexpected fetch ' + u);
 };
 globalThis.fetch = stubFetch;

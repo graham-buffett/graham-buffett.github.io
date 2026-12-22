@@ -77,5 +77,26 @@ ok(findTicker('zzzzqq', tickers).length === 0, 'unknown search returns nothing (
   const many = myList(Array.from({ length: 9 }, (_, i) => ({ ticker: 'S' + i })), { added: [{ ticker: 'A1' }, { ticker: 'A2' }] });
   ok(many.length === 10, 'browser list never exceeds 10'); }
 
+// A11: two routes to Invest (Graham or Buffett), shown by route
+{ const { routeBand } = await import('../pipeline/lib/score.mjs');
+  const base = { c1: 90, c3: 90, c4: 90, c5: 90 };
+  const g = routeBand({ ...base, c2: 85, c6: 85, c7: 85, b1: 50, b2: 90, b3: 90, b4: 40 });
+  ok(g.band === 'Invest' && g.route === 'Graham', 'A11: all Graham tests 80+ = Invest by Graham’s route');
+  const b = routeBand({ ...base, c2: 20, c6: 30, c7: 10, b1: 90, b2: 85, b3: 80, b4: 81 });
+  ok(b.band === 'Invest' && b.route === 'Buffett' && Math.abs(b.total - b.total_buffett) < 1e-9, 'A11: all Buffett tests 80+ = Invest by Buffett’s route, scored on that route');
+  const both = routeBand({ ...base, c2: 85, c6: 85, c7: 85, b1: 85, b2: 85, b3: 85, b4: 85 });
+  ok(both.route === 'Both', 'A11: passing both routes is shown as both');
+  const w = routeBand({ ...base, c2: 79, c6: 85, c7: 85, b1: 85, b2: 85, b3: 85, b4: 79 });
+  ok(w.band === 'Watch' && w.route === null && w.total === Math.max(w.total_graham, w.total_buffett), 'A11: one miss on each route = Watch, on the higher route average');
+  const np = routeBand({ ...base, c2: 85, c6: null, c7: null, b1: 85, b2: 85, b3: 85, b4: null });
+  ok(np.band === 'Unpriced', 'A11: no price = not rated on either route'); }
+{ const jnj = scoreT('JNJ', 158.3, { ...spy0, treasury: { y10: 0.0502, date: '2026-12-21' } });
+  ok(jnj.ok && ['b1', 'b2', 'b3', 'b4'].every(k => jnj.scores[k] != null), 'A11: live score includes the four Buffett tests (JNJ)');
+  ok(jnj.sources.treasury?.live === true && jnj.numbers.treasury_y10 === 0.0502, 'A11: live Treasury yield used for B4 when the Worker sends it');
+  const fb = scoreT('JNJ', 158.3);
+  ok(fb.sources.treasury?.live === false && fb.numbers.treasury_y10 === bench.treasury.y10, 'A11: falls back to the benchmark year-end Treasury yield');
+  const dear = scoreT('JNJ', 1583, { ...spy0, treasury: { y10: 0.0502, date: 'T' } });
+  ok(dear.scores.b4 < jnj.scores.b4 && dear.scores.b4 < 80, 'A11: a ten-times price fails Buffett’s price test'); }
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

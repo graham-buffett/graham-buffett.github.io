@@ -29,6 +29,7 @@ export function loadData(ROOT, { prices = true } = {}) {
   for (const r of panel) { if (!P.has(r.cik)) P.set(r.cik, new Map()); P.get(r.cik).set(r.fy, r); }
   const latestQ = fs.existsSync(D('derived/latest_quarter.csv')) ? new Map(readCsv(D('derived/latest_quarter.csv'), true).map(r => [r.cik, r])) : new Map();
   const cpi = JSON.parse(fs.readFileSync(D('ref/cpi_annual.json'))).avg;
+  const tj = fs.existsSync(D('ref/treasury_10y.json')) ? JSON.parse(fs.readFileSync(D('ref/treasury_10y.json'))) : {}; const treasury = { ...(tj.year_end || {}), reference_price_date: tj.reference_price_date ?? null };   // A11 (B4)
   const pricesFye = new Map(), latest = new Map();
   if (prices && fs.existsSync(D('derived/prices_fye.csv'))) {
     for (const p of readCsv(D('derived/prices_fye.csv'), true)) pricesFye.set(p.cik + ':' + p.fy, p);
@@ -38,5 +39,5 @@ export function loadData(ROOT, { prices = true } = {}) {
   const shock = fs.existsSync(shockFile) ? JSON.parse(fs.readFileSync(shockFile)).P11_shock.shock_years : JSON.parse(fs.readFileSync(D('app/benchmarks.json'))).shock_years;
   const toSector = ff12Mapper(fs.readFileSync(D('ref/Siccodes12.txt'), 'utf8'));
   const sectorOf = cik => toSector(companies.get(cik)?.sic);
-  return { P, companies, latestQ, cpi, prices: pricesFye, latest, shock, sectorOf };
+  return { P, companies, latestQ, cpi, treasury, prices: pricesFye, latest, shock, sectorOf };
 }

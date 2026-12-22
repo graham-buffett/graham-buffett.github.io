@@ -1,4 +1,5 @@
-// Scoring engine: Graham investability, 7 criteria × 0–100, equal weights.
+// Scoring engine: Graham-Buffett investability. 7 Graham criteria (c1–c7) and 4 Buffett criteria (b1–b4), each 0–100.
+// A11: two routes to Invest. Graham route = c1–c7 all ≥ 80; Buffett route = c1, c3, c4, c5, b1–b4 all ≥ 80.
 // Common scale: 80 = meets the modernised Graham bar; 100 = best in class; below 80 falls in
 // proportion to the shortfall. Bands (A6): Invest = every one of the 7 criteria ≥ 80 (Graham's all-must-pass rule);
 // otherwise Watch if the total is ≥ 60, else Avoid.
@@ -141,6 +142,41 @@ export function measures(ctx, cik, E, price, opts = {}) {
   const capO = range(0, 4).reduce((s, k) => s + 0.3 * (sgaOf(rows.get(E - k)) || 0) * (1 - 0.2 * k), 0);
   m.book = bs.equity; m.book_adj = bs.equity != null ? bs.equity + (fin ? 0 : capR + capO) : null;
   m.book_rnd = fin ? 0 : capR; m.book_sga = fin ? 0 : capO;   // for the criterion detail view
+  // ---- Buffett route (A11): last 10 fiscal years ----
+  const W10 = range(Math.max(2010, E - 9), E);
+  // B1 return on equity (yearly, on average equity), median over the window; debt in years of average earnings
+  const roeY = [], rocY = [];
+  for (const fy of W10) {
+    const x = rows.get(fy), a = adj.get(fy); if (!x || a == null) continue;
+    const e0 = rows.get(fy - 1)?.equity, e1 = x.equity;
+    const eq = e1 > 0 && e0 > 0 ? (e0 + e1) / 2 : e1 > 0 ? e1 : null;
+    if (eq) roeY.push(a / eq);
+    const d = x.lt_debt_noncurrent ?? (x.lt_debt_total != null ? x.lt_debt_total - (x.lt_debt_current || 0) : 0);
+    if ((e1 ?? 0) + (d || 0) > 0) rocY.push(a / ((e1 ?? 0) + (d || 0)));
+  }
+  if (roeY.length >= 5) { m.b1_roe = median(roeY); m.b1_n = roeY.length; m.b1_basis = 'equity'; }
+  else if (rocY.length >= 5) { m.b1_roe = median(rocY); m.b1_n = rocY.length; m.b1_basis = 'equity+debt'; }
+  m.b1_series = W10.map(fy => { const x = rows.get(fy), a = adj.get(fy); const e0 = rows.get(fy - 1)?.equity, e1 = x?.equity; const eq = e1 > 0 && e0 > 0 ? (e0 + e1) / 2 : e1 > 0 ? e1 : null; return [fy, a != null && eq ? a / eq : null]; });
+  const ltdNow = bs.lt_debt_noncurrent ?? (bs.lt_debt_total != null ? bs.lt_debt_total - (bs.lt_debt_current || 0) : null);
+  m.b1_ltd = ltdNow ?? 0; m.b1_debt_years = m.avg_adj_ni3 > 0 ? m.b1_ltd / m.avg_adj_ni3 : null;
+  // B2 owner earnings = cash from operations − capital spending (Buffett 1986: earnings + non-cash charges − capex the business needs)
+  const oeY = fy => { const x = rows.get(fy); if (!x || x.cfo == null) return null; return x.cfo - (x.capex || 0); };
+  let sOE = 0, sNI = 0, nB2 = 0, capexSeen = false;
+  for (const fy of W10) { const o = oeY(fy), a = adj.get(fy); if (o == null || a == null) continue; sOE += o; sNI += a; nB2++; if (rows.get(fy).capex != null) capexSeen = true; }
+  m.b2_n = nB2; m.b2_oe = sOE; m.b2_ni = sNI; m.b2_capex_missing = nB2 > 0 && !capexSeen;
+  m.b2_conv = nB2 >= 5 && sNI > 0 ? sOE / sNI : null;
+  const oe3 = [E - 2, E - 1, E].map(oeY).filter(v => v != null);
+  m.avg_oe3 = fin ? m.avg_adj_ni3 : oe3.length === 3 ? mean(oe3) : null;
+  // B3 retained-earnings test (Buffett 1984): extra real yearly profit per real dollar kept (after dividends and buybacks)
+  const real = (v, fy) => v * cpi[E] / cpi[fy];
+  const yrs3 = W10.filter(fy => adj.get(fy) != null && rows.get(fy));
+  if (yrs3.length >= 5) {
+    let R = 0;
+    for (const fy of yrs3) { const x = rows.get(fy); const div = x.dividends_paid ?? (x.dps_declared_adj > 0 && x.shares_diluted_adj > 0 ? x.dps_declared_adj * x.shares_diluted_adj : 0); R += real(adj.get(fy) - (div || 0) - (x.buybacks || 0), fy); }
+    const g0 = mean(yrs3.slice(0, 3).map(fy => real(adj.get(fy), fy))), g1 = mean(yrs3.slice(-3).map(fy => real(adj.get(fy), fy)));
+    m.b3_retained = R; m.b3_gain = g1 - g0; m.b3_from = yrs3[0]; m.b3_to = yrs3[yrs3.length - 1];
+    m.b3_r = R > 0 ? (g1 - g0) / R : null;
+  }
   // live price: market cap = price × latest share count (R10)
   if (price && !price.mcap && price.close > 0 && L?.shares_now > 0) price = { ...price, mcap: price.close * L.shares_now, shares: L.shares_now };
   if (price?.mcap) {
@@ -148,6 +184,7 @@ export function measures(ctx, cik, E, price, opts = {}) {
     m.pe = m.avg_adj_ni3 > 0 ? price.mcap / m.avg_adj_ni3 : null;
     m.pb = m.book > 0 ? price.mcap / m.book : null;
     m.pb_adj = m.book_adj > 0 ? price.mcap / m.book_adj : null;
+    m.oe_yield = m.avg_oe3 != null ? m.avg_oe3 / price.mcap : null;
   }
   return m;
 }
@@ -190,12 +227,32 @@ export function benchmarks(ctx, ms, E, pool = ms, opts = {}) {
   b.cv_all = P.filter(m => m.c3_ok.every(v => v === 1)).map(m => m.c3_cv).filter(v => v != null).sort((x, y) => x - y);
   b.c4_all = P.filter(m => m.c4.every(Boolean)).map(m => m.c4_g).filter(v => v != null && isFinite(v)).sort((x, y) => x - y);
   b.g90 = quantile(P.map(m => m.c5_g).filter(v => v != null && v > 0), 0.9);
+  // A11 Buffett scales, pooled over the same firm-years as the other non-price thresholds
+  const qs = k => { const a = P.map(m => m[k]).filter(v => v != null && isFinite(v)); return { med: median(a), q90: quantile(a, 0.9), n: a.length }; };
+  b.buffett = { roe: qs('b1_roe'), conv: qs('b2_conv'), rr: qs('b3_r') };
+  b.treasury = ctx.treasury?.[E] ?? null;   // 10-year Treasury at the fiscal year-end (B4)
   return b;
 }
 
 // ---- band (A6): Invest only if every criterion clears the bar ----
 export const allPass = parts => parts.every(v => v != null && v >= 80);
 export const bandOf = (parts, total) => total == null ? 'Unpriced' : allPass(parts) ? 'Invest' : total >= 60 ? 'Watch' : 'Avoid';
+// A11 two routes to Invest: Graham (fair company, wonderful price) and Buffett (wonderful company, fair price).
+export const SHARED = ['c1', 'c3', 'c4', 'c5'];
+export const GRAHAM_KEYS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'];
+export const BUFFETT_KEYS = ['c1', 'c3', 'c4', 'c5', 'b1', 'b2', 'b3', 'b4'];
+export const B_BARS = { roe: 0.15, debt_years: 3, conv: 0.8, rr: 0.10 };
+// s: scores keyed c1..c7, b1..b4. Returns {band, route, total, total_graham, total_buffett, lead}
+export function routeBand(s) {
+  const avg = ks => ks.every(k => s[k] != null) ? mean(ks.map(k => s[k])) : null;
+  const tg = avg(GRAHAM_KEYS), tb = avg(BUFFETT_KEYS);
+  const g = tg != null && allPass(GRAHAM_KEYS.map(k => s[k])), bu = tb != null && allPass(BUFFETT_KEYS.map(k => s[k]));
+  const route = g && bu ? 'Both' : g ? 'Graham' : bu ? 'Buffett' : null;
+  const lead = tg == null && tb == null ? null : (tb ?? -1) > (tg ?? -1) ? 'Buffett' : 'Graham';
+  const total = route === 'Graham' ? tg : route === 'Buffett' ? tb : (tg == null && tb == null ? null : Math.max(tg ?? -Infinity, tb ?? -Infinity));
+  const band = total == null ? 'Unpriced' : route ? 'Invest' : total >= 60 ? 'Watch' : 'Avoid';
+  return { band, route, total, total_graham: tg, total_buffett: tb, lead };
+}
 
 // ---- scores ----
 export function score(ctx, m, b) {
@@ -262,12 +319,42 @@ export function score(ctx, m, b) {
     why.c6 = { mcap: m.mcap, price: m.price, ni3: m.avg_adj_ni3, ni_years: m.ni_years_for_pe, pe: m.pe ?? null, med: sb.pe_med ?? null, r: m.pe && sb.pe_med ? m.pe / sb.pe_med : null };
     why.c7 = { mcap: m.mcap, book: m.book ?? null, rnd: m.book_rnd ?? 0, sga: m.book_sga ?? 0, book_adj: m.book_adj ?? null, pb: m.pb_adj ?? null, med: sb.pb_med ?? null, r: m.pb_adj && sb.pb_med ? m.pb_adj / sb.pb_med : null, fin: m.fin };
   } else { s.c6 = null; s.c7 = null; flags.push('no price'); }
-  const parts = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'].map(k => s[k]);
-  s.total = parts.every(v => v != null) ? mean(parts) : null;
-  s.band = bandOf(parts, s.total);
+  // ---- Buffett route (A11) ----
+  const BB = b.buffett || {};
+  // B1 return on equity with little debt
+  if (m.b1_roe == null) { s.b1 = 0; na.push('b1'); flags.push('return on equity not measurable (under 5 years with positive equity)'); }
+  else {
+    const rq = scoreHigher(m.b1_roe, Math.min(BB.roe?.med ?? 0.08, B_BARS.roe * 0.99), B_BARS.roe, Math.max(BB.roe?.q90 ?? 0.3, B_BARS.roe * 1.5));
+    let dq = null;
+    if (!m.fin) { const y = m.b1_debt_years; dq = m.b1_ltd <= 0 ? 100 : y == null ? 0 : y <= B_BARS.debt_years ? 80 + 20 * (1 - y / B_BARS.debt_years) : 80 * B_BARS.debt_years / y; }
+    s.b1 = dq == null ? rq : (rq + dq) / 2; s.b1_detail = { roe: rq, debt: dq };
+    if (m.b1_basis === 'equity+debt') flags.push('negative equity: return measured on equity plus debt');
+  }
+  why.b1 = { roe: m.b1_roe ?? null, n: m.b1_n ?? 0, basis: m.b1_basis ?? null, series: m.b1_series || [], med: BB.roe?.med ?? null, q90: BB.roe?.q90 ?? null, bar: B_BARS.roe, ltd: m.b1_ltd ?? null, ni3: m.avg_adj_ni3 ?? null, debt_years: m.b1_debt_years ?? null, debt_bar: B_BARS.debt_years, fin: m.fin, roe_score: s.b1_detail?.roe ?? null, debt_score: s.b1_detail?.debt ?? null };
+  // B2 owner earnings
+  if (m.fin) { s.b2 = 80; flags.push('financial firm: owner earnings taken as net income'); }
+  else if (m.b2_conv == null) { s.b2 = 0; na.push('b2'); }
+  else s.b2 = m.b2_oe <= 0 ? 0 : scoreHigher(m.b2_conv, Math.min(BB.conv?.med ?? 0.6, B_BARS.conv * 0.99), B_BARS.conv, Math.max(BB.conv?.q90 ?? 1.2, B_BARS.conv * 1.25));
+  if (m.b2_capex_missing) flags.push('capital spending not tagged (treated as 0)');
+  why.b2 = { oe: m.b2_oe ?? null, ni: m.b2_ni ?? null, n: m.b2_n ?? 0, conv: m.b2_conv ?? null, med: BB.conv?.med ?? null, q90: BB.conv?.q90 ?? null, bar: B_BARS.conv, fin: m.fin, capex_missing: !!m.b2_capex_missing };
+  // B3 retained-earnings test
+  if (m.b3_retained == null) { s.b3 = 0; na.push('b3'); }
+  else if (!(m.b3_retained > 0)) { s.b3 = 80; flags.push('returns all its earnings, so no retained dollar to test'); }
+  else s.b3 = scoreHigher(m.b3_r, Math.min(BB.rr?.med ?? 0.05, B_BARS.rr * 0.99), B_BARS.rr, Math.max(BB.rr?.q90 ?? 0.3, B_BARS.rr * 1.5));
+  why.b3 = { retained: m.b3_retained ?? null, gain: m.b3_gain ?? null, r: m.b3_r ?? null, from: m.b3_from ?? null, to: m.b3_to ?? null, med: BB.rr?.med ?? null, q90: BB.rr?.q90 ?? null, bar: B_BARS.rr };
+  // B4 price vs owner earnings (owner-earnings yield against the 10-year Treasury)
+  const TY = b.treasury?.y10;
+  if (m.mcap) {
+    const y = m.oe_yield;
+    s.b4 = !(TY > 0) ? null : y == null || !(y > 0) ? 0 : y >= TY ? 80 + 20 * clamp(y / TY - 1, 0, 1) : 80 * y / TY;
+    if (y == null || !(y > 0)) { na.push('b4'); flags.push('no positive owner earnings (price test undefined)'); }
+    why.b4 = { mcap: m.mcap, oe3: m.avg_oe3 ?? null, y: y ?? null, t: TY ?? null, t_date: b.treasury?.date ?? null, fin: m.fin };
+  } else s.b4 = null;
+  const R = routeBand(s);
+  s.total = R.total; s.band = R.band; s.route = R.route; s.lead = R.lead; s.total_graham = R.total_graham; s.total_buffett = R.total_buffett;
   s.years = m.years;
   if (m.years < MIN_HISTORY_YEARS) { s.band = 'Too new'; flags.push(`only ${m.years} year${m.years === 1 ? '' : 's'} of annual reports; rated once ${MIN_HISTORY_YEARS} are on record`); }   // A8
-  for (const [k, lab] of [['c2', 'financial condition'], ['c3', 'earnings stability'], ['c4', 'shareholder returns'], ['c5', 'earnings growth'], ['c6', 'price vs earnings'], ['c7', 'price vs assets']]) if (s[k] != null && s[k] < 50) flags.push('weak: ' + lab);
+  for (const [k, lab] of [['c2', 'financial condition'], ['c3', 'earnings stability'], ['c4', 'shareholder returns'], ['c5', 'earnings growth'], ['c6', 'price vs earnings'], ['c7', 'price vs assets'], ['b1', 'return on equity'], ['b2', 'owner earnings'], ['b3', 'retained earnings'], ['b4', 'price vs owner earnings']]) if (s[k] != null && s[k] < 50) flags.push('weak: ' + lab);
   s.flags = flags; s.na = na; s.why = why;
   return s;
 }

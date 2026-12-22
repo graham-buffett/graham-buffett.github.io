@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T09:27:19.567Z",
+ "generated": "2026-12-22T10:25:53.018Z",
  "benchmark_year": 2024,
  "note": "A9: thresholds from ALL firms, not large firms only. Financial-condition, stability, dividend and growth scales pooled over every firm-year FY2010–FY2024 (SEC XBRL); sector P/E and P/B medians from FY2024 large firms with SimFin prices at fiscal year-end, because SimFin free covers FY2020–FY2024 only (all-firm price medians reported as a segment). P/E and P/B medians are scaled live by the S&P 500 (SPY) move since spy_ref_date.",
  "pool_rows": 101269,
@@ -38278,6 +38278,32 @@
   23.031
  ],
  "g90": 1.1154477886495116,
+ "buffett": {
+  "roe": {
+   "med": 0.0653816186897092,
+   "q90": 0.21360330393814453,
+   "n": 42557
+  },
+  "conv": {
+   "med": 1.1580091364436176,
+   "q90": 3.2078836790475163,
+   "n": 28870
+  },
+  "rr": {
+   "med": 0.09388581511499201,
+   "q90": 0.5465309861144068,
+   "n": 21485
+  }
+ },
+ "treasury": {
+  "date": "2024-12-31",
+  "y10": 0.0458
+ },
+ "treasury_ref": {
+  "date": "2025-12-05",
+  "y10": 0.0414,
+  "note": "yield on the date of the index reference prices (SimFin, 5 Dec 2025)"
+ },
  "sector": {
   "Manuf": {
    "n": 353,

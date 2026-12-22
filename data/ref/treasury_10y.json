@@ -1,0 +1,32 @@
+{
+ "source": "U.S. Department of the Treasury, Daily Treasury Par Yield Curve Rates, '10 Yr' column, last trading day of each year",
+ "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{YEAR}/all?type=daily_treasury_yield_curve&field_tdr_date_value={YEAR}&page&_format=csv",
+ "retrieved": "2026-12-22",
+ "year_end": {
+  "2020": {
+   "date": "2020-12-31",
+   "y10": 0.0093
+  },
+  "2021": {
+   "date": "2021-12-31",
+   "y10": 0.0152
+  },
+  "2022": {
+   "date": "2022-12-30",
+   "y10": 0.0388
+  },
+  "2023": {
+   "date": "2023-12-29",
+   "y10": 0.0388
+  },
+  "2024": {
+   "date": "2024-12-31",
+   "y10": 0.0458
+  }
+ },
+ "reference_price_date": {
+  "date": "2025-12-05",
+  "y10": 0.0414,
+  "note": "yield on the date of the index reference prices (SimFin, 5 Dec 2025)"
+ }
+}

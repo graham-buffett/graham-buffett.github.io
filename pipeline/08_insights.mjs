@@ -59,6 +59,13 @@ const insights = [
     kind: 'checked against later outcomes', source: 'data/results/scoring_results.json (P38)',
   },
   {
+    id: 'I11', title: 'Buffett’s route: safer still, and a little more growth',
+    question: 'How do Graham’s and Buffett’s routes compare?',
+    answer: `Rated on FY2014 data (no prices) and followed to FY2024: Buffett-route Invest firms had ${p(sc.A11_backtest_fy2014.buffett_route.Invest.mean_loss_year_share_pct)} loss years and ${p(sc.A11_backtest_fy2014.buffett_route.Invest.failure_exit_pct)} failure exits, against ${p(sc.A11_backtest_fy2014.graham_route.Invest.mean_loss_year_share_pct)} and ${p(sc.A11_backtest_fy2014.graham_route.Invest.failure_exit_pct)} for Graham-route firms, with median real EPS growth of ${p(sc.A11_backtest_fy2014.buffett_route.Invest.median_real_eps_cagr_pct)} vs ${p(sc.A11_backtest_fy2014.graham_route.Invest.median_real_eps_cagr_pct)} a year. In FY2024, ${sc.A11_routes_fy2024.invest_by_route.Buffett + sc.A11_routes_fy2024.invest_by_route.Both} large firms pass Buffett’s route and ${sc.A11_routes_fy2024.invest_by_route.Graham + sc.A11_routes_fy2024.invest_by_route.Both} pass Graham’s; ${sc.A11_routes_fy2024.invest_by_route.Both} pass both.`,
+    so_what: 'Buffett’s quality tests find businesses at least as safe as Graham’s bargains, and more of them.',
+    kind: 'checked against later outcomes', source: 'data/results/scoring_results.json (A11)',
+  },
+  {
     id: 'I7', title: '2020 was a one-year shock',
     question: 'How unusual was 2020 for profits?',
     answer: `In FY2020 ${p(c235.P11_shock.by_year['2020'].adj_loss_pct)} of large firms made an adjusted loss vs a typical ${p(c235.P11_shock.median_adj_loss_share)}; ${p(c235.P16_recovered_pct)} of 2020 loss-makers recovered to pre-2020 earnings within two years. Energy margins fell most (median ${(c235.P15_2020_by_sector.Enrgy.median_change_vs_pre * 100).toFixed(1)} points).`,

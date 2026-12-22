@@ -1,11 +1,11 @@
-// Cloudflare Worker for Graham's modern screen. It holds every key server-side and only RELAYS data;
+// Cloudflare Worker for the Graham-Buffett screener. It holds every key server-side and only RELAYS data;
 // the page does the scoring (free plan: 10 ms CPU per request, scoring needs 20-50 ms).
 //   GET  /status                       -> live searches left today, AI questions left this hour
 //   GET  /sec?cik=73309                -> SEC companyfacts JSON, fetched now with the contact User-Agent
 //   GET  /quote?symbol=NUE&mode=search -> live price; uses 1 of the 10 daily live searches
 //   GET  /quote?symbol=NUE&mode=watch  -> watchlist price: first request of the day fetches live, then cached for the day
 //   GET  /quote?symbol=XOM&mode=mine   -> a stock the visitor added in their browser: cached for the day, 60 new ones a day in total
-//   GET  /quote?symbol=SPY&mode=spy    -> SPY for market scaling, cached for the day
+//   GET  /quote?symbol=SPY&mode=spy    -> SPY for market scaling, plus the 10-year Treasury yield (A11), both cached for the day
 //   GET  /history?symbol=NUE&kind=daily|intraday|max -> closing prices for the stock-page chart (Twelve Data):
 //        daily = about 5 years of daily closes and max = weekly closes as far back as available (both cached for the UTC day);
 //        intraday = last 5 trading days of 5-minute closes, cached 10 min
@@ -90,6 +90,33 @@ async function sheetTickers(env) {             // which symbols may use the dail
   return set;
 }
 
+// A11: 10-year US Treasury par yield from the Treasury's public daily file (no key), cached for the UTC day.
+// Parsed by column name ("10 Yr"): the file's columns change between years.
+export function parseTreasuryCsv(text) {
+  const lines = String(text || '').trim().split(/\r?\n/); if (lines.length < 2) return null;
+  const head = lines[0].split(',').map(s => s.trim().replace(/^"|"$/g, '')); const i = head.indexOf('10 Yr');
+  if (i < 0) return null;
+  for (const l of lines.slice(1)) {   // newest first
+    const a = l.split(','), v = parseFloat(a[i]), m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec((a[0] || '').trim());
+    if (m && isFinite(v) && v > 0) return { y10: +(v / 100).toFixed(5), date: `${m[3]}-${m[1]}-${m[2]}`, source: 'U.S. Treasury daily par yield curve' };
+  }
+  return null;
+}
+async function treasury10y(env) {
+  const key = 'ust10:' + today();
+  const hit = await env.BUDGET.get(key, 'json'); if (hit) return hit;
+  const y = +today().slice(0, 4);
+  for (const yr of [y, y - 1]) {
+    try {
+      const r = await fetch(`https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/${yr}/all?type=daily_treasury_yield_curve&field_tdr_date_value=${yr}&page&_format=csv`, { headers: { 'User-Agent': 'Mozilla/5.0 (Graham-Buffett screener)' } });
+      if (!r.ok) continue;
+      const v = parseTreasuryCsv(await r.text());
+      if (v) { await env.BUDGET.put(key, JSON.stringify(v), { expirationTtl: 2 * 86400 }); return v; }
+    } catch {}
+  }
+  return null;
+}
+
 async function quote(env, symbol, mode) {
   if (mode === 'search') {
     const key = 'searches:' + today();
@@ -114,11 +141,12 @@ async function quote(env, symbol, mode) {
     if (mode === 'spy' && symbol !== 'SPY') return { status: 400, body: { error: 'spy mode is for SPY only' } };
     if (mode === 'watch' && !(await sheetTickers(env)).has(symbol)) return { status: 403, body: { error: `${symbol} is not on the watchlist Sheet; use the search bar for other stocks.` } };
     const key = `q:${symbol}:${today()}`;
+    const ust = mode === 'spy' ? { treasury: await treasury10y(env) } : {};   // A11: SPY response also carries the 10-year Treasury yield
     const hit = await env.BUDGET.get(key, 'json');
-    if (hit) return { status: 200, body: { ...hit, cached: true } };
+    if (hit) return { status: 200, body: { ...hit, ...ust, cached: true } };
     const q = await priceQuote(env, symbol, true);         // may use the watchlist reserve
     await env.BUDGET.put(key, JSON.stringify(q), { expirationTtl: 2 * 86400 });
-    return { status: 200, body: { ...q, cached: false } };
+    return { status: 200, body: { ...q, ...ust, cached: false } };
   }
   return { status: 400, body: { error: 'mode must be search, watch, mine or spy' } };
 }

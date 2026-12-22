@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeCsv, median } from './lib/csv.mjs';
-import { measures, benchmarks, score, sizeBar, isFinancial, bandOf } from './lib/score.mjs';
+import { measures, benchmarks, score, sizeBar, isFinancial, bandOf, routeBand, GRAHAM_KEYS, BUFFETT_KEYS } from './lib/score.mjs';
 import { loadData } from './lib/load.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -59,7 +59,8 @@ const LP = L.filter(x => x.m.mcap);                                             
 R.fy2024 = { scored: Y24.sc.length, large_nonfin: L.length, large_nonfin_priced: LP.length };
 writeCsv(D('results/scores_fy2024.csv'), Y24.sc.map(({ m, s }) => ({
   cik: m.cik, name: ctx.companies.get(m.cik)?.name, ticker: m.ticker || '', sector: m.sector, revenue: m.revenue,
-  c1: r1(s.c1), c2: r1(s.c2), c3: r1(s.c3), c4: r1(s.c4), c5: r1(s.c5), c6: r1(s.c6), c7: r1(s.c7), total: r1(s.total), band: s.band,
+  c1: r1(s.c1), c2: r1(s.c2), c3: r1(s.c3), c4: r1(s.c4), c5: r1(s.c5), c6: r1(s.c6), c7: r1(s.c7), b1: r1(s.b1), b2: r1(s.b2), b3: r1(s.b3), b4: r1(s.b4), total: r1(s.total), total_graham: r1(s.total_graham), total_buffett: r1(s.total_buffett), band: s.band, route: s.route || '',
+  roe: r3(m.b1_roe), oe_conv: r3(m.b2_conv), retained_return: r3(m.b3_r), oe_yield: r3(m.oe_yield),
   pe: r1(m.pe), pb: r3(m.pb), pb_adj: r3(m.pb_adj), adj_cr: r3(m.adj_cr), c3_years: s.c3_years, flags: s.flags.join('; '),
 })));
 
@@ -101,6 +102,22 @@ R.P39_under_old_gate_rules = {
   would_be_watch_on_gate_pct: pct(hi.filter(x => ['c2', 'c3', 'c4', 'c5'].some(k => x.s[k] < 50)).length, hi.length),
 };
 R.P40_median_c1_large = r1(median(L.map(x => x.s.c1)));
+// A11 route summary (large non-financial firms with a price)
+{
+  const pass = k => pct(LP.filter(x => x.s[k] >= 80).length, LP.length);
+  const nm = x => `${ctx.companies.get(x.m.cik)?.name} (${x.m.ticker}) ${r1(x.s.total)}`;
+  R.A11_routes_fy2024 = {
+    n: LP.length,
+    invest_by_route: Object.fromEntries(['Graham', 'Buffett', 'Both'].map(r => [r, LP.filter(x => x.s.route === r).length])),
+    bands: Object.fromEntries(['Invest', 'Watch', 'Avoid'].map(g => [g, LP.filter(x => x.s.band === g).length])),
+    bands_pct: Object.fromEntries(['Invest', 'Watch', 'Avoid'].map(g => [g, pct(LP.filter(x => x.s.band === g).length, LP.length)])),
+    pass_rate_pct: Object.fromEntries(['c2', 'c6', 'c7', 'b1', 'b2', 'b3', 'b4'].map(k => [k, pass(k)])),
+    lead: { Graham: LP.filter(x => x.s.lead === 'Graham').length, Buffett: LP.filter(x => x.s.lead === 'Buffett').length },
+    medians: { roe: r3(median(LP.map(x => x.m.b1_roe))), oe_conv: r3(median(LP.map(x => x.m.b2_conv))), retained_return: r3(median(LP.map(x => x.m.b3_r))), oe_yield: r3(median(LP.map(x => x.m.oe_yield))), treasury_y10: Y24.b.treasury?.y10 ?? null },
+    scales: Y24.b.buffett,
+    invest: { Graham: LP.filter(x => x.s.route === 'Graham').map(nm), Buffett: LP.filter(x => x.s.route === 'Buffett').map(nm), Both: LP.filter(x => x.s.route === 'Both').map(nm) },
+  };
+}
 R.invest_list_fy2024 = LP.filter(x => x.s.band === 'Invest').sort((a, b) => b.s.total - a.s.total).map(x => `${ctx.companies.get(x.m.cik)?.name} (${x.m.ticker}) ${r1(x.s.total)}`);
 R.criterion_medians_large_priced = Object.fromEntries(['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'total'].map(k => [k, r1(median(LP.map(x => x.s[k])))]));
 
@@ -155,10 +172,21 @@ function epsGrowth(cik, b0, b1, years) {
 function validate(sc, totalKey, from, to, b0, b1, yrs) {
   const groups = {};
   for (const { m, s } of sc) {
-    const ks = totalKey === 'total5' ? ['c1', 'c2', 'c3', 'c4', 'c5'] : ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'];
-    const t = totalKey === 'total5' ? mean(ks.map(k => s[k])) : s.total;
-    if (t == null || m.fin) continue;
-    const g = bandOf(ks.map(k => s[k]), t);   // A6: Invest = every criterion in the run ≥ 80
+    if (m.fin) continue;
+    let g;
+    if (totalKey === 'routes5') {   // A11 back-test on non-price criteria: Invest by either route
+      const G = ['c1', 'c2', 'c3', 'c4', 'c5'], Bk = ['c1', 'c3', 'c4', 'c5', 'b1', 'b2', 'b3'];
+      const tg = mean(G.map(k => s[k])), tb = mean(Bk.map(k => s[k]));
+      if (tg == null || tb == null || !isFinite(tg) || !isFinite(tb)) continue;
+      g = G.every(k => s[k] >= 80) || Bk.every(k => s[k] >= 80) ? 'Invest' : Math.max(tg, tb) >= 60 ? 'Watch' : 'Avoid';
+    } else if (totalKey === 'route') {
+      if (s.total == null || s.band === 'Too new') continue; g = s.band;
+    } else {
+      const ks = Array.isArray(totalKey) ? totalKey : totalKey === 'total5' ? ['c1', 'c2', 'c3', 'c4', 'c5'] : GRAHAM_KEYS;
+      const t = mean(ks.map(k => s[k]));
+      if (t == null || !isFinite(t)) continue;
+      g = bandOf(ks.map(k => s[k]), t);   // A6: Invest = every criterion in the run ≥ 80
+    }
     (groups[g] ??= []).push({ ...outcomes(m.cik, from, to), g: epsGrowth(m.cik, b0, b1, yrs) });
   }
   return Object.fromEntries(['Invest', 'Watch', 'Avoid'].map(g => {
@@ -177,7 +205,20 @@ R.P38_validation_fy2014_c1to5 = validate(Y14.sc, 'total5', 2015, 2024, [2012, 20
 // For independent recounts (PowerShell): the FY2014 band of each non-financial firm on criteria 1–5
 fs.writeFileSync(D('results/backtest_fy2014_bands.csv'), 'cik,band\n' + Y14.sc.filter(({ m, s }) => !m.fin).map(({ m, s }) => { const ks = ['c1', 'c2', 'c3', 'c4', 'c5'], t = mean(ks.map(k => s[k])); return t == null ? null : `${m.cik},${bandOf(ks.map(k => s[k]), t)}`; }).filter(Boolean).join('\n'));
 const Y20 = runYear(2020);
-R.P38_amended_fy2020_all7 = validate(Y20.sc.filter(x => x.m.mcap), 'total', 2021, 2024, [2018, 2019, 2020], [2022, 2023, 2024], 4);
+R.P38_amended_fy2020_all7 = validate(Y20.sc.filter(x => x.m.mcap), GRAHAM_KEYS, 2021, 2024, [2018, 2019, 2020], [2022, 2023, 2024], 4);
+// A11: the same back-tests for the Buffett route and the two-route rule
+R.A11_backtest_fy2014 = {
+  note: 'FY2014 firms on non-price criteria, followed to FY2024. Graham route = criteria 1–5; Buffett route = 1, 3, 4, 5 + B1–B3; either = Invest by one route or both.',
+  graham_route: R.P38_validation_fy2014_c1to5,
+  buffett_route: validate(Y14.sc, ['c1', 'c3', 'c4', 'c5', 'b1', 'b2', 'b3'], 2015, 2024, [2012, 2013, 2014], [2022, 2023, 2024], 10),
+  either_route: validate(Y14.sc, 'routes5', 2015, 2024, [2012, 2013, 2014], [2022, 2023, 2024], 10),
+};
+R.A11_backtest_fy2020_all = {
+  note: 'FY2020 firms with a price, all criteria, followed to FY2024 (4 years).',
+  graham_route: R.P38_amended_fy2020_all7,
+  buffett_route: validate(Y20.sc.filter(x => x.m.mcap), BUFFETT_KEYS, 2021, 2024, [2018, 2019, 2020], [2022, 2023, 2024], 4),
+  either_route: validate(Y20.sc.filter(x => x.m.mcap), 'route', 2021, 2024, [2018, 2019, 2020], [2022, 2023, 2024], 4),
+};
 
 fs.writeFileSync(D('results/scoring_results.json'), JSON.stringify({ generated: new Date().toISOString(), ...R }, null, 1));
 console.log(JSON.stringify(R, null, 1));
@@ -191,6 +232,7 @@ const benchOut = {
   note: 'A9: thresholds from ALL firms, not large firms only. Financial-condition, stability, dividend and growth scales pooled over every firm-year FY2010–FY2024 (SEC XBRL); sector P/E and P/B medians from FY2024 large firms with SimFin prices at fiscal year-end, because SimFin free covers FY2020–FY2024 only (all-firm price medians reported as a segment). P/E and P/B medians are scaled live by the S&P 500 (SPY) move since spy_ref_date.', pool_rows: B.pool_rows,
   spy_ref_date: '2024-12-31', cpi: ctx.cpi, size_bar_year: 2024, size_bar: B.size_bar, s_max: B.s_max, shock_years: ctx.shock,
   shock: B.shock, cv_all: B.cv_all.map(v => +v.toFixed(4)), c4_all: B.c4_all.map(v => +v.toFixed(4)), g90: B.g90,
+  buffett: B.buffett, treasury: B.treasury, treasury_ref: ctx.treasury?.reference_price_date ?? null,   // A11
   sector: Object.fromEntries(Object.entries(B.sector).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([a, b]) => [a, b == null ? null : +(+b).toFixed(4)]))])),
 };
 fs.writeFileSync(D('app/benchmarks.json'), JSON.stringify(benchOut, null, 1));
