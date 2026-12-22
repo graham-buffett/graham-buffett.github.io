@@ -1,4 +1,4 @@
-// Graham-Buffett screener: decision engine shared by the page (browser) and the Node tests.
+// Modern Graham-Buffett screener: decision engine shared by the page (browser) and the Node tests.
 // Pure functions only: no fetch, no DOM. The same extract/score code as the batch pipeline,
 // so a live score and the pipeline score for the same inputs are identical.
 // Code computes; the AI only explains ("code decides").

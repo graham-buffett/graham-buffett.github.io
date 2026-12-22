@@ -1,4 +1,4 @@
-# Graham-Buffett screener
+# Modern Graham-Buffett screener
 
 **Live page:** https://jaydenwong15.github.io/grahams-modern-screen/
 

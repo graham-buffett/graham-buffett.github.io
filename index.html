@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Graham-Buffett screener</title>
-<meta name="description" content="A value-investing stock screen: live SEC filings and prices, rated by Benjamin Graham's route (a fair company at a wonderful price) or Warren Buffett's route (a wonderful company at a fair price).">
+<title>Modern Graham-Buffett screener</title>
+<meta name="description" content="Modern Graham-Buffett screener, a value-investing helper: live SEC filings and prices, rated by Benjamin Graham's route (a fair company at a wonderful price) or Warren Buffett's route (a wonderful company at a fair price).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22105%2070%20190%20190%22%20width%3D%2264%22%20height%3D%2264%22%3E%20%3Cdefs%3E%20%3CradialGradient%20id%3D%22skin%22%20cx%3D%2245%25%22%20cy%3D%2240%25%22%20r%3D%2265%25%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23E9CFB4%22%2F%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23D6B394%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23B98F6E%22%2F%3E%20%3C%2FradialGradient%3E%20%3ClinearGradient%20id%3D%22hair%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234A3424%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2322170F%22%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22coat%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233A2C21%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231E1610%22%2F%3E%20%3C%2FlinearGradient%3E%20%3ClinearGradient%20id%3D%22shade%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23000%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%235A3B26%22%20stop-opacity%3D%22.28%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Cpath%20d%3D%22M20%2C500%20C26%2C420%2070%2C388%20140%2C372%20L200%2C360%20L260%2C372%20C330%2C388%20374%2C420%20380%2C500Z%22%20fill%3D%22url(%23coat)%22%2F%3E%20%3Cpath%20d%3D%22M150%2C372%20L188%2C470%20L170%2C500%20L118%2C500%20C122%2C440%20132%2C400%20150%2C372Z%22%20fill%3D%22%232A1F17%22%2F%3E%20%3Cpath%20d%3D%22M250%2C372%20L212%2C470%20L230%2C500%20L282%2C500%20C278%2C440%20268%2C400%20250%2C372Z%22%20fill%3D%22%232A1F17%22%2F%3E%20%3Cpath%20d%3D%22M150%2C372%20L188%2C470%20M250%2C372%20L212%2C470%22%20stroke%3D%22%234E3D2F%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%20%3Cpath%20d%3D%22M170%2C388%20L200%2C500%20L230%2C388%20L218%2C383%20L200%2C430%20L182%2C383Z%22%20fill%3D%22%2346362A%22%2F%3E%20%3Cpath%20d%3D%22M168%2C352%20L200%2C404%20L232%2C352%20L222%2C346%20L200%2C372%20L178%2C346Z%22%20fill%3D%22%23F4EEE4%22%2F%3E%20%3Cpath%20d%3D%22M168%2C352%20L186%2C392%20L176%2C398%20L160%2C362Z%20M232%2C352%20L214%2C392%20L224%2C398%20L240%2C362Z%22%20fill%3D%22%23E6DED1%22%2F%3E%20%3Cpath%20d%3D%22M193%2C378%20L207%2C378%20L211%2C392%20L200%2C396%20L189%2C392Z%22%20fill%3D%22%236E2C2C%22%2F%3E%20%3Cpath%20d%3D%22M190%2C394%20L210%2C394%20L216%2C470%20L200%2C488%20L184%2C470Z%22%20fill%3D%22%237C3434%22%2F%3E%20%3Cpath%20d%3D%22M196%2C410%20L204%2C410%20M194%2C440%20L206%2C440%22%20stroke%3D%22%235E2626%22%20stroke-width%3D%222%22%2F%3E%20%3Cpath%20d%3D%22M172%2C318%20C172%2C334%20171%2C345%20168%2C352%20L200%2C372%20L232%2C352%20C229%2C345%20228%2C334%20228%2C318Z%22%20fill%3D%22%23C9A281%22%2F%3E%20%3Cpath%20d%3D%22M178%2C338%20C190%2C348%20212%2C348%20222%2C338%22%20stroke%3D%22%23A7805F%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20opacity%3D%22.6%22%2F%3E%20%3Cg%20transform%3D%22translate(-16%2C10)%20scale(1.08)%22%3E%20%3Cpath%20d%3D%22M128%2C206%20C116%2C200%20110%2C222%20116%2C240%20C120%2C254%20130%2C258%20136%2C252Z%22%20fill%3D%22%23D3AE8E%22%2F%3E%20%3Cpath%20d%3D%22M272%2C206%20C284%2C200%20290%2C222%20284%2C240%20C280%2C254%20270%2C258%20264%2C252Z%22%20fill%3D%22%23C79F7E%22%2F%3E%20%3Cpath%20d%3D%22M132%2C170%20C130%2C118%20162%2C92%20200%2C92%20C238%2C92%20270%2C118%20268%2C170%20C268%2C232%20258%2C282%20228%2C310%20C214%2C322%20186%2C322%20172%2C310%20C142%2C282%20132%2C232%20132%2C170Z%22%20fill%3D%22url(%23skin)%22%2F%3E%20%3Cpath%20d%3D%22M200%2C92%20C238%2C92%20270%2C118%20268%2C170%20C268%2C232%20258%2C282%20228%2C310%20C214%2C322%20200%2C322%20200%2C322Z%22%20fill%3D%22url(%23shade)%22%2F%3E%20%3Cpath%20d%3D%22M128%2C182%20C118%2C118%20150%2C70%20204%2C68%20C254%2C66%20284%2C104%20274%2C180%20C268%2C150%20262%2C134%20250%2C124%20C228%2C112%20198%2C112%20172%2C116%20C160%2C120%20150%2C130%20144%2C146%20C138%2C158%20134%2C170%20128%2C182Z%22%20fill%3D%22url(%23hair)%22%2F%3E%20%3Cpath%20d%3D%22M168%2C84%20C196%2C78%20230%2C80%20256%2C98%22%20stroke%3D%22%236A4D37%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20opacity%3D%22.7%22%2F%3E%20%3Cpath%20d%3D%22M160%2C96%20C190%2C90%20226%2C92%20252%2C110%22%20stroke%3D%22%236A4D37%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20opacity%3D%22.5%22%2F%3E%20%3Cpath%20d%3D%22M166%2C82%20C160%2C96%20152%2C110%20146%2C128%22%20stroke%3D%22%231A120B%22%20stroke-width%3D%222%22%20fill%3D%22none%22%20opacity%3D%22.6%22%2F%3E%20%3Cpath%20d%3D%22M152%2C170%20C162%2C162%20178%2C160%20190%2C166%22%20stroke%3D%22%233A2819%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%20%3Cpath%20d%3D%22M210%2C166%20C222%2C160%20238%2C162%20248%2C170%22%20stroke%3D%22%233A2819%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%20%3Cpath%20d%3D%22M158%2C188%20C166%2C181%20180%2C181%20188%2C188%20C180%2C193%20166%2C193%20158%2C188Z%22%20fill%3D%22%23F6EFE6%22%2F%3E%20%3Cpath%20d%3D%22M212%2C188%20C220%2C181%20234%2C181%20242%2C188%20C234%2C193%20220%2C193%20212%2C188Z%22%20fill%3D%22%23F6EFE6%22%2F%3E%20%3Ccircle%20cx%3D%22173%22%20cy%3D%22187.5%22%20r%3D%224.6%22%20fill%3D%22%233B2A1C%22%2F%3E%3Ccircle%20cx%3D%22227%22%20cy%3D%22187.5%22%20r%3D%224.6%22%20fill%3D%22%233B2A1C%22%2F%3E%20%3Cpath%20d%3D%22M158%2C188%20C166%2C181%20180%2C181%20188%2C188%20M212%2C188%20C220%2C181%20234%2C181%20242%2C188%22%20stroke%3D%22%234A3424%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%2F%3E%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%232E2116%22%20stroke-width%3D%222.4%22%3E%20%3Ccircle%20cx%3D%22173%22%20cy%3D%22188%22%20r%3D%2218%22%2F%3E%3Ccircle%20cx%3D%22227%22%20cy%3D%22188%22%20r%3D%2218%22%2F%3E%20%3Cpath%20d%3D%22M191%2C186%20C195%2C182%20205%2C182%20209%2C186%22%2F%3E%20%3Cpath%20d%3D%22M155%2C184%20L134%2C180%20M245%2C184%20L266%2C180%22%2F%3E%20%3C%2Fg%3E%20%3Cpath%20d%3D%22M202%2C196%20C204%2C214%20208%2C230%20212%2C240%20C206%2C246%20196%2C246%20190%2C242%22%20stroke%3D%22%239C7456%22%20stroke-width%3D%222.2%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M180%2C268%20C192%2C274%20208%2C274%20220%2C268%22%20stroke%3D%22%238A5A44%22%20stroke-width%3D%222.6%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%20%3Cpath%20d%3D%22M186%2C278%20C196%2C282%20206%2C282%20214%2C278%22%20stroke%3D%22%23B98F6E%22%20stroke-width%3D%221.6%22%20fill%3D%22none%22%20opacity%3D%22.7%22%2F%3E%20%3Cpath%20d%3D%22M146%2C236%20C152%2C270%20166%2C296%20184%2C312%22%20stroke%3D%22%23B68C6B%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20opacity%3D%22.35%22%2F%3E%20%3Cpath%20d%3D%22M254%2C236%20C248%2C270%20234%2C296%20216%2C312%22%20stroke%3D%22%239E7656%22%20stroke-width%3D%223%22%20fill%3D%22none%22%20opacity%3D%22.4%22%2F%3E%20%3C%2Fg%3E%20%3Cpath%20d%3D%22M276%2C430%20L304%2C424%20L300%2C436%20L280%2C440Z%22%20fill%3D%22%23E8DFD0%22%2F%3E%20%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
@@ -201,6 +201,18 @@ tbody tr.gap{cursor:default}
 .crit .cg .gt{margin-left:auto;font:600 12px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
 .rb{display:inline-flex;align-items:center;gap:2px;vertical-align:middle}.rb svg{width:22px;height:22px;display:block}
 .rb.big svg{width:34px;height:34px}.rb .hs{font-size:15px;line-height:1}.rb.big .hs{font-size:22px}
+.rb.xl svg{width:58px;height:58px}
+.says{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 22px 4px}
+.say{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.say.pass{border-color:var(--invest);box-shadow:inset 0 0 0 1px var(--invest)}
+.say .badge-xl{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--beige);border:1.5px solid var(--line)}
+.say .txt{flex:1;min-width:0}
+.say .who{font:600 12px/1.2 var(--sans,inherit);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.say q{display:block;font:italic 500 19px/1.3 var(--serif);color:var(--brown-d);margin:3px 0 5px;quotes:"\201C" "\201D"}
+.say .res{font-size:13px;color:var(--ink)}.say .res.lo{color:var(--avoid)}.say .res.ok{color:var(--invest);font-weight:600}
+.say .ring{flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;border:4px solid var(--rc,var(--line));font:600 30px/1 var(--serif);color:var(--rc,var(--ink));font-variant-numeric:lining-nums}
+.say .ring small{display:block;font:500 10px/1 var(--sans,inherit);color:var(--muted);text-align:center;margin-top:3px;letter-spacing:.04em}
+@media (max-width:760px){.says{grid-template-columns:1fr}}
 .rb.both .g{transform:rotate(-8deg)}.rb.both .b{transform:rotate(8deg)}
 .pill+.rb{margin-left:6px}
 .rline{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font:500 13px var(--sans);color:var(--ink)}
@@ -529,7 +541,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <button role="tab" id="tab-top10" data-tab="top10" aria-selected="false">Top 10</button>
     <button role="tab" id="tab-sources" data-tab="sources" aria-selected="false">Data source</button>
   </nav>
-  <h1 id="title">Graham-Buffett screener</h1>
+  <h1 id="title">Modern Graham-Buffett screener</h1>
   <div class="tag">Value, patiently.</div>
   <div class="searchwrap" id="searchwrap">
     <form class="search" id="searchForm" role="search" autocomplete="off">
@@ -1102,6 +1114,7 @@ function renderStock(r, kind, quiet) {
         <div class="track" aria-hidden="true"${r.total == null ? ' hidden' : ''}><i id="marker" style="left:0%;border-color:var(--${{ Invest: 'invest', Watch: 'watch', Avoid: 'avoid' }[r.band] || 'none'})"></i></div>
         <div class="ticks"${r.total == null ? ' hidden' : ''}><span style="left:0">Avoid</span><span style="left:60%">Watch 60</span><span style="left:80%">Invest 80+</span></div>
         <div class="vline">${esc(VERDICT_LINE[r.band] || '')} <b>${esc(nextBand(r))}</b></div></div></div>
+    ${saysHtml(r)}
     <div class="pchart"><div class="pfh"><span id="sDiff" class="small"></span><div class="ranges" id="sRanges" role="group" aria-label="Price chart range"></div></div>
       <div class="chartbox"><svg class="chart s" id="sChart" viewBox="0 0 800 200" preserveAspectRatio="none" role="img" aria-label="${esc(r.ticker)} closing prices"></svg><div class="msg" id="sMsg">Loading prices…</div><div class="tip" id="sTip"></div></div>
       <div class="srcs" id="sSrc" style="padding-top:4px;padding-bottom:0"></div></div>
@@ -1132,6 +1145,27 @@ function renderStock(r, kind, quiet) {
     if (quiet) $('marker').style.left = Math.max(0, Math.min(100, r.total)) + '%';
     else { countUp($('scoreNum'), r.total, { dec: 1 }); requestAnimationFrame(() => requestAnimationFrame(() => { if ($('marker')) $('marker').style.left = Math.max(0, Math.min(100, r.total)) + '%'; })); }
   }
+}
+// "Graham says / Buffett says": each man's own published words (not about this stock), then how this stock does on his route.
+const SAYS = {
+  Graham: { keys: GRAHAM_KEYS, quote: 'Margin of safety.', src: 'Benjamin Graham, The Intelligent Investor, ch. 20: the secret of sound investment in three words' },
+  Buffett: { keys: BUFFETT_KEYS, quote: 'A wonderful company at a fair price.', src: 'Warren Buffett, 1989 Berkshire Hathaway shareholder letter' },
+};
+function saysHtml(r) {
+  const sc = r.scores || {};
+  return `<div class="says">${['Graham', 'Buffett'].map(who => {
+    const { keys, quote, src } = SAYS[who], avg = routeAvg(sc, keys);
+    const below = keys.filter(k => sc[k] != null && sc[k] < 80).sort((a, b) => sc[a] - sc[b]);
+    const pass = avg != null && !below.length && keys.every(k => sc[k] != null);
+    const res = r.band === 'Too new' ? 'Not enough years of reports to judge yet'
+      : avg == null ? `Needs a price to judge ${keys.filter(k => sc[k] == null).length > 1 ? 'these tests' : 'the price test'}`
+      : pass ? `Passes all ${keys.length} tests on ${who}’s route`
+      : `${below.length} of ${keys.length} tests short: ${listWords(below.slice(0, 2).map(k => critPhrase(k, sc[k])))}${below.length > 2 ? ' and more' : ''}`;
+    const rc = avg == null ? '' : pass ? 'var(--invest)' : avg >= 60 ? 'var(--watch)' : 'var(--avoid)';
+    return `<div class="say${pass ? ' pass' : ''}"><span class="badge-xl">${routeBadge(who).replace('class="rb"', 'class="rb xl"')}</span>
+      <div class="txt"><div class="who">${who} says</div><q title="${esc(src)}">${esc(quote)}</q><div class="res ${pass ? 'ok' : avg == null ? '' : 'lo'}">${esc(res)}</div></div>
+      <div class="ring" style="${rc ? '--rc:' + rc : ''}" role="img" aria-label="${who}’s route average ${avg == null ? 'not available' : avg.toFixed(1)}"><div>${avg == null ? '–' : avg.toFixed(1)}<small>${who.toUpperCase()}</small></div></div></div>`;
+  }).join('')}</div>`;
 }
 function critGroupHead(g, r) {
   const sc = r.scores || {}, ks = g.key === 'graham' ? GRAHAM_KEYS : g.key === 'buffett' ? BUFFETT_KEYS : null, avg = ks ? routeAvg(sc, ks) : null;

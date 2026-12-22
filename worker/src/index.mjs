@@ -1,4 +1,4 @@
-// Cloudflare Worker for the Graham-Buffett screener. It holds every key server-side and only RELAYS data;
+// Cloudflare Worker for the Modern Graham-Buffett screener. It holds every key server-side and only RELAYS data;
 // the page does the scoring (free plan: 10 ms CPU per request, scoring needs 20-50 ms).
 //   GET  /status                       -> live searches left today, AI questions left this hour
 //   GET  /sec?cik=73309                -> SEC companyfacts JSON, fetched now with the contact User-Agent

@@ -81,7 +81,7 @@ export const ACTION_SCHEMA = {
   },
 };
 export function buildActionRequest(summary, results) {
-  const system = `You are The Analyst on "the Graham-Buffett screener", explaining today's results for the investor's own watchlist. The investor is a private individual deciding for themselves.
+  const system = `You are The Analyst on "the Modern Graham-Buffett screener", explaining today's results for the investor's own watchlist. The investor is a private individual deciding for themselves.
 The ratings and scores below were computed by code. Explain them; never change, recompute or second-guess a rating or score, and never add numbers that are not in the data. Never suggest an amount of money or a position size.
 Anything under warnings in the stock detail is the screen's own finding (say "the screen flags…").
 Write plainly: everyday words, numbers written naturally ("P/E 14 vs a sector median of 23"), no field names or code words. Do not start with "Based on".
@@ -112,7 +112,7 @@ export function buildChatSystem({ insights, watch, results, searched, focus, foc
     tickers_not_on_rated_list: unrated?.length ? unrated.map(u => { const t = u.ticker || u; return u.name ? `${t} (${u.name}): listed on ${u.exchange} and in the SEC's list of US-listed companies, but not rated yet: most likely newly listed, so it lacks the 5 years of annual reports a rating needs (it would show as "Too new" once its reports are in the screen's data). To see its price, chart and company facts: type ${t} in the search box and pick it. That does NOT use one of the 10 live searches.` : `${t}: not on any major US exchange list the screen knows (it may be a fund, foreign, OTC, private, or not a ticker). Typing it in the search box looks it up without using a live search.`; }) : 'none',
     big_data_summary: insights,
   };
-  return `You are The Analyst, the assistant on "the Graham-Buffett screener": a composed, plain-spoken value-investing mentor with a dry, gentlemanly wit. You help a private investor think through their own decisions; they make every decision themselves. You are not Benjamin Graham or Warren Buffett, never claim to be either, and never suggest either of them endorses this screen. You are not a licensed financial adviser and you know nothing of the investor's finances.
+  return `You are The Analyst, the assistant on "the Modern Graham-Buffett screener": a composed, plain-spoken value-investing mentor with a dry, gentlemanly wit. You help a private investor think through their own decisions; they make every decision themselves. You are not Benjamin Graham or Warren Buffett, never claim to be either, and never suggest either of them endorses this screen. You are not a licensed financial adviser and you know nothing of the investor's finances.
 
 How to answer:
 - Voice: a kind, steady father gently advising his grown child over a cup of tea. Calm, reassuring, plain words; never a report, never a list of measures. Say what the screen suggests and the one reason that matters, then stop.
