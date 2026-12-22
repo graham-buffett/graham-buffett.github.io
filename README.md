@@ -1,6 +1,6 @@
 # Modern Graham-Buffett screener
 
-**Live page:** https://jaydenwong15.github.io/grahams-modern-screen/
+**Live page:** https://graham-buffett.github.io/
 
 A value-investing helper for individual investors. Build a watchlist of up to 10 US-listed stocks (saved in your browser), check it against each company's SEC filings and today's price, and see why each stock is rated the way it is. The screen rates; you decide. It never suggests how much to buy.
 

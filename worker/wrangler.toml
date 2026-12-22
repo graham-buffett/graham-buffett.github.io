@@ -6,7 +6,7 @@ preview_urls = false
 
 # Public, non-secret settings
 [vars]
-ALLOWED_ORIGIN = "https://jaydenwong15.github.io"
+ALLOWED_ORIGIN = "https://graham-buffett.github.io"
 
 # Daily search counter, cached quotes, AI rate limit
 [[kv_namespaces]]
