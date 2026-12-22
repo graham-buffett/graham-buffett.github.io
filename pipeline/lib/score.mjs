@@ -175,6 +175,8 @@ export function measures(ctx, cik, E, price, opts = {}) {
     let R = 0;
     for (const fy of yrs3) { const x = rows.get(fy); const div = x.dividends_paid ?? (x.dps_declared_adj > 0 && x.shares_diluted_adj > 0 ? x.dps_declared_adj * x.shares_diluted_adj : 0); R += real(adj.get(fy) - (div || 0) - (x.buybacks || 0), fy); }
     const g0 = mean(yrs3.slice(0, 3).map(fy => real(adj.get(fy), fy))), g1 = mean(yrs3.slice(-3).map(fy => real(adj.get(fy), fy)));
+    m.b3_profit = yrs3.reduce((s, fy) => s + real(adj.get(fy), fy), 0);   // total real profit over the window: a loss-maker has nothing to keep
+    m.b3_rev = yrs3.reduce((s, fy) => s + real(rows.get(fy).revenue || 0, fy), 0);
     m.b3_retained = R; m.b3_gain = g1 - g0; m.b3_from = yrs3[0]; m.b3_to = yrs3[yrs3.length - 1];
     m.b3_r = R > 0 ? (g1 - g0) / R : null;
   }
@@ -242,7 +244,8 @@ export const bandOf = (parts, total) => total == null ? 'Unpriced' : allPass(par
 export const SHARED = ['c1', 'c3', 'c4', 'c5'];
 export const GRAHAM_KEYS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'];
 export const BUFFETT_KEYS = ['c1', 'c3', 'c4', 'c5', 'b1', 'b2', 'b3', 'b4'];
-export const B_BARS = { roe: 0.15, debt_years: 3, conv: 0.8, rr: 0.10 };
+// A13 equal strictness: ROE bar 20% (Buffett 1987 letter: over 20% with little debt); price bar = owner-earnings yield of 1.5× the 10-year Treasury
+export const B_BARS = { oe_k: 1.5, roe: 0.20, debt_years: 3, conv: 0.8, rr: 0.10 };
 // s: scores keyed c1..c7, b1..b4. Returns {band, route, total, total_graham, total_buffett, lead}
 export function routeBand(s) {
   const avg = ks => ks.every(k => s[k] != null) ? mean(ks.map(k => s[k])) : null;
@@ -340,16 +343,23 @@ export function score(ctx, m, b) {
   why.b2 = { oe: m.b2_oe ?? null, ni: m.b2_ni ?? null, n: m.b2_n ?? 0, conv: m.b2_conv ?? null, med: BB.conv?.med ?? null, q90: BB.conv?.q90 ?? null, bar: B_BARS.conv, fin: m.fin, capex_missing: !!m.b2_capex_missing };
   // B3 retained-earnings test
   if (m.b3_retained == null) { s.b3 = 0; na.push('b3'); }
-  else if (!(m.b3_retained > 0)) { s.b3 = 80; flags.push('returns all its earnings, so no retained dollar to test'); }
-  else s.b3 = scoreHigher(m.b3_r, Math.min(BB.rr?.med ?? 0.05, B_BARS.rr * 0.99), B_BARS.rr, Math.max(BB.rr?.q90 ?? 0.3, B_BARS.rr * 1.5));
-  why.b3 = { retained: m.b3_retained ?? null, gain: m.b3_gain ?? null, r: m.b3_r ?? null, from: m.b3_from ?? null, to: m.b3_to ?? null, med: BB.rr?.med ?? null, q90: BB.rr?.q90 ?? null, bar: B_BARS.rr };
+  else if (!(m.b3_profit > 0)) {   // A13 lost money over the decade: 40 near break-even, falling on a log scale to 0 at losses as large as sales
+    const L = m.b3_rev > 0 ? Math.min(-m.b3_profit / m.b3_rev, 1) : 1;
+    s.b3 = 40 * (1 - Math.log(1 + 9 * L) / Math.log(10)); s.b3_basis = 'loss'; s.b3_loss = L;
+    flags.push('lost money over the decade, so no profit was kept: scored by the size of the loss');
+  } else {   // A13 kept nothing (paid it all out): same scale, per dollar earned instead of per dollar kept
+    const kept = m.b3_retained > 0; s.b3_basis = kept ? 'kept' : 'earned'; s.b3_rr = m.b3_gain / (kept ? m.b3_retained : m.b3_profit);
+    s.b3 = scoreHigher(s.b3_rr, Math.min(BB.rr?.med ?? 0.05, B_BARS.rr * 0.99), B_BARS.rr, Math.max(BB.rr?.q90 ?? 0.3, B_BARS.rr * 1.5));
+    if (!kept) flags.push('handed back all its profit, so the test uses each dollar earned instead of each dollar kept');
+  }
+  why.b3 = { basis: s.b3_basis ?? null, profit: m.b3_profit ?? null, rev: m.b3_rev ?? null, loss: s.b3_loss ?? null, retained: m.b3_retained ?? null, gain: m.b3_gain ?? null, r: s.b3_rr ?? m.b3_r ?? null, from: m.b3_from ?? null, to: m.b3_to ?? null, med: BB.rr?.med ?? null, q90: BB.rr?.q90 ?? null, bar: B_BARS.rr };
   // B4 price vs owner earnings (owner-earnings yield against the 10-year Treasury)
   const TY = b.treasury?.y10;
   if (m.mcap) {
     const y = m.oe_yield;
-    s.b4 = !(TY > 0) ? null : y == null || !(y > 0) ? 0 : y >= TY ? 80 + 20 * clamp(y / TY - 1, 0, 1) : 80 * y / TY;
+    s.b4 = !(TY > 0) ? null : y == null || !(y > 0) ? 0 : y >= TY * B_BARS.oe_k ? 80 + 20 * clamp(y / (TY * B_BARS.oe_k) - 1, 0, 1) : 80 * y / (TY * B_BARS.oe_k);
     if (y == null || !(y > 0)) { na.push('b4'); flags.push('no positive owner earnings (price test undefined)'); }
-    why.b4 = { mcap: m.mcap, oe3: m.avg_oe3 ?? null, y: y ?? null, t: TY ?? null, t_date: b.treasury?.date ?? null, fin: m.fin };
+    why.b4 = { k: B_BARS.oe_k, mcap: m.mcap, oe3: m.avg_oe3 ?? null, y: y ?? null, t: TY ?? null, t_date: b.treasury?.date ?? null, fin: m.fin };
   } else s.b4 = null;
   const R = routeBand(s);
   s.total = R.total; s.band = R.band; s.route = R.route; s.lead = R.lead; s.total_graham = R.total_graham; s.total_buffett = R.total_buffett;

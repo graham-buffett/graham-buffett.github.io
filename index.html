@@ -708,7 +708,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div class="crx"><h3>B1 · Return on equity <small>Buffett: “good returns on equity while employing little or no debt”</small></h3><div class="cols">
       <div><b>Buffett</b>Businesses earning good returns on equity while employing little or no debt.</div>
       <div><b>Ours</b>The typical (median) yearly return on average equity over the last 10 years, on adjusted earnings, so one odd year does not decide it. If equity is negative, return on equity plus debt is used and flagged. Debt: long-term debt ÷ 3-year average profit, the years of profit it would take to repay.</div>
-      <div><b>Score</b>Average of two parts. <i>Return:</i> 80 at 15%, 100 at the top 10%, 50 at the typical company. <i>Debt:</i> 100 with none, 80 at 3 years of profit, falling in proportion beyond. Banks and insurers: return only.</div></div></div>
+      <div><b>Score</b>Average of two parts. <i>Return:</i> 80 at 20% (Buffett’s 1987 letter praised companies averaging over 20% with little debt), 100 at the top 10%, 50 at the typical company. <i>Debt:</i> 100 with none, 80 at 3 years of profit, falling in proportion beyond. Banks and insurers: return only.</div></div></div>
 
     <div class="crx"><h3>B2 · Owner earnings <small>Buffett: “owner earnings” (1986)</small></h3><div class="cols">
       <div><b>Buffett</b>Reported earnings plus depreciation and other non-cash charges, less the capital spending the business needs to keep its competitive position.</div>
@@ -717,13 +717,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
     <div class="crx"><h3>B3 · Retained earnings <small>Buffett: $1 retained, $1 of value (1984)</small></h3><div class="cols">
       <div><b>Buffett</b>Keep earnings only if, “for every dollar retained by the corporation, at least one dollar of market value will be created for owners”.</div>
-      <div><b>Ours</b>Share prices before 2020 aren’t in the data, so the test uses what drives value: the rise in yearly profit (last 3 vs first 3 years of 10) for every dollar kept after dividends and buybacks, all in today’s money. A company that handed back everything passes, because no kept dollar was wasted.</div>
-      <div><b>Score</b>80 when each kept dollar adds 10 cents of yearly profit (10%, about the long-run return on US shares); up to 100 at the top 10%. Below the bar, in proportion.</div></div></div>
+      <div><b>Ours</b>Share prices before 2020 aren’t in the data, so the test uses what drives value: the rise in yearly profit (last 3 vs first 3 years of 10) for every dollar kept after dividends and buybacks, all in today’s money. A company that handed back everything is measured per dollar earned instead. One that lost money over the decade kept nothing and is scored by the size of its losses.</div>
+      <div><b>Score</b>80 when each kept (or earned) dollar adds 10 cents of yearly profit (10%, about the long-run return on US shares); up to 100 at the top 10%. Below the bar, in proportion. Loss-makers: 40 near break-even, falling on a log scale to 0 when losses match sales.</div></div></div>
 
     <div class="crx"><h3>B4 · Price vs owner earnings <small>Buffett: “an offering price”, a fair one</small></h3><div class="cols">
       <div><b>Buffett</b>A wonderful company at a fair price, compared with what the money would earn elsewhere.</div>
       <div><b>Ours</b>3-year average owner earnings ÷ market value: the yearly return a buyer of the whole company would get. Compared with today’s 10-year US Treasury yield (the Treasury’s daily par yield file), the safe alternative.</div>
-      <div><b>Score</b>80 when the owner-earnings yield equals the Treasury yield, 100 at twice it; below it, in proportion. 0 without positive owner earnings.</div></div></div>
+      <div><b>Score</b>80 when the owner-earnings yield is 1.5× the Treasury yield (shares carry more risk than government bonds), 100 at twice that; below it, in proportion. 0 without positive owner earnings.</div></div></div>
   </div>
 
   <div class="card glide" style="animation-delay:.24s">

@@ -175,7 +175,7 @@ export function criterionDetail(r, k) {
   // ---- Buffett route (A11) ----
   const ALL = 'all US company-years since 2010';
   if (k === 'b1') {
-    out.what = 'Buffett looks for “businesses earning good returns on equity while employing little or no debt” (1986 letter). Two checks, each out of 100: the typical yearly return on the owners’ money over 10 years (aim 15%), and how many years of profit would repay its long-term debt (aim 3 or fewer).';
+    out.what = 'Buffett looks for “businesses earning good returns on equity while employing little or no debt” (1986 letter). Two checks, each out of 100: the typical yearly return on the owners’ money over 10 years (aim 20%, the level Buffett praised in his 1987 letter), and how many years of profit would repay its long-term debt (aim 3 or fewer).';
     out.years = (d.series || []).filter(([, v]) => v != null).map(([y, v]) => ({ y: yy(y), v: pc(v, 0), m: v >= d.bar ? '✓' : '', bad: v < 0 }));
     if (d.roe == null) { out.calc = 0; step('Fewer than 5 years had positive owners’ equity, so the return cannot be measured. Score 0.'); }
     else {
@@ -216,18 +216,26 @@ export function criterionDetail(r, k) {
   if (k === 'b3') {
     out.what = 'Buffett: earnings should be kept only if “for every dollar retained … at least one dollar of market value will be created” (1984 letter). Here: how much yearly profit grew, per dollar the company kept after dividends and buybacks, over 10 years, in today’s money. 10% a year (the long-run return on US shares) passes.';
     if (d.retained == null) { out.calc = 0; step('Fewer than 5 years of profits on record, too few to test. Score 0.'); }
-    else if (!(d.retained > 0)) { out.calc = 80; num(`Kept after dividends and buybacks, FY${d.from}–FY${d.to}`, big(d.retained)); step('It handed back all of its profit (or more) to its owners, so there is no kept dollar to test. Buffett’s rule is met: it scores 80.'); }
+    else if (d.basis === 'loss') {
+      num(`Total profit, FY${d.from}–FY${d.to}`, big(d.profit), 'in today’s money');
+      num('Total sales, same years', big(d.rev), 'in today’s money');
+      out.calc = 40 * (1 - Math.log(1 + 9 * d.loss) / Math.log(10));
+      step(`It lost money over the decade, so it kept no profit to test. It is scored by the size of the loss: losses were ${pc(d.loss, 0)} of sales.`, `${big(-d.profit)} ÷ ${big(d.rev)} = ${pc(d.loss, 1)}`);
+      step('40 near break-even, falling on a log scale to 0 when losses are as large as sales.', `40 × (1 − log(1 + 9 × ${pc(d.loss, 1)}) ÷ log 10) = ${sc(out.calc)}`);
+    }
     else {
-      const med = Math.min(d.med ?? 0.05, d.bar * 0.99), top = Math.max(d.q90 ?? 0.3, d.bar * 1.5);
-      num(`Kept after dividends and buybacks, FY${d.from}–FY${d.to}`, big(d.retained), 'in today’s money');
+      const med = Math.min(d.med ?? 0.05, d.bar * 0.99), top = Math.max(d.q90 ?? 0.3, d.bar * 1.5), kept = d.basis !== 'earned';
+      if (kept) num(`Kept after dividends and buybacks, FY${d.from}–FY${d.to}`, big(d.retained), 'in today’s money');
+      else { num(`Kept after dividends and buybacks, FY${d.from}–FY${d.to}`, big(d.retained), 'nothing kept: it handed back all its profit'); num('Total profit, same years', big(d.profit), 'in today’s money'); }
       num('Change in yearly profit', big(d.gain), 'average of last 3 years − first 3 years');
       num('Typical · pass bar · top 10%', `${pc(med)} · ${pc(d.bar, 0)} · ${pc(top)}`, ALL);
-      step(`Each kept dollar added about ${d.r >= 0 ? '' : '−'}${cents(Math.abs(d.r))} of yearly profit.`, `${big(d.gain)} ÷ ${big(d.retained)} = ${pc(d.r)}`);
+      if (kept) step(`Each kept dollar added about ${d.r >= 0 ? '' : '−'}${cents(Math.abs(d.r))} of yearly profit.`, `${big(d.gain)} ÷ ${big(d.retained)} = ${pc(d.r)}`);
+      else step(`It kept nothing, so the test uses each dollar it earned instead: each added about ${d.r >= 0 ? '' : '−'}${cents(Math.abs(d.r))} of yearly profit.`, `${big(d.gain)} ÷ ${big(d.profit)} = ${pc(d.r)}`);
       const p = higher(d.r, med, d.bar, top, v => pc(v, 1), ALL); out.calc = p.v; step(p.t, p.m);
     }
   }
   if (k === 'b4') {
-    out.what = 'Buffett pays a fair price, not a bargain one. Owner earnings (3-year average) as a share of the market value is the yearly return a buyer of the whole company would get. It should at least match the 10-year US Treasury yield, the safe alternative; twice the Treasury scores 100.';
+    out.what = 'Buffett pays a fair price, not a bargain one. Owner earnings (3-year average) as a share of the market value is the yearly return a buyer of the whole company would get. It should beat the 10-year US Treasury yield, the safe alternative, by half again (1.5×), because shares carry more risk than government bonds; twice that bar scores 100.';
     num('Market value', big(d.mcap));
     num('Owner earnings, 3-year average', big(d.oe3), d.fin ? 'financial firm: profit' : 'cash from operations − capital spending');
     num('10-year Treasury yield', pc(d.t, 2), d.t_date ? `on ${d.t_date}` : undefined);
@@ -235,8 +243,10 @@ export function criterionDetail(r, k) {
     else if (d.y == null || !(d.y > 0)) { out.calc = 0; step('It had no positive owner earnings, so a buyer would earn nothing on the price. Score 0.'); }
     else {
       step(`A buyer of the whole company would get ${pc(d.y, 1)} a year in owner earnings, against ${pc(d.t, 2)} from Treasury bonds.`, `${big(d.oe3)} ÷ ${big(d.mcap)} = ${pc(d.y, 2)}`);
-      if (d.y >= d.t) { out.calc = 80 + 20 * clamp(d.y / d.t - 1, 0, 1); step('That beats the Treasury, so it passes and starts at 80, and reaches 100 at twice the Treasury yield.', `80 + 20 × (${pc(d.y, 2)} ÷ ${pc(d.t, 2)} − 1) = ${sc(out.calc)}`); }
-      else { out.calc = 80 * d.y / d.t; step('That is below the Treasury, so the price is too high for Buffett’s test: it scores under 80, in proportion.', `80 × ${pc(d.y, 2)} ÷ ${pc(d.t, 2)} = ${sc(out.calc)}`); }
+      const k = d.k ?? 1.5, bar = d.t * k;
+      num('Pass bar', pc(bar, 2), `${k}× the Treasury yield`);
+      if (d.y >= bar) { out.calc = 80 + 20 * clamp(d.y / bar - 1, 0, 1); step(`That clears ${k}× the Treasury, so it passes and starts at 80, and reaches 100 at twice that bar.`, `80 + 20 × (${pc(d.y, 2)} ÷ ${pc(bar, 2)} − 1) = ${sc(out.calc)}`); }
+      else { out.calc = 80 * d.y / bar; step(`That is below ${k}× the Treasury, so the price is too high for Buffett’s test: it scores under 80, in proportion.`, `80 × ${pc(d.y, 2)} ÷ ${pc(bar, 2)} = ${sc(out.calc)}`); }
     }
   }
 
