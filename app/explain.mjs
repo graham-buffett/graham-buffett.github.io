@@ -150,7 +150,7 @@ export function criterionDetail(r, k) {
   if (k === 'c6' || k === 'c7') {
     const p = r.sources?.price, f = r.sources?.market?.factor;
     const adj = f && f !== 1 ? `FY2024 level, moved with the S&P 500 since (×${f.toFixed(2)})` : 'FY2024 level';
-    num('Market value (what the whole company costs)', big(d.mcap), p?.value != null ? `$${p.value.toFixed(2)} a share${p.override ? ' (rehearsal price)' : ''}` : undefined);
+    num('Market value (what the whole company costs)', big(d.mcap), p?.value != null ? `$${p.value.toFixed(2)} a share` : undefined);
     if (k === 'c6') {
       out.what = 'Graham wanted a low price for each dollar of profit. Market value ÷ average yearly profit gives the P/E, compared with its sector. ¾ of the sector’s P/E or less passes.';
       num(`Average yearly profit, last ${d.ni_years || 3} years`, big(d.ni3), 'one-off items taken out');

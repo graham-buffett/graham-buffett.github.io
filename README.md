@@ -2,7 +2,9 @@
 
 **Live page:** https://jaydenwong15.github.io/grahams-modern-screen/
 
-A value-investing stock screen for US-listed companies. It reads each company's SEC filings and today's price, and rates the stock by one of two routes:
+A value-investing helper for individual investors. Build a watchlist of up to 10 US-listed stocks (saved in your browser), check it against each company's SEC filings and today's price, and see why each stock is rated the way it is. The screen rates; you decide. It never suggests how much to buy.
+
+Each stock is rated by one of two routes:
 
 | | Graham's route | Buffett's route |
 |---|---|---|
@@ -24,7 +26,7 @@ Back-test (FY2014 ratings followed to FY2024, without prices): Buffett-route pic
 ## How it works
 
 - `pipeline/`: batch extraction and scoring (Node). `pipeline/lib/score.mjs` holds every rule and is shared with the page.
-- `index.html` + `app/`: the page. It scores a stock live in the browser from its SEC filings.
+- `index.html` + `app/`: the page. It scores a stock live in the browser from its SEC filings. Your watchlist and your own calls stay in your browser (localStorage); there is no account.
 - `worker/`: a Cloudflare Worker that holds API keys and relays SEC data, prices, the Treasury yield and the AI explanations (Claude Haiku). The AI explains scores; code computes them.
 - `test/`: offline tests (`node test/engine_test.mjs` and others).
 - A nightly GitHub Action refreshes the stored scores from the SEC's bulk data.

@@ -122,6 +122,14 @@ svg.chart.s{height:220px}
 .pchart{margin:8px 0 0}.pchart .pfh{padding:0 22px;align-items:center}.pchart .msg{padding:60px 22px;text-align:center;color:var(--muted);font:italic 500 18px var(--serif)}
 .tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12.5px;box-shadow:var(--shadow);display:none;white-space:nowrap}
 .action{text-align:center;padding:6px 0 18px}
+.intro{padding:2px 22px 4px;font-size:14.5px;color:var(--ink)}
+.intro .lead{font:500 19px/1.35 var(--serif);color:var(--brown-d);margin:0 0 12px}
+.steps{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.steps li{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.steps b{display:block;font:600 16px var(--serif);color:var(--brown-d);margin-bottom:3px}
+.steps .k{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--beige);color:var(--brown-d);font:600 12px/20px var(--sans,inherit);text-align:center;margin-right:6px}
+.routes2{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;color:var(--muted);margin:0 0 4px}.routes2 span{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
 .primary{border:0;background:var(--brown);color:var(--on-brown);border-radius:999px;padding:13px 38px;font:600 15px var(--sans);box-shadow:0 6px 18px rgba(107,79,53,.25);cursor:pointer;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .primary:hover{transform:translateY(-2px)} .primary:disabled{opacity:.65;cursor:wait;transform:none}
 .progress{padding:4px 22px 22px;color:var(--muted)}
@@ -540,17 +548,23 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div class="wtabs" id="wtabs" role="group" aria-label="Show your list or your decisions"></div>
     <ul class="wl" id="wl"><li class="small">Loading…</li></ul>
     <div class="wnote" id="wnote"></div>
-    <div class="small" style="padding:6px 18px 12px;color:var(--muted)">Sheet values are fictional, for demonstration.</div>
+    <div class="small" style="padding:6px 18px 12px;color:var(--muted)">Your list and your calls are saved in this browser only.</div>
   </aside>
 
   <section class="centre">
     <div id="overview" class="centre">
       <div class="card glide" style="animation-delay:.1s" aria-labelledby="pfh">
-        <div class="pfh"><h2 id="pfh">Portfolio <span class="chip" title="Sample portfolio for illustration, not real holdings">Illustrative</span></h2>
-          <div class="ranges" id="ranges" role="group" aria-label="Time range"></div></div>
-        <div class="big"><span class="v" id="pfv">$1,084,200</span><span id="pfd" class="up"></span><span class="small" id="pfb"></span></div>
-        <div class="chartbox" id="chartbox"><svg class="chart" id="chart" viewBox="0 0 800 200" preserveAspectRatio="none" role="img" aria-label="Illustrative portfolio value"></svg><div class="tip" id="tip"></div></div>
-        <div class="action"><button class="primary" id="actionBtn" title="Scores every watchlist stock with today's prices and the latest SEC filings">Today's action</button></div>
+        <div class="pfh"><h2 id="pfh">Check your watchlist</h2></div>
+        <div class="intro">
+          <p class="lead">Graham’s and Buffett’s published rules, applied to US company filings and today’s prices, to help you decide what deserves a closer look.</p>
+          <ol class="steps">
+            <li><b><span class="k">1</span>Build your list</b>Up to 10 stocks, saved in this browser. A starter list of well-known companies is there to begin with.</li>
+            <li><b><span class="k">2</span>Check it</b>Every stock is scored with today’s price and its latest SEC filings, then rated Invest, Watch or Avoid.</li>
+            <li><b><span class="k">3</span>Decide for yourself</b>Open a stock to see how each score was worked out, ask The Analyst, and note your own call.</li>
+          </ol>
+          <div class="routes2"><span><span class="rbx" data-route="Graham"></span>Graham: a fair company at a wonderful price</span><span><span class="rbx" data-route="Buffett"></span>Buffett: a wonderful company at a fair price</span></div>
+        </div>
+        <div class="action"><button class="primary" id="actionBtn" title="Scores every watchlist stock with today's prices and the latest SEC filings">Check my watchlist</button></div>
       </div>
       <div class="card" id="results" hidden aria-live="polite"></div>
     </div>
@@ -572,17 +586,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <section class="page" id="sources" hidden role="tabpanel" aria-labelledby="tab-sources">
   <div class="card glide">
     <h2>Where the data comes from</h2>
-    <div class="lede">Every number on a stock page traces back to one of these sources. Nothing is typed in by hand except the watchlist and budget in the Google Sheet.</div>
+    <div class="lede">Every number on a stock page traces back to one of these sources. Nothing is typed in by hand. Your watchlist and your own calls stay in your browser.</div>
     <div class="tablewrap"><table class="srct"><thead><tr><th>Source</th><th>What we use it for</th><th>How fresh</th></tr></thead><tbody>
       <tr><td>SEC EDGAR (XBRL company facts)</td><td>Every company figure: revenue, earnings, one-off charges, balance sheet, dividends, buybacks, share counts. Annual (10-K) and quarterly (10-Q) filings.</td><td>Fetched live when you open or search a stock; full refresh every night</td></tr>
-      <tr><td>Finnhub</td><td>Today's share price, and the S&amp;P 500 (SPY) to scale sector valuations to today's market.</td><td>Once a day for the watchlist; live for searches</td></tr>
+      <tr><td>Finnhub</td><td>Today's share price, and the S&amp;P 500 (SPY) to scale sector valuations to today's market.</td><td>Once a day for watchlist stocks; live for searches</td></tr>
       <tr><td>Twelve Data</td><td>Price history for the stock charts: every 5 minutes (1D, 1W), daily (1M–5Y), weekly (MAX).</td><td>Daily; 1D and 1W every 10 minutes</td></tr>
-      <tr><td>SimFin</td><td>Historical year-end share prices, used to build sector P/E and P/B medians and the stored reference scores (Top 10).</td><td>Loaded on the analyst's machine; raw prices are never published (licence)</td></tr>
+      <tr><td>SimFin</td><td>Historical year-end share prices, used to build sector P/E and P/B medians and the stored reference scores (Top 10).</td><td>Loaded offline when the stored scores are built; raw prices are never published (licence)</td></tr>
       <tr><td>US Department of the Treasury</td><td>10-year Treasury par yield, the safe alternative in Buffett's price test (B4).</td><td>Each trading day</td></tr>
       <tr><td>US Bureau of Labor Statistics</td><td>Consumer prices (CPI-U), to inflate Graham's size bar and to measure growth after inflation.</td><td>Each release</td></tr>
-      <tr><td>Google Sheet</td><td>The analyst's watchlist, holdings, caps and quarterly budget.</td><td>Read every time Today's action runs</td></tr>
       <tr><td>Anthropic Claude (Haiku 5.5)</td><td>Plain-English explanations and the chat. It can search the web for news and cites its sources. It never sets a score or rating.</td><td>On request</td></tr>
-      <tr><td>Portfolio chart</td><td>Illustrative sample data, not real holdings.</td><td>n/a</td></tr>
     </tbody></table></div>
   </div>
 
@@ -626,7 +638,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         <span class="bdesc">No share price, a foreign filer, or not on a major US exchange.</span><span class="bex"></span><span class="bmore">Show an example <span class="car">▸</span></span>
       </div>
     </div>
-    <div class="prose"><p><b>Today's action</b> then splits the quarter's budget across Invest-rated watchlist stocks in proportion to their score, capped at 25% of the budget each (less anything already held), in whole $1,000s. A Sheet note that starts with "hold:" keeps the rating but withholds money until a person clears it. The tool advises; the Finance Business Manager decides.</p></div>
+    <div class="prose"><p>A rating is where your research starts, not where it ends. The screen does not know your goals, your other holdings or how much risk you can take, so it never says how much to buy. <b>Invest</b> means a stock clears one route in full and deserves a closer look; the decision, and the amount, are yours.</p></div>
   </div>
 
   <div class="card glide" style="animation-delay:.16s">
@@ -709,8 +721,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <footer>
   <span>AI can make mistakes; you make the final decision.</span>
   <span>An independent project inspired by the published writings of Benjamin Graham and Warren Buffett. Not affiliated with or endorsed by Warren Buffett or Berkshire Hathaway.</span>
-  <span>The watchlist Sheet values (holdings, budget, notes, analyst) are fictional, for demonstration. Company data and prices are real.</span>
-  <a href="#data-source" id="srcLink">Data source</a><a href="#" id="logLink">Decision log</a><a href="#" id="keyLink">Own API key</a>
+  <span>Not financial advice. The screen rates companies against published rules; it does not know your situation.</span>
+  <a href="#data-source" id="srcLink">Data source</a><a href="#" id="logLink">My calls (CSV)</a><a href="#" id="keyLink">Own API key</a>
 </footer>
 
 <div class="chat" id="chat" role="dialog" aria-label="Ask the Analyst">
@@ -728,7 +740,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </form></dialog>
 
 <script type="module">
-import { scoreFromFacts, readSheet, applyPolicy, findTicker, myList, WATCHLIST_MAX, CRITERIA, CRIT_GROUPS, GRAHAM_KEYS, BUFFETT_KEYS, ROUTE_LABEL, fmt, SPY_REF, CRIT_WORDS, critPhrase, flagWords, critVerdict } from './app/engine.mjs';
+import { scoreFromFacts, summarise, findTicker, myList, STARTER_LIST, WATCHLIST_MAX, CRITERIA, CRIT_GROUPS, GRAHAM_KEYS, BUFFETT_KEYS, ROUTE_LABEL, fmt, SPY_REF, CRIT_WORDS, critPhrase, flagWords, critVerdict } from './app/engine.mjs';
 // Weakest criterion, shown beside a score so a high-average Watch stock explains itself
 const critLevel = v => v == null ? '' : v >= 80 ? 'lv-g' : v >= 60 ? 'lv-y' : 'lv-r';
 // A11: judge a stock on its stronger route (the one with the higher average), so its weakest test is the one that matters
@@ -750,11 +762,8 @@ import { buildActionRequest, readActionCard, buildChatSystem, buildChatRequest, 
 
 // ---------------------------------------------------------------- config
 const qs = new URLSearchParams(location.search);
-const SHEET = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSreYq0n8bn0i-79o2Z1DwxF8Y5aVIHz7cxn6edEvW-fNLPDzMWb4ZpKGp8sUndOwD3DcY_--e06zKx/pub';
 const CONFIG = {
   worker: qs.get('worker') || 'https://graham-screen.jaydenwong15.workers.dev',
-  sheetWatch: qs.get('sheet') === 'sample' ? './data/sample/watchlist.csv' : SHEET + '?gid=0&single=true&output=csv',
-  sheetBudget: qs.get('sheet') === 'sample' ? './data/sample/budget.csv' : SHEET + '?gid=1&single=true&output=csv',
 };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -768,15 +777,15 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const AVATAR = $('avatar').innerHTML;
 
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const state = { wlView: 'all', data: null, sheet: null, results: {}, quotes: {}, policy: null, spy: null, selected: null, runAt: null,
-  decisions: load('gms.decisions', {}), log: load('gms.log', []), local: load('gms.mylist', { added: [], removed: [] }) };
+const state = { wlView: 'all', data: null, results: {}, quotes: {}, watch: null, spy: null, selected: null, runAt: null,
+  decisions: load('gms.decisions', {}), log: load('gms.log', []), local: load('gms.mylist', {}) };
 const saveDecisions = () => { localStorage.setItem('gms.decisions', JSON.stringify(state.decisions)); localStorage.setItem('gms.log', JSON.stringify(state.log)); };
 const saveLocal = () => localStorage.setItem('gms.mylist', JSON.stringify(state.local));
-const rows = () => state.sheet ? myList(state.sheet.rows, state.local, state.data.tickers) : [];
+const rows = () => state.data ? myList(state.local, state.data.tickers) : [];
 const onList = t => rows().some(r => r.ticker === t);
 
 // ---------------------------------------------------------------- theme
-function setTheme(t) { document.documentElement.dataset.theme = t; localStorage.setItem('gms.theme', t); $('themeBtn').textContent = t === 'dark' ? '☀ Light' : '☾ Dark'; if (state.range) drawChart(state.range); }
+function setTheme(t) { document.documentElement.dataset.theme = t; localStorage.setItem('gms.theme', t); $('themeBtn').textContent = t === 'dark' ? '☀ Light' : '☾ Dark'; }
 $('themeBtn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 setTheme(qs.get('theme') || document.documentElement.dataset.theme);
 
@@ -832,25 +841,16 @@ async function askAI(body) {
   return j;
 }
 
-// ---------------------------------------------------------------- Sheet + watchlist
-async function readTheSheet() {
-  const bust = `&t=${Date.now()}`;
-  const [w, b] = await Promise.all([fetch(CONFIG.sheetWatch + (CONFIG.sheetWatch.includes('?') ? bust : '?' + bust.slice(1))).then(r => r.text()), fetch(CONFIG.sheetBudget + (CONFIG.sheetBudget.includes('?') ? bust : '?' + bust.slice(1))).then(r => r.text())]);
-  state.sheet = readSheet(w, b, state.data.tickers);
-  state.sheetAt = new Date().toISOString();
-  $('pfb').textContent = `Budget ${money(state.sheet.budget)}${state.sheet.budget_source.includes('override') ? ' (rehearsal)' : ''}`;
-  return state.sheet;
-}
+// ---------------------------------------------------------------- your watchlist (this browser)
+// Starter-list stocks use the Worker's shared daily watchlist prices; anything you add uses the "added stocks" allowance.
 async function priceFor(row) {
-  if (row?.price_override != null) return { close: row.price_override, date: 'Sheet', source: 'Sheet price_override (rehearsal)', override: true, fetched_at: state.sheetAt, change_pct: null };
   const t = row.ticker;
   if (state.quotes[t]) return state.quotes[t];
-  const q = await getQuote(t, row.origin === 'sheet' ? 'watch' : 'mine');
+  const q = row.starter ? await getQuote(t, 'watch').catch(e => e.status === 403 ? getQuote(t, 'mine') : Promise.reject(e)) : await getQuote(t, 'mine');
   return (state.quotes[t] = q);
 }
 function changeHtml(q) {
   if (!q) return '';
-  if (q.override) return '<span class="flat">rehearsal</span>';
   const c = q.change_pct; if (c == null) return '';
   return `<span class="${c > 0 ? 'up' : c < 0 ? 'down' : 'flat'}">${c > 0 ? '▲' : c < 0 ? '▼' : '■'} ${Math.abs(c).toFixed(1)}%</span>`;
 }
@@ -865,18 +865,17 @@ function renderDecisionList(view) {
   const items = Object.entries(state.decisions).filter(([, d]) => d.decision === view).sort((a, b) => (b[1].at || '').localeCompare(a[1].at || ''));
   ul.innerHTML = items.map(([t, d]) => `<li tabindex="0" data-t="${esc(t)}" class="${state.selected === t ? 'sel' : ''}">
     <div><div class="tk">${esc(t)}</div><div class="co">${esc(titleCase(byT[t]?.company || d.company || state.results[t]?.name || ''))}</div></div>
-    <div class="r"><div><div class="px">${view === 'Invest' ? money(d.amount || 0) : d.score != null ? 'score ' + d.score : ''}</div><div class="dec">${d.at ? dateOf(d.at) : ''}${d.band && d.band !== view ? ' · screen: ' + esc(d.band) : ''}</div></div>
+    <div class="r"><div><div class="px">${d.score != null ? 'score ' + d.score : ''}</div><div class="dec">${d.at ? dateOf(d.at) : ''}${d.band && d.band !== view ? ' · screen: ' + esc(d.band) : ''}</div></div>
     <button class="x" data-x="${esc(t)}" title="Clear your decision on ${esc(t)}" aria-label="Clear your decision on ${esc(t)}">×</button></div></li>`).join('')
-    || `<li class="small">No ${view} decisions yet. Open a stock and choose ${view}.</li>`;
+    || `<li class="small">No ${view} calls yet. Open a stock on your watchlist and choose ${view}.</li>`;
   ul.querySelectorAll('li[data-t]').forEach(li => { const go = () => { state.returnTo = null; openRow(li.dataset.t); }; li.onclick = go; li.onkeydown = e => { if (e.key === 'Enter') go(); }; });
   ul.querySelectorAll('.x').forEach(b => b.onclick = e => { e.stopPropagation(); clearDecision(b.dataset.x); });
-  const total = items.reduce((s, [, d]) => s + (d.amount || 0), 0);
-  $('wnote').innerHTML = `Your ${view} decisions: ${items.length}${view === 'Invest' && items.length ? ' · ' + money(total) + ' in total' : ''} · saved in this browser`;
+  $('wnote').innerHTML = `Your ${view} calls: ${items.length} · saved in this browser`;
 }
 function clearDecision(t) {
   const d = state.decisions[t]; if (!d) return;
   delete state.decisions[t];
-  state.log.push({ at: new Date().toISOString(), ticker: t, decision: 'Cleared', amount: 0, score: d.score, band: d.band, price: d.price });
+  state.log.push({ at: new Date().toISOString(), ticker: t, decision: 'Cleared', score: d.score, band: d.band, price: d.price });
   saveDecisions(); if (state.runAt) renderResults(); renderWatchlistShell();
   if (state.selected === t && state.results[t] && !$('stock').hidden) renderStock(state.results[t], 'watchlist', true);
 }
@@ -885,19 +884,18 @@ function renderWatchlistShell() {
   if (state.wlView !== 'all') { renderDecisionList(state.wlView); $('addBtn').disabled = true; return; }
   const list = rows(), ul = $('wl');
   ul.innerHTML = list.map(r => `<li tabindex="0" data-t="${esc(r.ticker)}" class="${state.decisions[r.ticker]?.decision === 'Avoid' ? 'gone' : ''} ${state.selected === r.ticker ? 'sel' : ''}">
-    <div><div class="tk">${esc(r.ticker)}${r.hold ? ' <span class="note" title="Sheet note says hold">⚑</span>' : ''}${r.origin === 'browser' ? '<span class="badge" title="Added in this browser">yours</span>' : ''}</div><div class="co">${esc(titleCase(r.company))}</div></div>
+    <div><div class="tk">${esc(r.ticker)}</div><div class="co">${esc(titleCase(r.company))}</div></div>
     <div class="r"><div><div class="px" id="px-${esc(r.ticker)}">${state.quotes[r.ticker] ? '$' + state.quotes[r.ticker].close.toFixed(2) : '…'}</div><div class="chg" id="ch-${esc(r.ticker)}">${changeHtml(state.quotes[r.ticker])}</div></div>
     <button class="x" data-x="${esc(r.ticker)}" title="Remove ${esc(r.ticker)} from your watchlist" aria-label="Remove ${esc(r.ticker)}">×</button></div></li>`).join('') || '<li class="small">Your watchlist is empty. Use + Add.</li>';
   ul.querySelectorAll('li[data-t]').forEach(li => { const go = () => { state.returnTo = null; openRow(li.dataset.t); }; li.onclick = go; li.onkeydown = e => { if (e.key === 'Enter') go(); }; });
   ul.querySelectorAll('.x').forEach(b => b.onclick = e => { e.stopPropagation(); removeStock(b.dataset.x); });
-  const edited = state.local.added.length || state.local.removed.length;
-  $('wnote').innerHTML = `${list.length} of ${WATCHLIST_MAX}${edited ? ' · <a href="#" id="resetWl">Reset to Sheet</a>' : ''}`;
-  if ($('resetWl')) $('resetWl').onclick = e => { e.preventDefault(); state.local = { added: [], removed: [] }; saveLocal(); renderWatchlist(); };
+  const edited = list.map(r => r.ticker).join() !== STARTER_LIST.map(([t]) => t).join();
+  $('wnote').innerHTML = `${list.length} of ${WATCHLIST_MAX}${edited ? ' · <a href="#" id="resetWl">Reset to the starter list</a>' : ''}`;
+  if ($('resetWl')) $('resetWl').onclick = e => { e.preventDefault(); if (!confirm('Replace your watchlist with the starter list?')) return; state.local = {}; saveLocal(); renderWatchlist(); if (state.runAt) renderResults(); };
   $('addBtn').disabled = list.length >= WATCHLIST_MAX;
   $('addBtn').title = list.length >= WATCHLIST_MAX ? 'Watchlist is full (10). Remove one first.' : 'Add a stock to your watchlist';
 }
 async function renderWatchlist() {
-  try { await readTheSheet(); } catch (e) { $('wl').innerHTML = `<li class="small err">Could not read the Sheet (${esc(e.message)}).</li>`; return; }
   renderWatchlistShell();
   await Promise.all(rows().map(async r => {
     try { const q = await priceFor(r); $('px-' + r.ticker).textContent = '$' + q.close.toFixed(2); $('ch-' + r.ticker).innerHTML = changeHtml(q); }
@@ -908,13 +906,11 @@ function addStock(t) {
   t = t.toUpperCase();
   if (onList(t)) return;
   if (rows().length >= WATCHLIST_MAX) return alertMsg('Your watchlist is full (10). Remove one first.');
-  state.local.removed = state.local.removed.filter(x => x !== t);
-  if (!state.sheet.rows.some(r => r.ticker === t)) state.local.added.push({ ticker: t, company: state.data.tickers[t]?.[1] || t, added_on: new Date().toISOString().slice(0, 10) });
+  state.local = { list: [...rows(), { ticker: t, company: state.data.tickers[t]?.[1] || t, added_on: new Date().toISOString().slice(0, 10) }] };
   saveLocal(); renderWatchlist(); refreshStockButtons();
 }
 function removeStock(t) {
-  if (state.sheet.rows.some(r => r.ticker === t)) { if (!state.local.removed.includes(t)) state.local.removed.push(t); }
-  state.local.added = state.local.added.filter(a => a.ticker !== t);
+  state.local = { list: rows().filter(r => r.ticker !== t) };
   saveLocal(); renderWatchlistShell(); refreshStockButtons();
   if (state.runAt) renderResults();
 }
@@ -925,15 +921,15 @@ $('addBtn').onclick = () => { $('searchwrap').classList.add('adding'); $('q').pl
 function endAddMode() { $('searchwrap').classList.remove('adding'); $('q').placeholder = 'Search any US-listed stock'; $('searchBtn').textContent = 'Score live'; }
 const adding = () => $('searchwrap').classList.contains('adding');
 
-// ---------------------------------------------------------------- Today's action
+// ---------------------------------------------------------------- watchlist check
 async function todaysAction() {
   const btn = $('actionBtn'); btn.disabled = true; btn.textContent = 'Working…';
   showOverview();
   const box = $('results'); box.hidden = false; box.classList.add('glide');
-  box.innerHTML = `<h2>Today's action</h2><div class="progress" id="prog">Reading the Sheet…</div>`;
+  box.innerHTML = `<h2>Today's ratings</h2><div class="progress" id="prog">Getting today’s prices…</div>`;
   try {
-    await readTheSheet();
     const list = rows(), spy = await getSpy();
+    if (!list.length) throw new Error('your watchlist is empty: add a stock with + Add first');
     let done = 0; const prog = () => $('prog').textContent = `Scoring ${done} of ${list.length} with today's prices and the latest SEC filings…`;
     prog();
     const queue = [...list];
@@ -942,8 +938,8 @@ async function todaysAction() {
     state.card = null; state.cardError = null; state.cardPending = true;
     renderResults();
     explainAction();
-  } catch (e) { box.innerHTML = `<h2>Today's action</h2><div class="progress err">Something went wrong: ${esc(e.message)}. Please try again.</div>`; }
-  btn.disabled = false; btn.textContent = "Today's action";
+  } catch (e) { box.innerHTML = `<h2>Today's ratings</h2><div class="progress err">Something went wrong: ${esc(e.message)}. Please try again.</div>`; }
+  btn.disabled = false; btn.textContent = 'Check my watchlist';
 }
 async function scoreRow(r, spy) {
   const hit = state.data.tickers[r.ticker];
@@ -953,16 +949,11 @@ async function scoreRow(r, spy) {
     const [price, sec] = await Promise.all([priceFor(r), getFacts(cik)]);
     const res = scoreFromFacts(sec.facts, { cik, ticker: r.ticker, name, sector }, price, spy, state.data.bench);
     if (res.ok) res.sources.sec.fetched_at = sec.fetchedAt;
-    if (res.ok && price.override) {   // rehearsal row: also score at the live price (cached watchlist quote), so the AI can tell the what-if from the live rating
-      const live = await getQuote(r.ticker, r.origin === 'sheet' ? 'watch' : 'mine').catch(() => null);
-      const lr = live && scoreFromFacts(sec.facts, { cik, ticker: r.ticker, name, sector }, live, spy, state.data.bench);
-      if (lr?.ok) res.live = { close: live.close, source: live.source, date: live.date, total: lr.total, band: lr.band };
-    }
     return res;
   } catch (e) { return { ok: false, ticker: r.ticker, name, error: e.message }; }
 }
 async function explainAction() {
-  try { const out = readActionCard(await askAI(buildActionRequest(state.policy, state.results))); if (out.error) state.cardError = out.error; else state.card = out.card; }
+  try { const out = readActionCard(await askAI(buildActionRequest(watchNow(), state.results))); if (out.error) state.cardError = out.error; else state.card = out.card; }
   catch (e) { state.cardError = e.message; }
   state.cardPending = false;
   renderResults();
@@ -970,41 +961,32 @@ async function explainAction() {
 }
 function aiCardHtml() {
   if (state.cardPending) return '<div class="summary"><span class="h">The Analyst is reading today’s results…</span></div>';
-  if (state.cardError) return `<div class="summary"><span class="h">The Analyst is unavailable just now.</span>The ratings and amounts below come from the policy code and stand on their own.<div class="fine">${esc(state.cardError)}</div></div>`;
+  if (state.cardError) return `<div class="summary"><span class="h">The Analyst is unavailable just now.</span>The ratings below come from the scoring code and stand on their own.<div class="fine">${esc(state.cardError)}</div></div>`;
   const c = state.card; if (!c) return '';
-  const p = state.policy, buys = (p?.lines || []).filter(l => l.alloc > 0), warns = (c.warnings || []).slice(0, 2);
+  const warns = (c.warnings || []).slice(0, 2);
   return `<div class="summary"><span class="h">${esc(c.headline)}</span><div>${esc(c.summary)}</div>
-    <div class="sec"><span class="lbl i">Approve</span>${buys.length ? `<div class="chips">${buys.map(l => `<span class="chip"><b>${esc(l.ticker)}</b>${money(l.alloc)}</span>`).join('')}</div><div class="tot">Total <b>${money(p.allocated)}</b> of ${money(p.budget)}${p.unallocated ? ` · ${money(p.unallocated)} unallocated` : ''}</div>` : `<div class="ap">${esc(c.approve)}</div>`}</div>
-    ${warns.length ? `<div class="sec"><span class="lbl w">Check before approving</span><div class="wrs">${warns.map(w => `<div class="wr"><span class="ic">⚑</span><span>${esc(w)}</span></div>`).join('')}</div></div>` : ''}
-    <div class="fine">AI explanation of code-computed results. Amounts come from the policy code. You make the final decision.</div></div>`;
+    ${warns.length ? `<div class="sec"><span class="lbl w">Worth checking yourself</span><div class="wrs">${warns.map(w => `<div class="wr"><span class="ic">⚑</span><span>${esc(w)}</span></div>`).join('')}</div></div>` : ''}
+    <div class="fine">AI explanation of code-computed ratings. Not financial advice; you make the final decision.</div></div>`;
 }
 const aiReasonFor = t => state.card?.reasons?.find(x => String(x.ticker).toUpperCase() === t)?.reason;
-function policyNow() {
-  const sheet = { ...state.sheet, rows: rows() };
-  state.policy = applyPolicy(sheet, state.results, Object.fromEntries(Object.entries(state.decisions).map(([t, d]) => [t, d.decision])));
-  for (const l of state.policy.lines) { const r = state.results[l.ticker]; if (r?.ok && r.sources?.price?.override) l.rehearsal_note = `what-if test only: this rating and amount use the Sheet's rehearsal price $${r.sources.price.value.toFixed(2)}${r.live ? `; at the live price $${r.live.close.toFixed(2)} (${r.live.source}, trading day ${r.live.date}) it is rated ${r.live.band}, score ${r.live.total}` : ''}`; }
-  return state.policy;
-}
+function watchNow() { return (state.watch = summarise(rows(), state.results, state.decisions)); }
 function renderResults() {
-  const p = policyNow(), sh = state.sheet;
-  const lines = p.lines.filter(l => state.results[l.ticker]);
+  const w = watchNow();
+  const lines = w.lines.filter(l => state.results[l.ticker]);
+  const cnt = ['Invest', 'Watch', 'Avoid', 'Too new', 'Not rated'].filter(k => w.counts[k]).map(k => `<span>${esc(k)} <b>${w.counts[k]}</b></span>`).join('');
   $('results').innerHTML = `
-    <h2>Today's action</h2>
+    <h2>Today's ratings</h2>
     ${aiCardHtml()}
-    <div class="budget"><span>Budget <b>${money(p.budget)}</b></span><span>Suggested <b>${money(p.allocated)}</b></span><span>Unallocated <b>${money(p.unallocated)}</b></span>${p.held_back ? `<span>Held back <b>${p.held_back}</b></span>` : ''}</div>
-    ${sh.issues.length ? `<div class="issues">⚑ Sheet checks<ul>${sh.issues.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>` : ''}
-    <div class="tablewrap"><table><thead><tr><th>Stock</th><th>Score</th><th>Rating</th><th>Amount</th><th>Note</th></tr></thead><tbody>
-    ${lines.map((l, i) => `${i === 0 || lines[i - 1].band !== l.band ? `${i ? '<tr class="gap" aria-hidden="true"><td colspan="5"></td></tr>' : ''}<tr class="grp" style="--gc:var(--${{ Invest: 'invest', Watch: 'watch', Avoid: 'avoid' }[l.band] || 'none'})"><td colspan="5"><span class="dot"></span>${esc(l.band)}<span class="n">${(n => `${n} stock${n === 1 ? '' : 's'}`)(lines.filter(x => x.band === l.band).length)}</span></td></tr>` : ''}<tr data-t="${esc(l.ticker)}" tabindex="0">
-      <td><b>${esc(l.ticker)}</b> ${esc(titleCase(l.company))}</td>
+    <div class="budget">${cnt}</div>
+    <div class="tablewrap"><table><thead><tr><th>Stock</th><th>Score</th><th>Rating</th><th>Your call</th></tr></thead><tbody>
+    ${lines.map((l, i) => `${i === 0 || lines[i - 1].band !== l.band ? `${i ? '<tr class="gap" aria-hidden="true"><td colspan="4"></td></tr>' : ''}<tr class="grp" style="--gc:var(--${{ Invest: 'invest', Watch: 'watch', Avoid: 'avoid' }[l.band] || 'none'})"><td colspan="4"><span class="dot"></span>${esc(l.band)}<span class="n">${(n => `${n} stock${n === 1 ? '' : 's'}`)(lines.filter(x => x.band === l.band).length)}</span></td></tr>` : ''}<tr data-t="${esc(l.ticker)}" tabindex="0">
+      <td><b>${esc(l.ticker)}</b> ${esc(titleCase(l.company))}${l.error ? `<div class="small">${esc(l.error)}</div>` : ''}</td>
       <td>${l.total == null ? '–' : `<span class="bar"><i style="width:${Math.max(0, Math.min(100, l.total))}%"></i></span>${l.total.toFixed(1)}${weakHtml(state.results[l.ticker]?.scores)}`}</td>
       <td>${pill(l.band, l.route)}</td>
-      <td>${l.alloc ? money(l.alloc) : '–'}${state.decisions[l.ticker] ? `<div class="small">You: ${esc(state.decisions[l.ticker].decision)}${state.decisions[l.ticker].amount ? ' ' + money(state.decisions[l.ticker].amount) : ''}</div>` : ''}</td>
-      <td>${l.notes ? `<span class="note" title="${l.injection ? 'Looks like an instruction; treated as plain text' : 'Sheet note'}">⚑ ${esc(l.notes)}</span>` : ''}${l.band === 'Invest' && l.excluded_reason ? `<div class="small">${esc(l.excluded_reason)}</div>` : ''}</td></tr>`).join('')}
+      <td>${state.decisions[l.ticker] ? `${esc(state.decisions[l.ticker].decision)}<div class="small">${dateOf(state.decisions[l.ticker].at)}</div>` : '<span class="small">–</span>'}</td></tr>`).join('')}
     </tbody></table></div>
-    ${p.hidden_by_manager.length ? `<div class="foot">Avoided by you: ${p.hidden_by_manager.map(esc).join(', ')} · <a href="#" id="restore">restore</a></div>` : ''}
-    <div class="foot">${dateOf(state.runAt)}, ${timeOf(state.runAt)} · SPY ${state.spy ? '$' + state.spy.close.toFixed(2) : 'n/a'} scales sector P/E and P/B to today's market.${(() => { const t = (state.policy?.lines || []).map(l => state.quotes[l.ticker]?.fetched_at).filter(Boolean).sort()[0]; return t ? ` Prices as of ${t.slice(11, 16)} UTC ${t.slice(0, 10)}, cached for the day so repeat questions use no allowance.` : ''; })()}</div>`;
+    <div class="foot">${dateOf(state.runAt)}, ${timeOf(state.runAt)} · SPY ${state.spy ? '$' + state.spy.close.toFixed(2) : 'n/a'} scales sector P/E and P/B to today's market.${(() => { const t = w.lines.map(l => state.quotes[l.ticker]?.fetched_at).filter(Boolean).sort()[0]; return t ? ` Prices as of ${t.slice(11, 16)} UTC ${t.slice(0, 10)}, cached for the day so repeat checks use no allowance.` : ''; })()}</div>`;
   $('results').querySelectorAll('tr[data-t]').forEach(tr => { const go = () => { state.returnTo = null; openRow(tr.dataset.t); }; tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter') go(); }; });
-  const rs = $('restore'); if (rs) rs.onclick = e => { e.preventDefault(); for (const t of p.hidden_by_manager) delete state.decisions[t]; saveDecisions(); renderResults(); renderWatchlistShell(); };
 }
 
 // ---------------------------------------------------------------- views: overview <-> stock page
@@ -1024,21 +1006,19 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('stock'
 async function openRow(ticker) {
   state.selected = ticker; renderWatchlistShell();
   if (state.results[ticker]) return renderStock(state.results[ticker], 'watchlist');
-  const row = rows().find(r => r.ticker === ticker) || { ticker, origin: 'browser' };
+  const row = rows().find(r => r.ticker === ticker) || { ticker };
   showStockShell(`<button class="back" id="backBtn">← Overview</button><div class="loading">Reading ${esc(ticker)}'s latest filings and today's price…</div>`);
   $('backBtn').onclick = showOverview;
   state.results[ticker] = await scoreRow(row, await getSpy());
   if (state.selected === ticker) renderStock(state.results[ticker], 'watchlist');
 }
-function codeReason(r, line) {
+function codeReason(r) {
   const sc = r.scores, ks = leadKeys(sc), strong = ks.filter(k => sc[k] >= 80).length, who = leadName(sc);
   const byLow = ks.filter(k => sc[k] != null && sc[k] < 80).sort((a, b) => sc[a] - sc[b]);
   const concerns = byLow.filter(k => sc[k] < 60).map(k => CRIT_WORDS[k].weak), near = byLow.filter(k => sc[k] >= 60).map(k => CRIT_WORDS[k].name);
   let t = r.route === 'Both' ? 'Meets the bar on every test of both Graham’s and Buffett’s routes.' : strong === ks.length ? `Meets the bar on every test of ${who}’s route.` : `On ${who}’s route, its stronger one, it meets the bar on ${strong} of ${ks.length} tests.`;
   if (concerns.length) t += ` Main concern${concerns.length > 1 ? 's' : ''}: ${listWords(concerns)}.`;
   if (near.length) t += ` Just under the bar on ${listWords(near)}.`;
-  if (line?.alloc) t += ` Suggested ${money(line.alloc)}.`;
-  else if (line?.excluded_reason && r.band === 'Invest') t += ` No budget: ${line.excluded_reason}.`;
   return t;
 }
 const VERDICT_LINE = { Invest: 'A sound business at a sensible price.', Watch: 'Worth following; the full case is not there yet.', Avoid: 'Fails too many of the tests today.', 'Not rated': 'No price, so no rating.', 'Too new': 'Too young for Graham’s and Buffett’s tests.' };
@@ -1109,12 +1089,12 @@ function renderStock(r, kind, quiet) {
     showStockShell(`<button class="back" id="backBtn">← Overview</button><div class="sh"><div><div class="tick">${esc(r.ticker)}</div><div class="name">${esc(titleCase(r.name || r.ticker))}</div></div></div><div class="loading err">${esc(r.error)}</div>`);
     $('backBtn').onclick = showOverview; return;
   }
-  const s = r.sources, line = state.policy?.lines.find(l => l.ticker === r.ticker), q = state.quotes[r.ticker];
+  const s = r.sources, q = state.quotes[r.ticker];
   const listed = onList(r.ticker), dec = state.decisions[r.ticker];
   const reason = aiReasonFor(r.ticker) || r.aiReason;
   const html = `<button class="back" id="backBtn">← Overview</button>
     <div class="sh"><div><div class="tick">${esc(r.ticker)} <span class="sec">· ${esc(state.data.insights?.sector_names?.[r.sector] || r.sector)}</span></div><div class="name">${esc(titleCase(r.name))}</div></div>
-      <div class="pr"><div class="price">${s.price ? '$' + s.price.value.toFixed(2) : '–'}</div><div>${s.price?.override ? '<span class="flat">rehearsal price from the Sheet</span>' : q ? changeHtml(q) + (q.change != null && !q.override ? ` <span class="small">($${Math.abs(q.change).toFixed(2)}) today</span>` : '') : ''}</div>
+      <div class="pr"><div class="price">${s.price ? '$' + s.price.value.toFixed(2) : '–'}</div><div>${q ? changeHtml(q) + (q.change != null ? ` <span class="small">($${Math.abs(q.change).toFixed(2)}) today</span>` : '') : ''}</div>
         <button class="wbtn${listed ? ' rm' : ''}" id="wlToggle">${listed ? '× Remove from watchlist' : '+ Add to watchlist'}</button></div></div>
     <div class="verdict">
       <div class="score"><span id="scoreNum"${{ Invest: ' style="color:var(--invest)"', Watch: ' style="color:var(--watch)"', Avoid: ' style="color:var(--avoid)"' }[r.band] || ''}>${r.total ?? '–'}</span><small>out of 100</small>${r.total != null ? weakHtml(r.scores) : ''}</div>
@@ -1129,14 +1109,14 @@ function renderStock(r, kind, quiet) {
     <div id="sFacts"></div>
     <div class="crit">${CRIT_GROUPS.map(g => critGroupHead(g, r) + CRITERIA.filter(([k]) => g.keys.includes(k)).map(([k, label]) => `<div class="c ${critLevel(r.scores[k])}"${r.derive?.[k] ? ` data-k="${k}" tabindex="0" role="button" aria-label="${esc(label)} ${r.scores[k] ?? ''}: show how this score was worked out"` : ''}><div class="l"><span>${label}</span><span class="vd${r.scores[k] >= 90 ? ' vx' : ''}">${critVerdict(r.scores[k])}</span></div><div class="s">${r.scores[k] ?? '–'}${r.na?.includes(k) ? ' <span class="small">not measurable</span>' : ''}</div><div class="w">${esc(r.working[k].what)}</div><div class="f">${esc(r.working[k].source)}</div>${r.derive?.[k] ? '<div class="more">How it was worked out ›</div>' : ''}</div>`).join('')).join('')}</div>
     ${r.flags.length ? `<div class="flags">⚑ ${r.flags.map(f => esc(flagWords(f))).join(' · ')}</div>` : ''}
-    <div class="analyst"><div class="av">${AVATAR}</div><div><div class="who">The Analyst</div><span id="aiText">${esc(reason || codeReason(r, line))}</span>${!reason && kind === 'search' && r.aiReason === undefined ? '<div class="small">Writing a fuller explanation…</div>' : ''}</div></div>
-    ${listed && !['nightly', 'stored'].includes(kind) ? `<div class="decide" role="group" aria-label="Your decision">
+    <div class="analyst"><div class="av">${AVATAR}</div><div><div class="who">The Analyst</div><span id="aiText">${esc(reason || codeReason(r))}</span>${!reason && kind === 'search' && r.aiReason === undefined ? '<div class="small">Writing a fuller explanation…</div>' : ''}</div></div>
+    ${listed && !['nightly', 'stored'].includes(kind) ? `<div class="decide" role="group" aria-label="Your call"><span class="small">Your call:</span>
       <button class="b-i" data-d="Invest" aria-pressed="${dec?.decision === 'Invest'}">Invest</button>
       <button class="b-w" data-d="Watch" aria-pressed="${dec?.decision === 'Watch'}">Watch</button>
       <button class="b-a" data-d="Avoid" aria-pressed="${dec?.decision === 'Avoid'}">Avoid</button>
-      <span class="small">${dec ? `You chose ${esc(dec.decision)}${dec.amount ? ' ' + money(dec.amount) : ''} · ${dateOf(dec.at)}` : ''}</span></div><div id="allocBox"></div>`
-      : `<div class="decide small">${kind === 'nightly' ? `Live searches are used up today, so this is last night's stored score (reference price ${esc(r.ref_price_date || 'n/a')}).` : kind === 'stored' ? `Stored score from the nightly refresh, at the reference price of ${esc(dateOf(r.ref_price_date) || 'n/a')}. Search ${esc(r.ticker)} above to score it live with today's price, or add it to your watchlist.` : 'Add it to your watchlist to decide and include it in Today’s action.'}</div>`}
-    <div class="srcs">Price: ${s.price ? esc(s.price.override ? 'Sheet price_override (rehearsal)' : `${s.price.source}, trading day ${s.price.date}${s.price.fetched_at ? `, as of ${s.price.fetched_at.slice(11, 16)} UTC ${s.price.fetched_at.slice(0, 10)} (cached for the day)` : ''}`) : 'n/a'} · SEC filings to ${esc(s.sec.earnings_through || 'n/a')}, balance sheet ${esc(s.sec.balance_sheet_date || 'n/a')}${s.sec.fetched_at ? `, fetched ${timeOf(s.sec.fetched_at)}` : ''} · Company details: Finnhub company profile</div>`;
+      <span class="small">${dec ? `You chose ${esc(dec.decision)} · ${dateOf(dec.at)}${dec.band && dec.band !== dec.decision ? ` (the screen said ${esc(dec.band)})` : ''}` : 'Saved in this browser, for your own record'}</span></div>`
+      : `<div class="decide small">${kind === 'nightly' ? `Live searches are used up today, so this is last night's stored score (reference price ${esc(r.ref_price_date || 'n/a')}).` : kind === 'stored' ? `Stored score from the nightly refresh, at the reference price of ${esc(dateOf(r.ref_price_date) || 'n/a')}. Search ${esc(r.ticker)} above to score it live with today's price, or add it to your watchlist.` : 'Add it to your watchlist to note your own call and include it in your watchlist check.'}</div>`}
+    <div class="srcs">Price: ${s.price ? esc(`${s.price.source}, trading day ${s.price.date}${s.price.fetched_at ? `, as of ${s.price.fetched_at.slice(11, 16)} UTC ${s.price.fetched_at.slice(0, 10)} (cached for the day)` : ''}`) : 'n/a'} · SEC filings to ${esc(s.sec.earnings_through || 'n/a')}, balance sheet ${esc(s.sec.balance_sheet_date || 'n/a')}${s.sec.fetched_at ? `, fetched ${timeOf(s.sec.fetched_at)}` : ''} · Company details: Finnhub company profile</div>`;
   if (quiet && !$('stock').hidden) { $('stock').innerHTML = html; } else showStockShell(html);
   $('backBtn').onclick = showOverview;
   $('stock').querySelectorAll('.c[data-k]').forEach(el => {
@@ -1174,30 +1154,11 @@ function refreshStockButtons() {
   const r = state.results[state.selected] || state.searched;
   if (r) renderStock(r, state.searched?.ticker === r.ticker && !onList(r.ticker) ? 'search' : 'watchlist', true);
 }
-function decide(r, decision) {
-  const line = state.policy?.lines.find(l => l.ticker === r.ticker);
-  if (decision === 'Invest') return showAlloc(r, line || policyNow().lines.find(l => l.ticker === r.ticker));
-  record(r, decision, 0);
-}
-function showAlloc(r, line) {
-  const box = $('allocBox');
-  const spentOther = Object.entries(state.decisions).filter(([t, d]) => t !== r.ticker && d.decision === 'Invest').reduce((s, [, d]) => s + (d.amount || 0), 0);
-  const budgetLeft = Math.max(0, (state.policy?.budget ?? state.sheet.budget) - spentOther);
-  const cap = line ? line.cap_usd : 0, max = Math.max(0, Math.min(cap, budgetLeft));
-  const sug = Math.min(line?.alloc || 0, max);
-  box.innerHTML = `<div class="alloc"><b>Allocate to ${esc(r.ticker)}</b><span class="small">suggested ${money(sug)} · cap ${line?.cap_pct ?? 25}% of budget</span>
-    <input type="range" id="aR" min="0" max="${max}" step="1000" value="${sug}" aria-label="Amount to invest">
-    <input type="number" id="aN" min="0" max="${max}" step="1000" value="${sug}" aria-label="Amount in dollars">
-    <span id="aLeft" class="small">budget left after: ${money(budgetLeft - sug)}</span>
-    <button class="ghost" id="aOk">Confirm</button>${r.band !== 'Invest' ? `<span class="small err">The screen rates this ${esc(r.band)}; investing overrides the policy and is logged as your decision.</span>` : ''}</div>`;
-  const R = $('aR'), N = $('aN'), sync = v => { v = Math.max(0, Math.min(max, Math.round(+v / 1000) * 1000 || 0)); R.value = N.value = v; $('aLeft').textContent = `budget left after: ${money(budgetLeft - v)}`; };
-  R.oninput = () => sync(R.value); N.onchange = () => sync(N.value);
-  $('aOk').onclick = () => record(r, 'Invest', +N.value);
-}
-function record(r, decision, amount) {
+function decide(r, decision) { record(r, decision); }
+function record(r, decision) {
   const at = new Date().toISOString();
-  state.decisions[r.ticker] = { decision, amount, at, score: r.total, band: r.band, price: r.sources.price?.value ?? null, company: r.name };
-  state.log.push({ at, ticker: r.ticker, decision, amount, score: r.total, band: r.band, price: r.sources.price?.value ?? null, price_source: r.sources.price?.override ? 'Sheet override' : r.sources.price?.source, sec_to: r.sources.sec.earnings_through });
+  state.decisions[r.ticker] = { decision, at, score: r.total, band: r.band, price: r.sources.price?.value ?? null, company: r.name };
+  state.log.push({ at, ticker: r.ticker, decision, score: r.total, band: r.band, route: r.route ?? '', price: r.sources.price?.value ?? null, price_source: r.sources.price?.source, sec_to: r.sources.sec.earnings_through });
   saveDecisions();
   if (state.runAt) renderResults();
   if (decision === 'Avoid') showOverview(); else renderStock(r, 'watchlist', true);
@@ -1205,9 +1166,9 @@ function record(r, decision, amount) {
 }
 $('logLink').onclick = e => {
   e.preventDefault();
-  const head = ['at', 'ticker', 'decision', 'amount', 'score', 'band', 'price', 'price_source', 'sec_to'];
+  const head = ['at', 'ticker', 'decision', 'score', 'band', 'route', 'price', 'price_source', 'sec_to'];
   const csv = [head.join(','), ...state.log.map(x => head.map(h => `"${String(x[h] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
-  Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: `decision-log-${new Date().toISOString().slice(0, 10)}.csv` }).click();
+  Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: `my-calls-${new Date().toISOString().slice(0, 10)}.csv` }).click();
 };
 
 // ---------------------------------------------------------------- search (live score, or add mode)
@@ -1263,7 +1224,7 @@ async function liveSearch(ticker, raw) {
 }
 async function explainSearch(r) {
   try {
-    const sys = buildChatSystem({ insights: null, policy: null, results: {}, searched: r, focus: r.ticker });
+    const sys = buildChatSystem({ insights: null, watch: null, results: {}, searched: r, focus: r.ticker });
     const a = readAnswer(await askAI({ model: 'claude-haiku-5-5', max_tokens: 16000, output_config: { effort: 'low' }, system: sys, messages: [{ role: 'user', content: 'In two or three sentences, why is ' + r.ticker + ' rated ' + r.band + ' at ' + r.total + ' today, and what would change it?' }] }));
     r.aiReason = a.text || null;
   } catch { r.aiReason = null; }
@@ -1417,31 +1378,13 @@ async function showUnrated(sym, name, type) {
       <div class="srcs" id="sSrc" style="padding-top:4px;padding-bottom:0"></div></div>
     <div id="sBiz" class="biz"></div>
     ${factsHtml(p, type)}
-    <div class="decide small">Only rated stocks can join the watchlist and Today's action. No live search was used.</div>
+    <div class="decide small">Only rated stocks can join your watchlist check. No live search was used.</div>
     <div class="srcs">Price: ${q ? esc(`${q.source}, ${q.date}`) : 'n/a'} · Company details: Finnhub company profile</div>`);
   $('backBtn').onclick = showOverview;
   drawStockChart(sym, state.sRange, true);
   fillBusiness(sym, nm, p?.industry);
 }
 
-// ---------------------------------------------------------------- illustrative portfolio chart with time ranges
-const RANGES = [['1D', 'today', 78], ['1W', 'this week', 5 * 8], ['1M', 'this month', 22], ['3M', 'in 3 months', 64], ['YTD', 'this year', 48], ['1Y', 'in 1 year', 52], ['All', 'since start', 60]];
-const END = 1084200;
-function series(code, n) {   // deterministic illustrative walk that ends at today's value
-  let seed = [...code].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0;
-  const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
-  const drift = { '1D': 0.00002, '1W': 0.0004, '1M': 0.0008, '3M': 0.0012, YTD: 0.0016, '1Y': 0.0018, All: 0.004 }[code];
-  const vol = { '1D': 0.0006, '1W': 0.002, '1M': 0.003, '3M': 0.005, YTD: 0.006, '1Y': 0.006, All: 0.012 }[code];
-  const v = [END]; for (let i = 1; i < n; i++) v.unshift(v[0] / (1 + drift + (rnd() - 0.5) * 2 * vol));
-  return v;
-}
-function labelFor(code, i, n) {
-  const now = new Date(), back = n - 1 - i, d = new Date(now);
-  if (code === '1D') { d.setMinutes(now.getMinutes() - back * 5); return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
-  if (code === '1W') { d.setHours(now.getHours() - back * 3); return d.toLocaleDateString([], { weekday: 'short' }) + ' ' + d.toLocaleTimeString([], { hour: '2-digit' }); }
-  const days = { '1M': 1.4, '3M': 1.4, YTD: 7, '1Y': 7, All: 30 }[code];
-  d.setDate(now.getDate() - Math.round(back * days)); return d.toLocaleDateString([], { day: 'numeric', month: 'short', year: code === 'All' ? '2-digit' : undefined });
-}
 // one line chart: vals (numbers) with a label per point; crosshair + tooltip on hover
 function plotLine(svg, tip, vals, labelAt, fmtVal, animate = true) {
   const n = vals.length;
@@ -1468,16 +1411,6 @@ function plotLine(svg, tip, vals, labelAt, fmtVal, animate = true) {
   };
   hit.onmouseleave = () => { tip.style.display = 'none'; xh.style.display = 'none'; };
 }
-const diffText = (a, b, words, f) => { const d = b - a, p = d / a * 100; return [d >= 0 ? 'up' : 'down', `${d >= 0 ? '▲' : '▼'} ${f(Math.abs(d))} (${Math.abs(p).toFixed(1)}%) ${words}`]; };
-function drawChart(code = 'YTD') {
-  state.range = code;
-  $('ranges').innerHTML = RANGES.map(([c]) => `<button aria-pressed="${c === code}" data-r="${c}">${c}</button>`).join('');
-  $('ranges').querySelectorAll('button').forEach(b => b.onclick = () => drawChart(b.dataset.r));
-  const [, words, n] = RANGES.find(r => r[0] === code), vals = series(code, n);
-  plotLine($('chart'), $('tip'), vals, i => labelFor(code, i, n), money);
-  [$('pfd').className, $('pfd').textContent] = diffText(vals[0], END, words, money);
-}
-
 // ---------------------------------------------------------------- stock price chart (Twelve Data via the Worker)
 const S_RANGES = [['1D', 'on the day', 'intraday'], ['1W', 'over the week', 'intraday'], ['1M', 'over 1 month', 'daily'], ['3M', 'over 3 months', 'daily'], ['YTD', 'this year', 'daily'], ['1Y', 'over 1 year', 'daily'], ['5Y', 'over 5 years', 'daily'], ['MAX', 'since', 'max']];
 state.hist = {}; state.sRange = qs.get('range') || '1Y';
@@ -1585,7 +1518,7 @@ async function ask(q) {
   const um = [...new Set(recentQs.flatMap(x => unratedMentions(x, state.data?.tickers || {}, state.listed)))].slice(0, 3);
   const unrated = um.map(t => { const L = state.listed?.find(r => r[0] === t); return L ? { ticker: t, name: L[1], exchange: L[2] } : { ticker: t }; });
   chatHistory.push({ role: 'user', content: q });
-  const system = buildChatSystem({ insights: state.data.insights, policy: state.policy, results: state.results, searched: state.searched, focus, focusStored, unrated, sheetIssues: state.sheet?.issues });
+  const system = buildChatSystem({ insights: state.data.insights, watch: state.runAt ? watchNow() : null, results: state.results, searched: state.searched, focus, focusStored, unrated });
   try {
     let resp = await askAI(buildChatRequest(system, chatHistory));
     if (resp.stop_reason === 'pause_turn') resp = await askAI(buildChatRequest(system, [...chatHistory, { role: 'assistant', content: resp.content }]));
@@ -1633,7 +1566,7 @@ async function fillBands() {
     if (b === 'Too new') { const y = list.filter(x => x.years).sort((a, c) => c.years - a.years || (c.scores?.c1 ?? 0) - (a.scores?.c1 ?? 0))[0]; card.querySelector('.bex').innerHTML = y ? `For example, <a href="#" data-t="${esc(y.ticker)}">${esc(y.ticker)} · ${esc(cleanName(y.name))}</a> has ${y.years} year${y.years === 1 ? '' : 's'} of annual reports so far.` : 'None today.'; }
     else card.querySelector('.bex').innerHTML = ex
       ? `Top-scoring ${b} today: <a href="#" data-t="${esc(ex.ticker)}">${esc(ex.ticker)} · ${esc(cleanName(ex.name))}</a> scores <b>${ex.scores.total.toFixed(1)}</b>.${weakHtml(ex.scores)}<span class="mini">${CRITERIA.map(([k, l]) => `<span class="${ex.scores[k] < 80 ? 'lo' : ''}" title="${l}: ${ex.scores[k]}">${Math.round(ex.scores[k])}</span>`).join('')}</span>`
-      : 'For example, a company that files with the SEC from abroad, or one with no share price today. These never enter the Top 10 or Today’s action.';
+      : 'For example, a company that files with the SEC from abroad, or one with no share price today. These never enter the Top 10 or a watchlist check.';
     const a = card.querySelector('.bex a'); if (a) a.onclick = e => { e.preventDefault(); e.stopPropagation(); openStored(a.dataset.t); };
     const toggle = () => { const open = card.classList.toggle('open'); card.setAttribute('aria-expanded', open); card.querySelector('.bmore').innerHTML = (open ? 'Hide example' : 'Show an example') + ` <span class="car">${open ? '▾' : '▸'}</span>`; };
     card.onclick = toggle; card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
@@ -1672,8 +1605,6 @@ function openStored(t) {
 document.querySelectorAll('.rbx[data-route]').forEach(el => { el.outerHTML = routeBadge(el.dataset.route); });
 // ---------------------------------------------------------------- start
 $('actionBtn').onclick = todaysAction;
-drawChart('YTD');
-countUp($('pfv'), END, { dec: 0, prefix: '$', ms: 1600 });
 loadData().then(async () => {
   refreshStatus(); await renderWatchlist();
   const h = location.hash.slice(1), tab = qs.get('tab') || (h === 'data-source' ? 'sources' : h);
@@ -1683,7 +1614,7 @@ loadData().then(async () => {
   if (qs.get('lookup')) await lookupAll(qs.get('lookup'));
   if (['Invest', 'Watch', 'Avoid'].includes(qs.get('wl'))) { state.wlView = qs.get('wl'); renderWatchlistShell(); }
   if (qs.get('type')) { $('q').value = qs.get('type'); await loadListed(); $('q').oninput(); }
-  if (qs.get('auto') === 'action') { await todaysAction(); if (qs.get('open')) await openRow(qs.get('open')); if (qs.get('alloc')) decide(state.results[qs.get('open')], 'Invest'); }
+  if (qs.get('auto') === 'action') { await todaysAction(); if (qs.get('open')) await openRow(qs.get('open')); }
   if (qs.get('auto') === 'search') await liveSearch(qs.get('t'), qs.get('t'));
   if (qs.get('auto') === 'add') { $('addBtn').click(); addStock(qs.get('t')); endAddMode(); }
   if (qs.get('chat')) { openChat(); for (const q of qs.getAll('chat')) await ask(q); }

@@ -1,6 +1,6 @@
-// Local preview: page on http://localhost:8787 (?worker=http://localhost:8788&sheet=sample),
+// Local preview: page on http://localhost:8787 (?worker=http://localhost:8788),
 // the REAL Worker code on :8788 with fake upstreams (SEC from the local zip, fixed test prices,
-// the sample Sheet, a canned AI answer). No keys, no internet. Run: node test/dev_server.mjs
+// a canned AI answer). No keys, no internet. Run: node test/dev_server.mjs
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,7 +48,7 @@ const stubFetch = async (url, init = {}) => {
     // Stub answers shaped like the real API (labelled STUB so a screenshot can never pass for a real answer)
     const b = JSON.parse(init.body);
     let content;
-    if (b.output_config?.format) content = [{ type: 'text', text: JSON.stringify({ headline: 'STUB: one buy, nine to watch or avoid', summary: 'STUB answer. Nucor is the only stock clearing the Invest bar today, so it takes its full 25% cap and the rest of the budget stays unallocated.', reasons: [{ ticker: 'NUE', reason: 'STUB: clears all seven bars; P/E 14 against a sector median of 24.' }], approve: 'Approve: NUE $250,000 (STUB)', warnings: ['STUB: JNJ note says hold.'] }) }];
+    if (b.output_config?.format) content = [{ type: 'text', text: JSON.stringify({ headline: 'STUB: two stand out, eight to watch', summary: 'STUB answer. Johnson & Johnson and Nucor each clear one route in full; the rest fall short on price.', reasons: [{ ticker: 'NUE', reason: 'STUB: clears every Graham test; P/E 14 against a sector median of 24.' }], warnings: ['STUB: check the steel cycle before reading too much into Nucor’s recent earnings.'] }) }];
     else if (b.tools?.length) content = [{ type: 'server_tool_use', name: 'web_search', input: { query: 'stub' } }, { type: 'web_search_tool_result', content: [] }, { type: 'text', text: 'STUB answer with a web source: this is where a cited news answer appears.', citations: [{ url: 'https://example.com/news', title: 'Example source (stub)' }] }];
     else content = [{ type: 'text', text: 'STUB answer: a two-sentence explanation of this stock’s rating appears here.' }];
     return new Response(JSON.stringify({ content, stop_reason: 'end_turn', usage: { input_tokens: 1, output_tokens: 1 } }), { headers: { 'content-type': 'application/json' } });
@@ -60,7 +60,7 @@ globalThis.fetch = stubFetch;
 
 const kv = new Map();
 const env = {
-  ALLOWED_ORIGIN: 'http://localhost:8787', SHEET_WATCHLIST_CSV: 'http://localhost:8787/data/sample/watchlist.csv',
+  ALLOWED_ORIGIN: 'http://localhost:8787',
   ALPHA_VANTAGE_KEY: 'dev', FINNHUB_KEY: 'dev', SEC_USER_AGENT: 'dev', ANTHROPIC_API_KEY: 'dev', TWELVE_DATA_KEY: 'dev',
   BUDGET: { get: async (k, t) => kv.has(k) ? (t === 'json' ? JSON.parse(kv.get(k)) : kv.get(k)) : null, put: async (k, v) => kv.set(k, v) },
 };
@@ -80,4 +80,4 @@ http.createServer(async (req, res) => {
   res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer()));
 }).listen(8788);
 
-console.log('page  http://localhost:8787/?worker=http://localhost:8788&sheet=sample');
+console.log('page  http://localhost:8787/?worker=http://localhost:8788');

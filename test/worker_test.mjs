@@ -1,16 +1,15 @@
-// Offline tests for the Worker relay: fake KV, fake upstreams (SEC, Alpha Vantage, Sheet, Anthropic). No keys.
+// Offline tests for the Worker relay: fake KV, fake upstreams (SEC, Alpha Vantage, Anthropic). No keys.
 import worker from '../worker/src/index.mjs';
 const ORIGIN = 'https://example.github.io';
 const kv = new Map();
 const env = {
-  ALLOWED_ORIGIN: ORIGIN, SHEET_WATCHLIST_CSV: 'https://sheet.test/watch.csv',
+  ALLOWED_ORIGIN: ORIGIN,
   ALPHA_VANTAGE_KEY: 'test-av', SEC_USER_AGENT: 'test agent', ANTHROPIC_API_KEY: 'test-anthropic',
   BUDGET: { get: async (k, t) => kv.has(k) ? (t === 'json' ? JSON.parse(kv.get(k)) : kv.get(k)) : null, put: async (k, v) => kv.set(k, v) },
 };
 const calls = { av: 0, sec: [], anthropic: [] };
 globalThis.fetch = async (url, init = {}) => {
   const u = String(url);
-  if (u.startsWith('https://sheet.test')) return new Response('ticker,company,notes\nNUE,Nucor,\nKO,"Coca-Cola, Inc",x\n');
   if (u.includes('finnhub.io')) { calls.fh = (calls.fh || 0) + 1; return init?.headers?.['X-Finnhub-Token'] === 'test-fh' && !u.includes('test-fh') ? Response.json({ c: 161.2, d: 1.75, dp: 1.0975, pc: 159.45, t: 1764633600 }) : new Response('{}', { status: 401 }); }
   if (u.includes('alphavantage')) { calls.av++; return Response.json({ 'Global Quote': { '05. price': '161.20', '07. latest trading day': '2026-12-01', '08. previous close': '159.45', '09. change': '1.75', '10. change percent': '1.0975%' } }); }
   if (u.includes('data.sec.gov')) { calls.sec.push(init.headers?.['User-Agent']); return Response.json({ cik: 73309, facts: {} }); }
@@ -35,12 +34,12 @@ ok(last.status === 200 && last.headers.get('x-searches-left') === '0', 'ten live
 const avBefore = calls.av, eleventh = await req('/quote?symbol=MSFT&mode=search');
 ok(eleventh.status === 429 && calls.av === avBefore, '11th search refused (429) without spending a price call');
 
-// watchlist: Sheet tickers only, fetched once per day then cached
+// watchlist: starter-list tickers only, fetched once per day then cached
 kv.clear(); calls.av = 0;
 const w1 = await (await req('/quote?symbol=NUE&mode=watch')).json(), w2 = await (await req('/quote?symbol=NUE&mode=watch')).json();
 ok(!w1.cached && w2.cached && calls.av === 1 && w1.change_pct === 1.0975, 'watchlist price: live once, then cached for the day (1 price call)');
-ok((await (await req('/quote?symbol=KO&mode=watch')).json()).close === 161.2, 'quoted company name with a comma does not break the Sheet ticker check');
-ok((await req('/quote?symbol=TSLA&mode=watch')).status === 403, 'a stock not on the Sheet cannot use the watchlist allowance');
+ok((await (await req('/quote?symbol=KO&mode=watch')).json()).close === 161.2, 'KO, on the starter list, uses the shared watchlist price');
+ok((await req('/quote?symbol=TSLA&mode=watch')).status === 403, 'a stock not on the starter list cannot use the watchlist allowance');
 ok((await (await req('/status')).json()).searches_left === 10, 'watchlist prices do not use the 10 searches');
 await req('/quote?symbol=SPY&mode=spy'); await req('/quote?symbol=SPY&mode=spy');
 ok(calls.av === 3, 'SPY cached for the day');

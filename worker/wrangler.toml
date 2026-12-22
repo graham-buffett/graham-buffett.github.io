@@ -6,7 +6,6 @@ preview_urls = false
 
 # Public, non-secret settings
 [vars]
-SHEET_WATCHLIST_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSreYq0n8bn0i-79o2Z1DwxF8Y5aVIHz7cxn6edEvW-fNLPDzMWb4ZpKGp8sUndOwD3DcY_--e06zKx/pub?gid=0&single=true&output=csv"
 ALLOWED_ORIGIN = "https://jaydenwong15.github.io"
 
 # Daily search counter, cached quotes, AI rate limit

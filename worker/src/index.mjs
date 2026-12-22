@@ -3,7 +3,7 @@
 //   GET  /status                       -> live searches left today, AI questions left this hour
 //   GET  /sec?cik=73309                -> SEC companyfacts JSON, fetched now with the contact User-Agent
 //   GET  /quote?symbol=NUE&mode=search -> live price; uses 1 of the 10 daily live searches
-//   GET  /quote?symbol=NUE&mode=watch  -> watchlist price: first request of the day fetches live, then cached for the day
+//   GET  /quote?symbol=NUE&mode=watch  -> starter-watchlist price: first request of the day fetches live, then cached for the day
 //   GET  /quote?symbol=XOM&mode=mine   -> a stock the visitor added in their browser: cached for the day, 60 new ones a day in total
 //   GET  /quote?symbol=SPY&mode=spy    -> SPY for market scaling, plus the 10-year Treasury yield (A11), both cached for the day
 //   GET  /history?symbol=NUE&kind=daily|intraday|max -> closing prices for the stock-page chart (Twelve Data):
@@ -14,12 +14,12 @@
 //   POST /ask                          -> Anthropic Messages API (Haiku 5.5 only, optional web search, 20/hour/visitor)
 // Secrets (set in the Cloudflare dashboard, never in this file): ANTHROPIC_API_KEY, TWELVE_DATA_KEY (price history), FINNHUB_KEY (prices; Alpha Vantage
 // via ALPHA_VANTAGE_KEY is the fallback, but it refuses requests from Cloudflare's shared servers, F13), SEC_USER_AGENT.
-// Vars (wrangler.toml): ALLOWED_ORIGIN, SHEET_WATCHLIST_CSV. KV binding: BUDGET.
+// Vars (wrangler.toml): ALLOWED_ORIGIN. KV binding: BUDGET.
 
 export const DAILY_SEARCH_LIMIT = 10;
 export const DAILY_AV_LIMIT = 24;          // Alpha Vantage free tier ~25/day; keep 1 spare
 export const DAILY_FINNHUB_LIMIT = 300;
-export const WATCHLIST_RESERVE = 50;     // Finnhub calls only the Sheet watchlist and SPY may use: searches and look-ups stop at 250, so they can never block Today's action
+export const WATCHLIST_RESERVE = 50;     // Finnhub calls only the starter watchlist and SPY may use: searches and look-ups stop at 250, so they can never block a watchlist check
 export const DAILY_MINE_LIMIT = 60;        // uncached prices for stocks visitors add in their own browser    // Finnhub free tier is 60/minute; this only bounds a runaway day
 export const DAILY_LOOKUP_LIMIT = 150;    // Finnhub symbol searches + company profiles for stocks the screen does not rate
 export const DAILY_HISTORY_LIMIT = 700;   // Twelve Data free plan: 800 credits a day, 8 a minute; keep 100 spare
@@ -77,18 +77,9 @@ async function alphaVantage(env, symbol) {
   };
 }
 
-let sheetCache = { at: 0, tickers: null };
-async function sheetTickers(env) {             // which symbols may use the daily watchlist allowance
-  if (sheetCache.tickers && Date.now() - sheetCache.at < 300e3) return sheetCache.tickers;
-  const r = await fetch(env.SHEET_WATCHLIST_CSV, { redirect: 'follow' });
-  if (!r.ok) throw new Error(`Sheet returned HTTP ${r.status}`);
-  const lines = (await r.text()).split(/\r?\n/);
-  const head = lines[0].split(',').map(s => s.trim().replace(/^"|"$/g, ''));
-  const i = head.indexOf('ticker');
-  const set = new Set(lines.slice(1, 11).map(l => (l.split(',')[i] || '').replace(/"/g, '').trim().toUpperCase()).filter(Boolean));
-  sheetCache = { at: Date.now(), tickers: set };
-  return set;
-}
+// The page's starter watchlist (app/engine.mjs STARTER_LIST): the stocks most visitors check, so they share
+// one cached price a day and use the watchlist reserve. Stocks a visitor adds use mode=mine.
+export const STARTER_TICKERS = new Set(['NUE', 'CAT', 'MSFT', 'AAPL', 'KO', 'JNJ', 'XOM', 'PG', 'TGT', 'CVX']);
 
 // A11: 10-year US Treasury par yield from the Treasury's public daily file (no key), cached for the UTC day.
 // Parsed by column name ("10 Yr"): the file's columns change between years.
@@ -139,7 +130,7 @@ async function quote(env, symbol, mode) {
   }
   if (mode === 'watch' || mode === 'spy') {
     if (mode === 'spy' && symbol !== 'SPY') return { status: 400, body: { error: 'spy mode is for SPY only' } };
-    if (mode === 'watch' && !(await sheetTickers(env)).has(symbol)) return { status: 403, body: { error: `${symbol} is not on the watchlist Sheet; use the search bar for other stocks.` } };
+    if (mode === 'watch' && !STARTER_TICKERS.has(symbol)) return { status: 403, body: { error: `${symbol} is not on the starter watchlist; use mode=mine for other stocks.` } };
     const key = `q:${symbol}:${today()}`;
     const ust = mode === 'spy' ? { treasury: await treasury10y(env) } : {};   // A11: SPY response also carries the 10-year Treasury yield
     const hit = await env.BUDGET.get(key, 'json');
